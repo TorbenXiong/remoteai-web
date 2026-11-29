@@ -36,14 +36,15 @@ import { useLoungeDrafts } from './useLoungeDrafts';
 export function LoungePage(props: {
   controller: LoungeController; onLogin?: () => void; mobile?: boolean; onBack?: () => void;
   onAssistance?: RequestLoungeAssistance;
+  messageTarget?: LoungeReply;
 }) {
   return props.mobile ? <MobileLoungePage key={props.controller.snapshot().user?.id} {...props} />
     : <LoungeAssistanceProvider request={props.onAssistance}>
       <DesktopLoungePage {...props} /></LoungeAssistanceProvider>;
 }
 
-function DesktopLoungePage({ controller, onLogin, mobile = false }: {
-  controller: LoungeController; onLogin?: () => void; mobile?: boolean;
+function DesktopLoungePage({ controller, onLogin, mobile = false, messageTarget }: {
+  controller: LoungeController; onLogin?: () => void; mobile?: boolean; messageTarget?: LoungeReply;
 }) {
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot);
   const navigation = useLoungeNavigation(controller, state);
@@ -51,6 +52,8 @@ function DesktopLoungePage({ controller, onLogin, mobile = false }: {
   const list = useRef<HTMLDivElement>(null);
   const composer = useRef<LoungeComposerHandle>(null);
   const [atBottom, setAtBottom] = useState(true);
+  const [handledMessageTarget, setHandledMessageTarget] = useState<LoungeReply>();
+  const locatingMessageTarget = !!messageTarget && messageTarget !== handledMessageTarget;
   const [preview, setPreview] = useState<string>();
   const [moderating, setModerating] = useState<LoungeAccount>();
   const [avatarOpen, setAvatarOpen] = useState(false);
@@ -83,6 +86,19 @@ function DesktopLoungePage({ controller, onLogin, mobile = false }: {
     if (!await navigation.locate(reference)) return;
     setAtBottom(false); setHistoryOpen(false);
   };
+  useEffect(() => {
+    if (!messageTarget) return;
+    let active = true;
+    void navigation.locateTrayMessage(messageTarget).then(result => {
+      if (!active) return;
+      if (result) {
+        setAtBottom(result === 'latest');
+        setHistoryOpen(false);
+      }
+      setHandledMessageTarget(messageTarget);
+    });
+    return () => { active = false; };
+  }, [controller, messageTarget]);
   useLayoutEffect(() => {
     if (!navigation.focus) return;
     const frame = requestAnimationFrame(() => scrollToLoungeMessage(list.current, navigation.focus!.key));
@@ -100,10 +116,11 @@ function DesktopLoungePage({ controller, onLogin, mobile = false }: {
   useEffect(() => {
     controller.setGroupViewing({ thread: !historyOpen && !avatarOpen && !peopleOpen && !preview
       && !moderating && !blocking && !newChatOpen && !profile && !deletion.user, history: historyOpen && !preview });
-    controller.setViewing(atBottom && !navigation.focus && !historyOpen && !avatarOpen && !peopleOpen
-      && !preview && !moderating && !blocking && !newChatOpen && !profile && !deletion.user);
+    controller.setViewing(atBottom && !locatingMessageTarget && !navigation.focus
+      && !historyOpen && !avatarOpen && !peopleOpen && !preview
+      && !moderating && !blocking && !newChatOpen && !profile && !deletion.user);
     return () => { controller.setViewing(false); controller.setGroupViewing({ thread: false, history: false }); };
-  }, [controller, atBottom, historyOpen, avatarOpen, peopleOpen, preview, moderating, blocking,
+  }, [controller, atBottom, locatingMessageTarget, historyOpen, avatarOpen, peopleOpen, preview, moderating, blocking,
     navigation.focus, newChatOpen, profile, deletion.user]);
   useLayoutEffect(() => { if (atBottom && list.current) list.current.scrollTop = list.current.scrollHeight; },
     [state.messages, atBottom]);

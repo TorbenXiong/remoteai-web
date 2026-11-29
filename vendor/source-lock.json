@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "199fb3021a0d36048427bb23ddcd77249564fb5c",
+  "revision": "a7bc8c0c7244ee1cf7a9de980bcdd88684f98d61",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "8a1e00b80ca69c60b0d76c0ff7e32ddfc10e6cf8"
+    "revision": "8319b5428e7945d4738338f7207ef72877be9213"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -16,12 +16,12 @@
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "ef67e7051587bae140fd57467ff043b653338231"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.46/remoteai-i18n-0.1.46.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.51/remoteai-i18n-0.1.51.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
     "scripts/i18n-fixture.mjs": "19a96e7126e6a772b4f30fce2f3869ae1c8faec1f77842b0bf004cfdee6192a9",
-    "apps/desktop/scripts/vite.config.ts": "3f818472f3caa4d9f7509693496bc48617daaac7e1af0715cac287ea46af4030",
+    "apps/desktop/scripts/vite.config.ts": "3a2f8acfb7cc1186d8b50efaf71bbdef63ef43bbe1d46ebcf2f94635a74bf843",
     "apps/desktop/e2e/chat-harness.html": "4da5133597619c5631f9eba960aef812fc49f402907f8da357c63f8a3f095bc8",
     "apps/desktop/e2e/chat-harness.ts": "baa18c5e3535c749c4ef9774b4fa7ab0f6d184ee863cd2c2a9022373e12329b4",
     "apps/desktop/e2e/mobile-fixture.mjs": "cb3f949542ff02fbb29758470a43be4321f196d1ab84e97ad7c2ab9a31d2b405",
@@ -186,7 +186,7 @@
     "shared/totp/TotpSyncSwitch.tsx": "6fa39ad826906051fa6aca4095f3822be55f7e95d9530f0dd23246e9fd5f2e4a",
     "shared/downloads/DownloadCountIcon.tsx": "4d81eecdb5fc97c698c938ec276edd6864e5e910d0dd1b62f83c9c3018964b84",
     "shared/navigation/discovery.ts": "cbf3e50096ee169da0c708f5d414e1b50773204ac63ae72aa18b1f81c8ac8ad8",
-    "shared/lounge/LoungePage.tsx": "a9ba72dcff4ec7271a203dff266b300154c7cdd7e4984a60cf30eebee8f72e2a",
+    "shared/lounge/LoungePage.tsx": "e65111b10bb6bc6cc4945e9fabcdad9247b88b46ebf10c5d9e2a4c9b9259274e",
     "shared/lounge/LoungeIcon.tsx": "a75f87b127909ff73f027f7f426007256697636c7a7d677d9a287cf8a50b8331",
     "shared/lounge/LoungeAvatar.tsx": "9fd1efd47cd846360f73f27977a971d245e34071e53977d1157f0944d36c6c26",
     "shared/lounge/accountLabel.ts": "1a7df4efab4db98672a83c9760a49dc6331979ef723ded48f9f599feac3ad6b8",
@@ -258,7 +258,7 @@
     "shared/downloads/saveDownload.ts": "35acfbd131749374bac366d3b15431274104d7da922174d56074d44501e04855",
     "shared/lounge/attachmentCache.ts": "50362bf256a1649ed2af0e97ddcdab06cc57404eb67ef7dc2ed35288275c8e1c",
     "shared/lounge/browserAttachments.ts": "928f66b599371b2d71f4638095700bce1d6ebe1646cf8f335758fdeccfb29ced",
-    "shared/lounge/controller.ts": "ae4b54a32d13f57872301ee4024217d180f640d21dea9b561be5c891ce1e3de4",
+    "shared/lounge/controller.ts": "6ab4eb20fd080dea3749e97d97c24483e40e82ee41ca7e9e7e9805dd7166a4fd",
     "shared/lounge/avatar.ts": "868fd169419c516c042badb7d9ab0c18e93e2923694f27f8538a0f40aadfcb6f",
     "shared/lounge/browserHistory.ts": "5251b50528e6e96ee3607047ad820ae1cfcee5eba8217ba25d84f3739126de7f",
     "shared/lounge/useLounge.ts": "3f1dc2149c0ef20a3c8428926059d459f83c435b6657663a0d0a9cffc2b1e208",
@@ -685,7 +685,7 @@
     "shared/downloads/useActiveDownloadCount.ts": "1d28fc93406931a2d7e6f255c052a81c90ee8a480d95177ea479adb2c8b7a05b",
     "shared/downloads/countIcon.css": "d1e5a5b89f7647d0c15ee756e3bc5559d3cb484c6e37ea28bd4ac6eb4889d121",
     "shared/lounge/names.ts": "778bd95737e23505bf77424829c150d99fcdc0f7b8e806955fefe20d7af51482",
-    "shared/lounge/types.ts": "7a98a7541f99ad31b08a6e030a8165485593942bebeeb5e26bef4ee18afd6d2d",
+    "shared/lounge/types.ts": "da3e4cffec04c99dcb1a9fa765e1c8ed2ad41855f26edee12ac1f78120145633",
     "shared/lounge/LoungeComposer.tsx": "ea6b1c9a4ac7d0402b9b7f7503c3012ca5b217b40d54e3f15ceb93829eae1956",
     "shared/lounge/LoungeModeration.tsx": "203cf136f8de41f32bbe9dc66f52216ff9836cbad1f3b80dc11021ce211eca54",
     "shared/lounge/LoungeSender.tsx": "1eac0fc848075a0130f35bd66442e45cedd2c03b3a6c1ec7ad7c6d9c8619f937",
@@ -702,7 +702,7 @@
     "shared/lounge/people.css": "7d1821969951c34da414d28c10e8303e26a07f1f32f42b9ef4ce389f8af09fd1",
     "shared/lounge/MobileLoungePage.tsx": "f03adfb7292e5318750258a4435a7548928985da9a60d28fc5f95ad0d509daee",
     "shared/lounge/archive.ts": "2034e1491a326fc66e2da89fafc12d0b94652fb806bfcf27e7f34026ce4a149b",
-    "shared/lounge/useLoungeNavigation.ts": "7ede9b25183a32c96f67f5c1817a8ff7a3a566fac30570c5ded52b2e7e8459e9",
+    "shared/lounge/useLoungeNavigation.ts": "9378ac004636c42c2f795d41fb2cffb3f30e645057da5a2c25e0ab3abc58c881",
     "shared/lounge/scrollToMessage.ts": "76e41636190800e6b4356865b92f9acb3d2de905582b5ab6256fd5ed3e45b10d",
     "shared/lounge/LoungeDesktopProfile.tsx": "242aa5c09167d92e1e45be90d74e77562be8c550a432539e32d0266aadcd53ee",
     "shared/lounge/LoungeClientVersion.tsx": "6cd3fc9a39a5836245c68fe847d5635629ad7ca20bd78ce5509a08893802f85b",
@@ -1244,7 +1244,7 @@
     "shared/lounge/saveImage.ts": "7e4d300f5ee22b038407bbcb86c6acfabe6ae318142c05a9aabe4a7eacce93d3",
     "shared/lounge/clipboard.ts": "ccbb84ab25f7db02a67580d269af48a4e9bef9c39507b5b502ccab4b91df2c87",
     "shared/lounge/contextMenu.css": "ec5e835ca4370b2ae012b7f84eecea465e3893251fb9cb5e51678dd5fb327593",
-    "shared/lounge/LoungeMyAccount.tsx": "58136200930ada2f4d0ca5f259d7d8ffd25318eb9cf4ba4b6c6eb04c29a8fc51",
+    "shared/lounge/LoungeMyAccount.tsx": "250486cc719a17a820a35976f9c39c7ff749a4f27cc64b202533d756a365c085",
     "shared/lounge/useLoungeNotificationSettings.ts": "029fa68f56e2fa36057aa96ead31175cb4a1c166edaec02fc47e41874309dc80",
     "shared/lounge/LoungeUnreadBadge.tsx": "7dc93804b032ac162bf36bf258f035704099c8b2a1e2729fdae81b68d58d8172",
     "shared/lounge/useNewLoungeChat.ts": "c847e97a7a7659497da426aa391e1773463d32b25cd5989aed084d896f04836e",
@@ -1908,7 +1908,7 @@
     "shared/browser/data/BrowserDataPanel.tsx": "886174cd7728439a1c6c942832edadf16c4b3f32d7d85ef0185904ac269cd1fb",
     "shared/browser/data/PasswordManager.tsx": "0c39a2cd52814d0168e08289bdbbc7e8e846fd410d840eacde8293b7c8709b34",
     "shared/browser/data/PasswordCapture.tsx": "4f425e5fdaee71327fa66f50b128814df41a9669111778907d16708a97d0777c",
-    "shared/browser/data/useBrowserRecords.ts": "7385a30cb00e9df145cee47e27ee1423a60b4e1267eded7548980ed6fb386478",
+    "shared/browser/data/useBrowserRecords.ts": "b70093ca51669d96cbc64c68fb866ad215427ca79722dd57debc49d7e6d8610b",
     "shared/browser/data/channel.ts": "50d2a16d076b8b97ba068d518aa670f7d7ca4b71582fd3144ee0139e5a58d64a",
     "shared/browser/data/store.ts": "4d20c5992a193305b528151e8ce9a4f156bb4be64ac5a80882936ee817915dcb",
     "shared/browser/data/vault.ts": "2304274200f081f95d549f854b11273a8e9b5348e6d54a75080accd8b8658a61",
@@ -1938,10 +1938,10 @@
     "shared/conversation/questions/useQuestionPager.ts": "a2b70feae63ac08308671ed8a0d9c5ec26e2328a0f18fa5be3c40d8d0a12b732",
     "shared/conversation/questions/QuestionPager.module.less": "1f8cb9fd156434c61e792031533380cb8577c6c38dc995f8bd99dbbd8e065e43",
     "shared/browser/data/vaultKeyStorage.ts": "30270d7a991b09c52c53806e477a29675098ebf98832840d18ea951d0c565b39",
-    "shared/browser/data/PasswordSuggestions.tsx": "6d220702be32c13940d3dba95ea7dbcc55b42ccb4001ec7c2b9b39613ff21777",
+    "shared/browser/data/PasswordSuggestions.tsx": "d3b630b3ac85db9cc679f36bfad826e1b13964be3b14996496387818d8fc0bdd",
     "shared/browser/data/browserVaultKeyStorage.ts": "63c69bb61b6b41f63b5ea44b231298be8f6ae86b4d9c7183ab8cf3717d4881c1",
-    "shared/browser/data/passwordFocus.ts": "fb41e8ae3b3250a0d6e4cb1d2d24b5fe0c4940ef4e27058bf4ce5a4be078ce19",
-    "shared/browser/data/usePasswordSuggestions.ts": "36188c0f4b57f8d41b7d64a139225f1b35a0a691f7a45951cda28ec4d2491aa4",
+    "shared/browser/data/passwordFocus.ts": "61f2804b7c6c8d88f34012877f359d3448bb182a59cdb33243fe25c30a20a58e",
+    "shared/browser/data/usePasswordSuggestions.ts": "34a516fb0d688433e04635aae1786db8bf83e056f659e93bbb5b174fe0bb4eac",
     "shared/browser/extensions/model.ts": "153ff62907a2b8a19cdc76fbd682784b71313c620a077970d97b1a3b4864eb80",
     "shared/browser/extensions/BrowserExtensions.tsx": "d0f804bc1b38c45c54daab57edcd8599f0de0dae8a71fc5ac2c612ceb2b47a06",
     "shared/browser/extensions/ExtensionManager.tsx": "897bcef506d862a22c934872106437fee236b677eeda5054b080456b5c820d4e",
@@ -2117,6 +2117,12 @@
     "shared/testing/browserTabLoading.mts": "3e522343687662ba6b9d3823effbb5c1a46cdcb2887ff1f3c008430b5c53a7d3",
     "apps/desktop/src/remoteChat/mappingConsumers.ts": "5686447bac893580cd668bb2e4eba01d71b655ce7a3d4a8aa6b12b84883e576e",
     "apps/desktop/src/remoteChat/connectionDetails.ts": "0d33e75cb66c11a3399f8f4ff33dfccfd35d9f3b73c56cfe8822ac05ad2a2d3d",
-    "shared/browser/data/BrowserDataView.tsx": "dd22cded12dbf9d28315820db1abf880d16459a3322bfa575150ecaf20772a8d"
+    "shared/browser/data/BrowserDataView.tsx": "dd22cded12dbf9d28315820db1abf880d16459a3322bfa575150ecaf20772a8d",
+    "shared/lounge/useLoungeSound.ts": "2fb5ce5a2f90ea55866de0ea410905a7476ab05f7533dddc9953cb34b65c78d9",
+    "shared/lounge/unreadDirectMessages.ts": "dc53f3352ab47ae0bb4f272ffaae3bce7e50c530c9e3aaf32dfaed40311bb1f2",
+    "shared/lounge/soundSettings.ts": "accaa157f4900654748b639be8c12c31e30959622eb6377750e84297e37ffe2b",
+    "shared/lounge/soundPlayer.ts": "e970ef4c86b1b1081325f2822b0a9529d14d64a1949653998efeb119a1ff7f70",
+    "shared/lounge/soundTones.ts": "160610f37d7a76921aca9a375c35d3aa7b8eadb881335a15477a3ca9ffa272fc",
+    "shared/lounge/LoungeSoundSettings.tsx": "dded5b87c88e7674b183aef539c4083c8502d0efb5b031bbc210e397e5c98bff"
   }
 }

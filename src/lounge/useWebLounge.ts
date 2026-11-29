@@ -12,6 +12,7 @@ import { useBrowserLoungeDownloads } from '../../../../shared/lounge/useBrowserL
 import { downloadOwner } from '../../../../shared/downloads/manager';
 import { version } from '../../../../package.json';
 import { browserClientPlatform } from '../../../../shared/lounge/clientVersion';
+import { useLoungeSound } from '../../../../shared/lounge/useLoungeSound';
 
 export function useWebLounge(session: AuthSession | null) {
   const baseUrl = session?.baseUrl;
@@ -33,6 +34,7 @@ export function useWebLounge(session: AuthSession | null) {
       return apiJson<{ ticket: string }>('/lounge/ticket', { method: 'POST' });
     },
   } : undefined), [baseUrl, email]);
+  useLoungeSound(controller, browserClientPlatform() === 'desktop');
   const state = useLounge(controller);
   useBrowserLoungeDownloads(controller, session ? downloadOwner(session) : '');
   return { controller, state };
