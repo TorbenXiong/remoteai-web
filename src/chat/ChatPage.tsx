@@ -12,6 +12,8 @@ import { SshPage } from '../discovery/SshPage';
 import { RetainedView } from '../../../../shared/RetainedView';
 import { ChatTools } from './ChatTools';
 import { useChat } from './useChat';
+import { useReportChatUnread } from '../../../../shared/notifications/useUnreadBadge';
+import type { ReportChatUnread } from '../../../../shared/notifications/unreadBadge';
 import { useChatViewport } from './useChatViewport';
 import { loadLastConnectedDevice, saveLastConnectedDevice } from './lastConnectedDevice';
 import { useDownloadConnection } from '../../../../shared/downloads/useDownloadConnection';
@@ -30,6 +32,7 @@ import { ConversationSync } from './ConversationSync';
 const DesktopSshPage = lazy(() => import('../discovery/DesktopSshPage'));
 
 interface Props {
+  reportChatUnread?: ReportChatUnread;
   session: AuthSession; devices: RemoteDevice[]; active: boolean; openAccounts?: () => void;
   tokenSummary: boolean; closeTokenSummary: () => void;
   sshDiscovery?: boolean; closeSshDiscovery?: () => void;
@@ -38,7 +41,7 @@ interface Props {
 }
 
 export function ChatPage({ session, devices, active, openAccounts, deviceDesktop,
-  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload }: Props) {
+  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, reportChatUnread }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
   const dispatch = useAppDispatch();
@@ -76,6 +79,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
       return <div className="chat-device-session" hidden={!selected || (desktop && sshDiscovery)}
         key={JSON.stringify([scope, chatDevice?.deviceId])}>
         <WebChat session={session} device={chatDevice} devices={devices} selected={selected} reportHost={hosts.report}
+          reportChatUnread={reportChatUnread}
           deviceDesktop={deviceDesktop?.deviceId === chatDevice?.deviceId ? deviceDesktop : undefined}
           acceptDownload={acceptDownload && selected}
           tokenSummary={tokenSummary && selected} closeTokenSummary={closeTokenSummary}
@@ -92,6 +96,8 @@ function WebChat({ session, device, selected, reportHost, ...props }: Props & {
   deviceRefresh: ComputerListRefresh;
 }) {
   const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device));
+  useReportChatUnread({ deviceId: device?.deviceId ?? '', sidebar: chat.state.sidebar,
+    report: props.reportChatUnread });
   const desktop = useDesktopLayout();
   const terminalApi = useMemo(() => remoteTerminalApi(chat.controller.guiTools.terminal), [chat.controller]);
   const id = device?.deviceId ?? '';

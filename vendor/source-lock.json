@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "a7bc8c0c7244ee1cf7a9de980bcdd88684f98d61",
+  "revision": "873966646f4585ff84c6d4e8538c6fa110ebaedf",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "8319b5428e7945d4738338f7207ef72877be9213"
+    "revision": "43b65f685e728fa5b9ccce78a4986c4d4caaa5a7"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,20 +14,20 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "ef67e7051587bae140fd57467ff043b653338231"
+    "revision": "8cc25bf6ca3c074f6df6a4a052064782cca169b9"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.51/remoteai-i18n-0.1.51.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
     "scripts/i18n-fixture.mjs": "19a96e7126e6a772b4f30fce2f3869ae1c8faec1f77842b0bf004cfdee6192a9",
-    "apps/desktop/scripts/vite.config.ts": "3a2f8acfb7cc1186d8b50efaf71bbdef63ef43bbe1d46ebcf2f94635a74bf843",
+    "apps/desktop/scripts/vite.config.ts": "7c6c0c648c157c448cf2eec64dc0b1d8d873419b688ec55cced4bf3164438d25",
     "apps/desktop/e2e/chat-harness.html": "4da5133597619c5631f9eba960aef812fc49f402907f8da357c63f8a3f095bc8",
     "apps/desktop/e2e/chat-harness.ts": "baa18c5e3535c749c4ef9774b4fa7ab0f6d184ee863cd2c2a9022373e12329b4",
     "apps/desktop/e2e/mobile-fixture.mjs": "cb3f949542ff02fbb29758470a43be4321f196d1ab84e97ad7c2ab9a31d2b405",
     "apps/desktop/src-tauri/icons/32x32.png": "f1ef425afd70853a3f0b4abd58163ef5614d707d7e5e210f27e7077b352c02b0",
     "apps/desktop/src-tauri/icons/128x128.png": "7bddfd1a2388c61fc938654c7693453b737b609fe3646e6af34ee9c3cef1e132",
-    "apps/desktop/src-tauri/tauri.conf.json": "fa45f3811580aa1dac1d912348cf52aba34ab8832c455dbe14b533999bb1b907",
+    "apps/desktop/src-tauri/tauri.conf.json": "3e20c96b253b931c3288cdabdda0bbe87755833ee9ae60f9fb3bcbc0732e80c5",
     "shared/localization/testLocale.ts": "6ca4daa3a6a5d9442013a8b5861803edfafebf20d2bd875d6a2608158dc53e35",
     "apps/desktop/e2e/browser-chrome-checks.ts": "fa6e849fb44f9d95d53f0e970260170e36078382c2a0efb6f749e08e02d94452",
     "apps/desktop/e2e/browser-loading-checks.ts": "5f4de7daccff9a8ba701c9fc451b67a078c780e8beb6dd9f1cec909efe3fa759",
@@ -60,7 +60,7 @@
     "shared/remote-chat/client/historyLoad.ts": "b74d39fd3369d839bfbe876b4e135663943cf2b807e10b6e57be1a7a3f5798a1",
     "shared/chat/runningTurn.ts": "f09e1ab643fe4c599251bfa6ddcca219c7c82ea6438f6584b92bcb577c9544dd",
     "apps/desktop/e2e/git-drawer-checks.ts": "1714e4fa662376954a3c86088c7a6af36cd669a4ee208338884437628bf9b344",
-    "shared/remote-chat/sidebar.ts": "982ef70eddb7d3437f32c3d9486f7d00657b44159051eb33715824c491cd8ec2",
+    "shared/remote-chat/sidebar.ts": "645c293ac46718e88c48a81a533bdf08588d6c145a7ee0315a2ac21a34658d77",
     "shared/remote-chat/composer.ts": "cbb2d729c508a913f4a1cb1b3522209af01ace28244bd60249a621113f7c8276",
     "shared/chat/markdownFixture.json": "55a17f424fefdac500905b3ada651fa94ad0f668f859983261ccc98d08ef87b8",
     "shared/chat/lineBreakFixture.json": "390828eac12b27093426ac3766b54991995c5e23f0852e5a0aa37fbed15fb174",
@@ -2009,12 +2009,12 @@
     "shared/chat/directory/storage.ts": "42aa228d5f8cedff6a8a832186c7361215d816af46cdb51eb6e7de89b717383e",
     "shared/remote-chat/client/directory.ts": "20e6de93b29564b0f4c69c02c2f9b2d8674fd9bfc1b6ff1b35c11734b1d05c9d",
     "shared/chat/directory/protocol.ts": "530c824e3a4bdeac9a2ebb1712a762ba00e1e69efbc3c976dbd526a8168c801e",
-    "shared/chat/directory/documents.ts": "f5bd28ef31026cd54f445b558326bb9bd91df393794f5a5a4525abf4e10c7334",
+    "shared/chat/directory/documents.ts": "6f980545ed7c7fb669a9ce86ad670f2514090a8644307d164cdba2b312293753",
     "shared/cli-gui/CliListMore.tsx": "0f04c0810f81fe7d39c3410f3d3dc2a2ab3029a10ecae3fd377a96fa42c788ff",
     "shared/chat/directory/GroupPageButton.tsx": "7a2dae8ff445204698cdeae651cfdcce6ff17ecc205ab0335a44068e9df57a6f",
     "apps/desktop/src/remoteChat/directoryGroups.ts": "3a475189540039591a24733c0f3ac1b47834fc29be49246696c64f5d7ee11fa7",
     "shared/chat/directory/icons.ts": "ead7e35cdc1cf557a487a5dd51f2895eb772fc31a3b60027d726a44249b4cff8",
-    "apps/desktop/src/remoteChat/directory.ts": "feb4162f13ed9b165f843268219c1dec5bf2528c363328dbcecab0082659c186",
+    "apps/desktop/src/remoteChat/directory.ts": "7370ccca1f8404871ebb53b341692eeee2f01b0583e32967acab32db9a8b9f92",
     "shared/chat/directory/summary.ts": "0198bc5753b5c18d455d78d2b183750aab0a3c8a85d88c3e2b7d5e850ff26b72",
     "shared/chat/directory/replica.ts": "5cd0a9b559019fee0eb50653d344c9f49ef16006adb3665c7f440c03b42007c6",
     "shared/chat/directory/journal.ts": "8c4db9f06404f6eb7620a3947ddf292e98b102ea6148ec09b66f67fc7cdf1443",
@@ -2123,6 +2123,8 @@
     "shared/lounge/soundSettings.ts": "accaa157f4900654748b639be8c12c31e30959622eb6377750e84297e37ffe2b",
     "shared/lounge/soundPlayer.ts": "e970ef4c86b1b1081325f2822b0a9529d14d64a1949653998efeb119a1ff7f70",
     "shared/lounge/soundTones.ts": "160610f37d7a76921aca9a375c35d3aa7b8eadb881335a15477a3ca9ffa272fc",
-    "shared/lounge/LoungeSoundSettings.tsx": "dded5b87c88e7674b183aef539c4083c8502d0efb5b031bbc210e397e5c98bff"
+    "shared/lounge/LoungeSoundSettings.tsx": "dded5b87c88e7674b183aef539c4083c8502d0efb5b031bbc210e397e5c98bff",
+    "shared/notifications/useUnreadBadge.ts": "d0affa8f13c3741abf27f495a50a6c5b112b379054fffab88cbece36717ffb40",
+    "shared/notifications/unreadBadge.ts": "7b1693b669e935732081c36b07bd68908988ef75b253a1288d900e715984802a"
   }
 }

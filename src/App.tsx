@@ -55,6 +55,8 @@ import { PrimaryPagePager } from './navigation/PrimaryPagePager';
 import type { PrimaryPage } from '../../../shared/navigation/pageSwipe';
 import { useDesktopLayout, usePanelVisibility } from "../../../shared/layout/useDesktopLayout";
 import { useChatViewport } from './chat/useChatViewport';
+import { useUnreadBadge } from '../../../shared/notifications/useUnreadBadge';
+import { useAppBadge } from './notifications/useAppBadge';
 import { AgreementConsent } from '../../../shared/legal/AgreementConsent';
 import { useAgreementConsent } from '../../../shared/legal/useAgreementConsent';
 
@@ -312,6 +314,8 @@ function AppShell() {
   useEffect(() => { setDesktopDeviceId(undefined); }, [page, session?.baseUrl, session?.email]);
   useSyncDownloadAccount(session ? downloadOwner(session) : '');
   const desktopLayout = useDesktopLayout();
+  const unreadBadge = useUnreadBadge(session ? JSON.stringify([session.baseUrl, session.email]) : '', lounge.state);
+  useAppBadge(unreadBadge.count, !desktopLayout);
   const [browserTabBarHost, setBrowserTabBarHost] = useState<HTMLDivElement | null>(null);
   const downloadsBack = useRef<'discover' | 'browser'>('discover');
   const openBrowserDownloads = useCallback(() => {
@@ -499,6 +503,7 @@ function AppShell() {
       <main className="main-content">
         <PrimaryPagePager page={page} onChange={changePrimaryPage} pages={{
           chat: session && <ChatPage key={session.baseUrl + session.email} session={session} devices={devices}
+            reportChatUnread={unreadBadge.reportChatUnread}
             deviceDesktop={page === 'devices' && desktopDeviceId
               ? { deviceId: desktopDeviceId, close: () => setDesktopDeviceId(undefined) } : undefined}
             acceptDownload={page === 'downloads' && !desktopLayout}
