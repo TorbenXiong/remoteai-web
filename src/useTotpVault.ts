@@ -1,3 +1,4 @@
+import { randomUUID } from '../../../shared/crypto/randomUUID';
 import { t } from '../../../shared/localization/browserClient';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Toast } from 'antd-mobile';
@@ -116,7 +117,7 @@ export function useTotpVault(session: AuthSession | null) {
       const existing = id ? current.entries.find((entry) => entry.id === id) : undefined;
       const entry: TotpEntry = {
         ...draft,
-        id: id ?? crypto.randomUUID(),
+        id: id ?? randomUUID(),
         createdAt: existing?.createdAt ?? now,
         updatedAt: now,
       };

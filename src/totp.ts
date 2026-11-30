@@ -1,3 +1,4 @@
+import { signHmac } from '../../../shared/crypto/hmac';
 import { t } from '../../../shared/localization/browserClient';
 import type { TotpAlgorithm, TotpEntry, TotpTombstone, TotpVault } from './types';
 
@@ -64,16 +65,8 @@ function counterBytes(counter: number) {
 }
 
 export async function generateTotp(entry: TotpEntry, now = Date.now()) {
-  const algorithm = entry.algorithm.replace('SHA', 'SHA-');
-  const key = await crypto.subtle.importKey(
-    'raw',
-    decodeBase32(entry.secret),
-    { name: 'HMAC', hash: algorithm },
-    false,
-    ['sign'],
-  );
   const counter = Math.floor(now / 1000 / entry.period);
-  const signature = new Uint8Array(await crypto.subtle.sign('HMAC', key, counterBytes(counter)));
+  const signature = signHmac(entry.algorithm, decodeBase32(entry.secret), counterBytes(counter));
   const offset = signature[signature.length - 1] & 0x0f;
   const binary = ((signature[offset] & 0x7f) << 24)
     | ((signature[offset + 1] & 0xff) << 16)
