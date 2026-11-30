@@ -1,9 +1,16 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "d15ade3bb01bfbd24f10c9d508d194797431cdff",
+  "revision": "55999dce0c5b7e0a23af6bebc18c25fc86acd992",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "6490ffffbdc4de5b3cc9de98fab5001e10f6a3cb"
+    "revision": "7faba1e8d3608cf795824813113158cb18eb7bdd"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "d15ade3bb01bfbd24f10c9d508d194797431cdff",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -652,7 +659,7 @@
     "apps/desktop/src/pages/codexGui/threadModelSettings.ts": "981b962d7b73e6e37afd331d5b753f6912718644f1089b7b2b802da660c33519",
     "apps/desktop/src/pages/codexGui/modelCatalog.ts": "1bf2d8351adb9a6fc6c06a3b7e221d854eb7bda46906417e06aa752ceeadf0ef",
     "apps/desktop/src/pages/codexGui/threadTitles.ts": "87ed9afb755e7b1d9dbc7473c45c158144d4113ee63364e4e024533d367b61bd",
-    "shared/platform/localBackend.ts": "c2a9b864c9fe6250acd1759b2855859888dab4c789390b649b9ea2cfd03186a0",
+    "shared/platform/localBackend.ts": "74a131d70de944426c569c80c35ad16126f35b3f694bc7442201de548679977f",
     "shared/conversation/webEvents.ts": "5d05a5d87a7f83ddaf7a814e57c6624aca5deefa0831525b53b569894fc724d8",
     "shared/remote-chat/composerAttachments.ts": "73e04481589af33ba5c0bdb59470453b641a8546150bb949a0df52106acafed9",
     "shared/remote-chat/framing.ts": "643d1303d7588fa983e8870b5f2d17834a9ff4603c80e197d60664e9ec5ddf86",
