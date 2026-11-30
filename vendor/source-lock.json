@@ -1,13 +1,20 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "377a534cbcfe40eaf450149ba9d396df92832f26",
+  "revision": "3c5a22f0e7117acfed7db43211d35caa41c84650",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "66edf5599a091844a316f0cf68f3a710354ba6a8"
+    "revision": "cf08dc92f3fc6627de814015484165742b01390e"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "377a534cbcfe40eaf450149ba9d396df92832f26",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "10e9285754fbe379c979134941c74ef2744bff95"
+    "revision": "792f361ecc46701dcbba49324236cafbf9322007"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.53/remoteai-i18n-0.1.53.tgz",
   "files": {
@@ -358,7 +365,7 @@
     "shared/conversation/turnTiming.ts": "de8270c15839dc02c294bc320184590c05e390d63a316945cbeb82e1ac4ec034",
     "shared/remote-chat/views/formatters.ts": "08d5df888b77a41286d60632e70a4b0bc5d835a9bd611597709ff721aa0509d1",
     "shared/remote-chat/views/ChatWorkDrawer.tsx": "4697ae7e10fc0ada355e3fceefcdff5fd09037e99f804811eeca08c24e02f789",
-    "shared/remote-chat/views/useHistoryScroll.ts": "099d0e2eb0d2b9f0f2dd6787b3ee1bbf988d660527394d2f5d6ebfd4c5a53825",
+    "shared/remote-chat/views/useHistoryScroll.ts": "2ded151511f42684ae1a401d7d99bc7d424293b706574ad690c1a7db101fdfde",
     "shared/remote-chat/views/ChatMessage.tsx": "c4739e56a93fe4e3ba8c0642900321613fcec5712c538e0b784640e1a49a7a52",
     "shared/remote-chat/views/ChatTurnDetails.tsx": "1022150def5a585fb05477ac84f3571f11417a93ebf17114f3b2c81d70935e33",
     "shared/remote-chat/views/ChatTurnSummary.tsx": "c4cb577ee96b1e785d738e6f63c0a5d8abd3eb1f83e48db702bb64792bfd8e35",
@@ -943,7 +950,7 @@
     "shared/conversation/modelChangeHistory.ts": "44e7e5254ad183e34c58da36c1ce073808249a9abf9b23d1e1b24254e0456056",
     "apps/desktop/src/pages/codexGui/TurnMessage.tsx": "396228bf2d6e22d943c4b19228e44463e80e97ad0edc44636849e378327b29d0",
     "apps/desktop/src/pages/codexGui/useFollowScroll.ts": "75b47e3f2e74f178d240fc6a9a9a5fa7bc04632e4654307829dcf5ad4d1268e8",
-    "apps/desktop/src/pages/codexGui/useMessageWindow.ts": "d4b083d7ad11c4e41fafcbc209d1c5b6f268f31af8ab0240e89ac2a090ccffbb",
+    "apps/desktop/src/pages/codexGui/useMessageWindow.ts": "bf167529dfefb13c49c694b1e094f908ef648f82a0b2a9809ee2fcbcde0dd16a",
     "apps/desktop/src/pages/codexGui/WorkingStatus.tsx": "6a44dc0b77085a7d316539aa20d0fe6912083cb57593faad7953df2971e1e67f",
     "shared/conversation/useQuoteSelection.ts": "01f0db25bd6aaad6633d63348fe5e13e75dc451a3f8234cb8e833f13c79c5738",
     "apps/desktop/src/pages/codexGui/QuoteSelectionButton.tsx": "0e0b8919568e432cc2f46de697a2be170818b648ee97c1bdf3eeb710fece2d8e",
