@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "efe182f3cfe50339376a67808a01ee701b524d13",
+  "revision": "377a534cbcfe40eaf450149ba9d396df92832f26",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "4fc4db4fc98f2d537d3df178b00d44d50bb3985e"
+    "revision": "66edf5599a091844a316f0cf68f3a710354ba6a8"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -2124,7 +2124,7 @@
     "apps/desktop/src/api/browserFileTransfers.ts": "737aa861c9a64847ea3bc5f8daa658287833b5acfedd20d077f7f505e326b391",
     "apps/desktop/src/api/browserFileSelections.ts": "33d32d6f23d72c33651a1bfc4c8bfd2ad4938cd5674f6639b777364df2737a11",
     "shared/clipboardPasteDialog.css": "fe9742f47e56023938c3d7f4d0780a3d0013b2ab0906e84dba3463b278be091f",
-    "shared/platform/hostedChannel.ts": "3e43fd7fd01354a0285412c5fc99f4b4461bb88260285a241fe06f47d40cf423",
+    "shared/platform/hostedChannel.ts": "0b497399fdf8f50de1f30ed4249d8e3ac4c16545bf132ee90265574b2cb0ad22",
     "shared/browser/managed/HostedBrowserSurface.tsx": "6459a187f112135c8f8c6f2bcd92db45bb2c0fe1f0d94f20148b43bc90f470a6",
     "shared/terminal/pathFiles.ts": "eb3fd5f6080615b3dfddf5c6896a188eedfe972c7e19c45f07b1d53722b63657",
     "shared/terminal/useTerminalPath.ts": "d51975c69b2a8c8c5d26f52798c6dd8d48e44c142df5c0c6ebfa15196a3fc4f3",
@@ -2151,6 +2151,8 @@
     "apps/native/assets/math-css.json": "44f4b553d7cf367cb99d91a93feb819dc6b2a79057d7342b1457d655eaeaf4ab",
     "apps/native/assets/text-selection.json": "5c74dde463682191609cc4192b461e13750e506f2132d2946399c2cb2551426d",
     "apps/native/vendor/shared/theme/mode.ts": "d27ddb4c18a6bdae69e82278457d225466f600bdf003be6e7c34ff9b79f83550",
-    "apps/native/e2e/pdf-touch.mjs": "bf0adf7508dfa9085fbb65cd89c9a398eeb21b5422e2836809caf44e1bf8e39f"
+    "apps/native/e2e/pdf-touch.mjs": "bf0adf7508dfa9085fbb65cd89c9a398eeb21b5422e2836809caf44e1bf8e39f",
+    "shared/platform/hostedChannelPoll.ts": "afac6f5e45a3ea267faaf5fdbe4a86d1dda2499a4791d293a68791fbc8815445",
+    "shared/platform/hostedStreamRequest.ts": "84941cd5c97c5614a6d43460c85c4254e7afffff67ae4a26e9a0ea57dd42bfc9"
   }
 }
