@@ -1,20 +1,20 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "873966646f4585ff84c6d4e8538c6fa110ebaedf",
+  "revision": "fe908c9ed79f55ffb89a60581abb535761a19f23",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "43b65f685e728fa5b9ccce78a4986c4d4caaa5a7"
+    "revision": "56199dc16a8f81f3887803c3d47960728a62881b"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
-    "revision": "199fb3021a0d36048427bb23ddcd77249564fb5c",
+    "revision": "0e0f248710f5ed120cccbdf2f2542573daecd94a",
     "paths": [
       "apps/desktop/e2e/"
     ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "8cc25bf6ca3c074f6df6a4a052064782cca169b9"
+    "revision": "9cd0186b23fa7004159a0eaaaace0e443f1a7452"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.51/remoteai-i18n-0.1.51.tgz",
   "files": {
@@ -1871,7 +1871,7 @@
     "shared/browser/searchEngine.ts": "6f3d67eabc3cb333ca29447b9e96c10f8740c58dd00ce9f357ac2194e6291bd4",
     "shared/browser/searchPreference.ts": "e735f5fd02aa753eaa37018d75d3baeb6fcdb0ba6e84c2535af4e2b5b2c8e4da",
     "shared/browser/MobileBrowserToolbar.tsx": "2a2c66ba7675e2b7673cd404611695ed33ae9b603831aeb13f809ccdad15ff71",
-    "shared/browser/BrowserPages.tsx": "e10cf20732af2db2744d8f76e7f1f9df34104cb9c8206732ff80fb04447ce7f7",
+    "shared/browser/BrowserPages.tsx": "6d163454ed4cf8ef0def66794853326c9c992cacee00385678abb537d7f36dde",
     "shared/browser/BrowserEdgeGestures.tsx": "1577ede3c8eae8703d1c9bfebc103ae158ed8c90a432785aca6bfaa557f44748",
     "shared/browser/mobileBrowser.css": "c362250c3c43b84c38388bd198ad3bed353dbd098ea384f255e0908e00f0fdf3",
     "shared/browser/BrowserSiteModeSetting.tsx": "83bbe064d816a63907e6c7fb43e36972b0f86d7dd39a3c67252be3420b29ba4e",
@@ -2042,7 +2042,7 @@
     "shared/remote-chat/client/residentHistory.ts": "b8d7bdce01c1d8027e4a79e84266a1d3e1db1cfc9359fcb6e6a09002e11a2384",
     "shared/chat/useDeferredDetails.ts": "2b9e440e190dcfa0ea847d849c96f177641152923c0b09899e46817796b189e5",
     "shared/chat/historyBudget.ts": "09aee770b3cca870f710b127694517b69f893046c0f3b2177fcb3985acbe6c65",
-    "shared/browser/useMobileBrowserRenderers.ts": "b83d9508424f0496313d31c852ec1dbef8bcc715f4ba952d51796f213aef5189",
+    "shared/browser/useMobileBrowserRenderers.ts": "fca1b769e5811c611f6216fd33228c95e71104358b0cafbe7a6295b186fb4efe",
     "shared/chat/DeferredMessageBody.tsx": "bdcf00a5749a68ff21489676849a64927e7fe3c4a544e63cd41fe0e80a6fbcf3",
     "shared/cli-gui/historyWindow.ts": "24ce0542b50564a37e847f647e48ce82b2032bb54668ca0d1d51e63daa0eed11",
     "shared/cli-gui/readDetail.ts": "fed47d4630a4d689e56e40ccd04d86e8f60901b23e3bb60dca7ec3b1ab05a2f3",
