@@ -1,4 +1,6 @@
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
+import { copyText } from '../../../../shared/clipboardFeedback';
+import { readClipboardText } from '../../../../shared/clipboardPaste';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Button, Dialog, SpinLoading, Toast } from 'antd-mobile';
 import { ClipboardPaste, FileInput, KeyRound, Link2 } from 'lucide-react';
@@ -30,6 +32,7 @@ function resultMessage(result: AccountImportResult) {
 export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps) {
   useLanguage();
   const fileRef = useRef<HTMLInputElement>(null);
+  const currentOpen = useRef(open); currentOpen.current = open;
   const [oauth, setOauth] = useState<OAuthState | null>(null);
   const [busy, setBusy] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -94,7 +97,10 @@ export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps
   };
 
   const pasteClipboard = async () => {
-    try { await importContent(await navigator.clipboard.readText()); }
+    try {
+      const content = await readClipboardText({ isCurrent: () => currentOpen.current });
+      if (content !== undefined) await importContent(content);
+    }
     catch (error) { Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.app.couldNotReadTheClipboard") }); }
   };
 
@@ -112,7 +118,8 @@ export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps
       <p>{t("client.app.openTheAuthorizationPageAndEnterTheOneTimeCode")}</p>
       <a className="oauth-link" href={oauth.verificationUrl} target="_blank" rel="noreferrer"><Link2 size={15} />{t("client.app.openAuthorizationPage")}</a>
       <div className="oauth-code-value">{oauth.userCode}</div>
-      <Button block onClick={() => void navigator.clipboard.writeText(oauth.userCode)}>{t("client.app.copyCode")}</Button>
+      <Button block onClick={() => void copyText(t('client.accounts.verificationCode'), oauth.userCode)}>
+        {t("client.app.copyCode")}</Button>
       <div className="sheet-loading"><SpinLoading color="primary" /><span>{t("client.app.waitingForAuthorization")}</span></div>
     </div> : <>
       <div className="add-account-options">
