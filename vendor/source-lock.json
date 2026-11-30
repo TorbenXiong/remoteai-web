@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "55999dce0c5b7e0a23af6bebc18c25fc86acd992",
+  "revision": "8d37e21487e7399250c4c7cf222ad7b4f0e3e01a",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "7faba1e8d3608cf795824813113158cb18eb7bdd"
+    "revision": "a555c7e6a9d1aad6c5e7450e459dc98b2a6411c9"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -1432,7 +1432,7 @@
     "shared/provider-market/browserState.ts": "942f1f31d8707c68624f8efa87f3ba11371dce1e8d7c828e78b0ca19f46f2d55",
     "shared/provider-market/BrowserTabs.tsx": "a99be0e6c1183df35bdcfc93decaba3e5b162bf456869ed7cd455c74b3553c76",
     "shared/provider-market/ProviderWebsiteIcon.tsx": "e03aee8c1159720a22becc8c296d5b255257c349d2c838112b9f6322693314d7",
-    "shared/provider-market/providerBrowser.css": "de38addda502885800ed10be28a98316181696cb71da8b197d27361e8091eff7",
+    "shared/provider-market/providerBrowser.css": "2ee1e4755338ed315c0564569c30082bb8c19c14a14752d9717ae6bb5bca0a2c",
     "shared/browser/managed/ProviderBrowserSurface.tsx": "6ccf497030cda2bd4542544b8c224ac32a0e42562872d263c9dfd7649a1c2026",
     "shared/browser/managed/browserOverlays.ts": "7049ab695b456b6b81304be6a4d09ee9f789c3e20e5762799c86a3f56c507a4f",
     "shared/file-preview/workspace/nativeBrowserPlacement.ts": "1c92017b8a513a44853dc406d12c1213895a66842db6a3c82259dc8d81336967",
