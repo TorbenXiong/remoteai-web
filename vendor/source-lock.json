@@ -1,16 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "9b52675eb7dfa2c626d037b4fcbd72361924fcbe",
+  "revision": "8a2a5aec2980fc667bf0f47a502a34b885e091b9",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "525c54b620b3d834d7c280fb9d8a552113602f01"
-  },
-  "retainedTestSources": {
-    "repository": "https://github.com/piperhex/remoteai",
-    "revision": "0e0f248710f5ed120cccbdf2f2542573daecd94a",
-    "paths": [
-      "apps/desktop/e2e/"
-    ]
+    "revision": "b16aa313fb1c302e21833038e25d772bd931bae6"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1399,7 +1392,7 @@
     "shared/lounge/attachmentConnection.ts": "decfde7d3037285cf77e97aa03f766f840e7e0a334616ff64024eb98bd82a610",
     "shared/lounge/syncExchange.ts": "647cc37555ef71867e3653ac91ab451870f50ecf5223617ba774664d3148bb28",
     "shared/lounge/syncAccess.ts": "3bffe2eab141dba67b39624ba7e63434a97291b180a9e727b112d3b095164f95",
-    "shared/project-browser/useProjectTree.ts": "8414c655a7473c2bc394ca3325a8b61eafe086994009366bc91a143e1fbd0b83",
+    "shared/project-browser/useProjectTree.ts": "97fcd6af0dc613aad00269285202c6eec3f6ddfb2324f23de8ece196f01f95c1",
     "shared/project-browser/ProjectTreeRow.tsx": "114ebc2f1681eeadc6cd3d745625b97efc9a94b8a005f778f4921bcf059d4dc4",
     "shared/project-browser/useTreeActions.ts": "de5e03c92a97f1d057efc27c34c948ce0cedb6d7fee413c74e7214308b14c46c",
     "shared/project-browser/useTreeGesture.ts": "943305d0214bba7a47f5b8e37e6a2be285aaa8558c53789f30e95f6ec20fbdd8",
