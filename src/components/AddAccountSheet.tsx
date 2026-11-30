@@ -32,10 +32,15 @@ function resultMessage(result: AccountImportResult) {
 export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps) {
   useLanguage();
   const fileRef = useRef<HTMLInputElement>(null);
-  const currentOpen = useRef(open); currentOpen.current = open;
+  const currentOpen = useRef(open);
   const [oauth, setOauth] = useState<OAuthState | null>(null);
   const [busy, setBusy] = useState(false);
   const [importing, setImporting] = useState(false);
+
+  useEffect(() => {
+    currentOpen.current = open;
+    return () => { currentOpen.current = false; };
+  }, [open]);
 
   useEffect(() => {
     if (!open) setOauth(null);
