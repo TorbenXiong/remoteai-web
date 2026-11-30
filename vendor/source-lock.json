@@ -3,7 +3,14 @@
   "revision": "efb66ec4b82b724dc417b013844b6388258b0cac",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "7fe6c2d9b5fbfe7a956fd1c24120aa793f8aeb8f"
+    "revision": "fc09de3d365ddfe64e7e61ed9c609c65e7aab63b"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "efb66ec4b82b724dc417b013844b6388258b0cac",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -96,7 +103,7 @@
     "shared/downloads/manager.ts": "b969f818bd3df1fccf4362c53cd81180b77f33fdaea869785b541b8f05402b70",
     "shared/remote-chat/downloads.ts": "66c7d42d7cc62a736ea72475c2a5e1341d0a183df385f179e534c7dd8eda3c97",
     "shared/downloads/chunkRanges.ts": "51b12b692e51f8443af73ce031301cd2bf60fc7f963e115c2221482dbfc7b495",
-    "shared/downloads/storage.ts": "7b23988d013bcdf99679c589255f3156ee58f0e81d1bcef69252e9de85c17040",
+    "shared/downloads/storage.ts": "dd2522f7f508e5da03c820cad45d364b0dffc729f883443d435050a6b8f8a467",
     "shared/downloads/types.ts": "35bf209e4f3ab87ee562bbadf66a2299e21becf3791e49b5660197b90285f8dd",
     "shared/remote-chat/views/ChatFilePreview.tsx": "36abe35b78bd582e726f8ac94291b7cce89f6cc10edd780c159bd7e91ef29bf3",
     "shared/remote-chat/fileDownload.ts": "8b12c3cb8d3f496c1f37a4d5532ad381567d999adc35b8588a7fa64f18b4abe1",
@@ -248,7 +255,7 @@
     "shared/remote-chat/fileErrors.ts": "f236ca7de3b7441c892f63af878be4ba767e7a67a66542c1690226d6a4dd6c65",
     "shared/remote-chat/downloadRetry.ts": "50e58c8db3514b4a5ae8577a68992254a0d4356bcceab83673448906bbf55758",
     "shared/remote-chat/previewDownloads.ts": "80e26ba3f1f598349c2205a5a6a1c1be0289e2cc08a789eb722e6229b4a0014e",
-    "shared/downloads/saveDownload.ts": "35acfbd131749374bac366d3b15431274104d7da922174d56074d44501e04855",
+    "shared/downloads/saveDownload.ts": "79023672a5f2017e77b8e90ac0a5733dd15d34cad49d0687503a7e4caff9c8e0",
     "shared/lounge/attachmentCache.ts": "50362bf256a1649ed2af0e97ddcdab06cc57404eb67ef7dc2ed35288275c8e1c",
     "shared/lounge/browserAttachments.ts": "8d7bdf0942d5f37fce950b8e4b5d459376880d14052c81174007e2f20daf16c5",
     "shared/lounge/controller.ts": "ed126152695566af302d1b7f6fe096fd17f2d406ad5b382897440d255c588161",
@@ -499,7 +506,7 @@
     "shared/terminal/sshConnectionValues.ts": "27044e01ef67c9c749e6359ed4f0302b551ef63a8423039dac282ae80a4fab81",
     "shared/downloads/openDownload.ts": "644ae86729513f161b373d6d39eca9552c1831092e4f89050bda39c1b0f72458",
     "shared/downloads/shareDownload.ts": "3936477611030eee22e7af35fa7dcbd05e0202d318f0c8d720252cd2c6cbd353",
-    "shared/downloads/transfer.ts": "bca3b9a9d99041974973b104f8aa2c208379db092874719641bc41a584260c64",
+    "shared/downloads/transfer.ts": "56214aa735d367907dd371b666508fae0aef90c7796b1d11cb736f3aeb888b5f",
     "shared/downloads/monitorDownloadSpeed.ts": "26c5436d791ff29c5f2510a980a3eba870c65f0446899a79adb99b8569e28b5d",
     "shared/terminal/sshDownloadClient.ts": "2b32c0ff8486ab9a305f80cde6ca709ad37ac10573352a535fa38be5c01d8b6e",
     "shared/downloads/managedTasks.ts": "329b9c41cd3f7b816c8c74cafc805a3fe75dc5f90349f1b1b6c87f32a28cf60c",
@@ -2142,6 +2149,8 @@
     "shared/terminal/pathLinks.ts": "a23f5518f780eb99162544671d1418cd7bb380baa3bd6bff8414c50489705301",
     "apps/desktop/src/pages/codexGui/terminal/pathFiles.ts": "8cae29b9c009674241a6394dcd89afd5e5b5cd4ef7ee46c4484c23aa1301c9e7",
     "apps/desktop/e2e/terminal-path-harness.tsx": "1e5a6898b520a552c42769ecfc2972b6b788730539937a7293205e7109c3d7b7",
-    "apps/desktop/e2e/terminal-paths.pw.ts": "5dc645f06a8defea60ae4be9064d6bca5646e124efff8bce9880580da572f488"
+    "apps/desktop/e2e/terminal-paths.pw.ts": "5dc645f06a8defea60ae4be9064d6bca5646e124efff8bce9880580da572f488",
+    "shared/downloads/browserStorage.ts": "7b23988d013bcdf99679c589255f3156ee58f0e81d1bcef69252e9de85c17040",
+    "shared/downloads/backend.ts": "447ec8ffe9939b576bf71f2bceb6a27cc04d6223f9966192d5ba5b09c25525cb"
   }
 }
