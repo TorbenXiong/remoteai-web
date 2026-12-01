@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "bfe3f0758e772b0b098af60f4bf8f549d84b0056",
+  "revision": "ef48cc2cb6ed624c2b8d112ac4d003cde6546cb4",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "a0e432258325977ec6d2c8931ae03a8bef352e98"
+    "revision": "0bff949fd8c469876f069c94f8035981ae645ed3"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "0ea0be810c3ae01afad8fa6133c08eb3d845bc3b"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.53/remoteai-i18n-0.1.53.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.55/remoteai-i18n-0.1.55.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -2192,6 +2192,11 @@
     "shared/companionPet/skinStorage.ts": "ac1fbed13e7ba1d20f5fa4eb01d934bde28cc1b6fffa9c76dd245676977770c6",
     "apps/desktop/src/api/quotaDisplay.ts": "80a9fc529f8316c094c414a81efe11c0d2827f2436fbdc56b49bccd4375a5f3a",
     "apps/desktop/src/utils/providerTokenUsage.ts": "7a5462f8f14250f9d354b77a9b58d2968817620e6becbe7ce6b9021e2bf1b80a",
-    "shared/companionPet/PetPosePreview.tsx": "f8ac75877c397ca1114237c5f1818b299d94b97e42e2c23a27d255e7887e361e"
+    "shared/companionPet/PetPosePreview.tsx": "f8ac75877c397ca1114237c5f1818b299d94b97e42e2c23a27d255e7887e361e",
+    "shared/storage-cleanup/CleanupPage.tsx": "6ffdf57900c7045ac92fc907b44ca2615681585387548c15655f697b69c233b1",
+    "shared/storage-cleanup/browser.ts": "995a643519092cecf6ec8d2ed40e2994151a67bb39a321e767658e9078b9dd0a",
+    "shared/storage-cleanup/types.ts": "575c6bd674d967b8169bb6f918d1356d95707b20ad067a8f269405f8ed443301",
+    "shared/storage-cleanup/useCleanup.ts": "04acbb2c7b68e3cc456195bdf9a695c14ce19e14db8ef8f522789b9601dd1868",
+    "shared/storage-cleanup/cleanup.css": "347ff468da639e88d75dc362ab6a4b24e15b65558331927331d34cd6964e0919"
   }
 }

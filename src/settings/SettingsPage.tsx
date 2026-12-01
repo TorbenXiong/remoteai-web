@@ -33,13 +33,16 @@ import { AccountAvatarButton } from '../../../../shared/lounge/AccountAvatarButt
 import { accountLabel } from '../../../../shared/lounge/accountLabel';
 import type { LoungeController } from '../../../../shared/lounge/controller';
 import { StatusRefreshSettings } from '../../../../shared/codex-status/StatusRefreshSettings';
+import { Trash2 } from 'lucide-react';
+import { CleanupPage } from '../../../../shared/storage-cleanup/CleanupPage';
+import { browserCleanup } from '../../../../shared/storage-cleanup/browser';
 import { petText } from '../i18n/petText';
 
 const PetSettings = lazy(() => import('../../../../shared/companionPet/CompanionPetSettings')
   .then(({ CompanionPetSettings }) => ({ default: CompanionPetSettings })));
 
 type Panel = 'profile' | 'refresh' | 'totp' | 'password' | 'about'
-  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'companionPet' | 'codexStatus' | null;
+  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'companionPet' | 'codexStatus' | 'cleanup' | null;
 
 export function SettingsPage({ totpManager, loungeController }: {
   totpManager: ReturnType<typeof useTotpVault>; loungeController: LoungeController;
@@ -63,6 +66,7 @@ export function SettingsPage({ totpManager, loungeController }: {
     if (confirmed) void dispatch(signOut());
   };
   if (panel === 'about') return <AboutPage onBack={close} />;
+  if (panel === 'cleanup') return <CleanupPage service={browserCleanup} t={t} onBack={close} />;
   return <>
     <div className="page-body settings-page">
       <div className="settings-layout"><div className="settings-profile-group">
@@ -99,6 +103,7 @@ export function SettingsPage({ totpManager, loungeController }: {
             value={totpManager.cloudSyncEnabled ? t("client.settings.on") : t("client.settings.off")} icon={ShieldCheck}
             onClick={() => setPanel('totp')} />
           <QuotaWindowSyncGuidance />
+          <SettingsRow label={t('client.cleanup.title')} icon={Trash2} onClick={() => setPanel('cleanup')} />
         </section>
         {profile?.role === 'admin' && <section className="settings-group">
           <SettingsRow label={t("client.settings.adminConsole")} icon={Grid2X2}
