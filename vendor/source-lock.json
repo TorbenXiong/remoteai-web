@@ -3,7 +3,7 @@
   "revision": "57147d125dfb213b1a59ad97845634911d12877c",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "bf0d561757f09154d6925797545d93ef5673edcb"
+    "revision": "0823d749ad891a3ebbb39f67edd9d67371f8af06"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -659,7 +659,7 @@
     "apps/desktop/src/pages/codexGui/threadModelSettings.ts": "981b962d7b73e6e37afd331d5b753f6912718644f1089b7b2b802da660c33519",
     "apps/desktop/src/pages/codexGui/modelCatalog.ts": "1bf2d8351adb9a6fc6c06a3b7e221d854eb7bda46906417e06aa752ceeadf0ef",
     "apps/desktop/src/pages/codexGui/threadTitles.ts": "87ed9afb755e7b1d9dbc7473c45c158144d4113ee63364e4e024533d367b61bd",
-    "shared/platform/localBackend.ts": "eeae43928b02407cb4c02ebcf89eccb2ad3f624fb36fed17413b1325b283d8d7",
+    "shared/platform/localBackend.ts": "936e6fe0849306db127d2de899a15c45c667a6b0f599266f4c0f5ddfd350c368",
     "shared/conversation/webEvents.ts": "5d05a5d87a7f83ddaf7a814e57c6624aca5deefa0831525b53b569894fc724d8",
     "shared/remote-chat/composerAttachments.ts": "d5747d332e29ab60a819262e0cd7376b6dea6192e899328c506f70c835d86242",
     "shared/remote-chat/framing.ts": "643d1303d7588fa983e8870b5f2d17834a9ff4603c80e197d60664e9ec5ddf86",
@@ -2178,7 +2178,7 @@
     "apps/desktop/e2e/BrowserAnnotationHarness.tsx": "8729c74ad0c80ff70eaec863f8d8bb4eebac83b14a05279fd286779ec7d511dd",
     "apps/desktop/src/pages/codexGui/queueMerge.ts": "dea06e1fbb32abdb5483f68b0733ffacf759ed2f8fe3d38e51d21c307acb247c",
     "shared/downloads/synchronization.ts": "f0e44e5ba397c3181a2a04433eabfb1d63d519e87beaffbefdc100315658c464",
-    "shared/platform/hostedWebCredentials.ts": "f1f0843bed107a69b764ab41ad254788b6f165811d777baab537c2dc1ae6ebf7",
+    "shared/platform/hostedWebCredentials.ts": "d314673f2112f8174a6d6531ed33f4a7b507332a1e3f5972a2e3d6779ae760f7",
     "shared/lounge/historyRemovals.ts": "743b135c6205df27583913ed324f2e9c769199f5690e19c78ddf923f70a1e311",
     "shared/lounge/historyRemovalActions.ts": "919615af96e1d1fa96160acd6bdc8a26f63471ee6a9d8e15f48076099f0cfc4f",
     "shared/lounge/historyRemovalSnapshot.ts": "ef7479a08f747ae4e3a126e853dbbe3215d2c0e8d34e8acc26e88196c6b7dda6",
