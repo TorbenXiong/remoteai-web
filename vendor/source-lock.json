@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "53b8b2fd14319cbe88332a52b083c393ce0837ef",
+  "revision": "927dfe579a0409032e807898c3c3f0df94990645",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "4998e5799984d08f780152f6592983c30dc4f062"
+    "revision": "fb0af5026c9b974c6238dffe5fcee73cbfe96cec"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -677,7 +677,7 @@
     "shared/remote-chat/testing/gitFixture.ts": "c4d6f6b9f5d3312a8c7b20e54ceadceceb3609cbbe1e422cf58883e6a86de467",
     "apps/desktop/e2e/ssh-mentions-harness.tsx": "c7f3e623193cb7f1238d71d5cc93275ef8bf1a5267123a5febd36f86986b9251",
     "shared/chat/imageEditorAsset.ts": "f56ccb341888de7484fdd5a4b230aa1f7b8aee2fee1572d72f18e5ba6d7accac",
-    "shared/chat/imageEditorScript.ts": "4f3f2f66482026d000f785fb0dc5e13a59ffb5b65794ed299410671e3461202f",
+    "shared/chat/imageEditorScript.ts": "1e73638b90d9d06390dc065cdb1712bea5d5c498fa712b0e0880d7217e74920e",
     "shared/chat/WorkspaceDrawerTab.tsx": "69c9e8509a5f386089cd5e59a7662d75c624f7c51bde48db90528112ca8d7643",
     "shared/layout/useSheetDrag.ts": "8ef7d71ee9be3f02b3ba6d5b813493bb1c114f71d10038ef77789d5f5081fd7c",
     "shared/realtime/reconnectBackoff.ts": "3dfbd223824809c2f146bfe8fa7be1a7252aa118967632d32cd5cc7eadf18187",
@@ -1216,9 +1216,9 @@
     "shared/remote-chat/views/VirtualCommandText.tsx": "ebd90c4ed9ddb38656bc28f2588436830ec5c8e2c486fd68c5493f826aad6e05",
     "shared/remote-chat/testing/gitRepositoriesFixture.ts": "e23506999c139dcfa08ac587171c95826c2efa35a95766f55cfd9eaed59465f2",
     "apps/desktop/e2e/ssh-mentions-harness.css": "e9547fc972b9e7baaad92f710a02f02ea50b89a6986c35c2b443bb00f19de5ac",
-    "shared/chat/imageEditorDrawing.ts": "a10f3f1f2af57a923d6fbdf8fd0a4539f3c70b6c1ff8ff652fc40aa58d375b14",
+    "shared/chat/imageEditorDrawing.ts": "8f652214fa5efe2d300a9acf0bab267bdd8560c88268c4f6a9d4e02fb1f079a4",
     "shared/chat/imageEditorDialogScript.ts": "5fa2148d20db962c5a4329f3a3bf5c14f351a7c8373d1d3dc4e026422c159fee",
-    "shared/chat/imageEditorViewport.ts": "0980fe4699cdfaaed7584d764eee1cefd18e6ac2c85fd53029139bb80f8bfec3",
+    "shared/chat/imageEditorViewport.ts": "ee060acd1f2998fd457866178cbcbb65f20b5d2372ed3e6ac68e763811dd00ae",
     "shared/chat/workspaceDrawer.css": "260d1397d43fa426778f056f280b03ffd6cd849d25625fbec17d1902f59b10da",
     "shared/sheets/dragDismiss.ts": "2b2ab19c531377d64a47ab89a254e01a1b3f0d83a726aa744deb9cb12ecf797f",
     "shared/lounge/groupReceipts.ts": "c9f8f9d826b50b8442b2f1d01a833961bb0275a113c2bbd252bc527060292af6",
@@ -1570,7 +1570,7 @@
     "shared/conversation/GuiMessageSettings.module.less": "80006c552ae3c4203e17eca6bad94ca761bcd9a728269db728b88189a6a03ecf",
     "shared/chat/imageEditorControls.ts": "f3898df0bf02c22e7843631961838cf2b2c594ac0a03c8f1491d390b296e3f49",
     "shared/chat/imageEditorIcons.ts": "14e65c84d751fd3e3a90e39968ff01d8a553f74ab558ab283e9a5ce725114661",
-    "shared/chat/imageEditorStyles.ts": "a737b751b4d63bc28a537523baa6b89d2761aa4c2aea2c5e37639ab1eb446b46",
+    "shared/chat/imageEditorStyles.ts": "453cbf812ddc44b8b9b8815c5e28e0edbf4d77f3c537327083a0ea5c5babdebd",
     "shared/chat/imageEditorDesktop.ts": "d632154281492659a99fee1d3b4ea5aef7ec10512a1ed60a10419fe8e3a48a7b",
     "shared/chat/imageEditorDesktopStyles.ts": "569897cc4ce0721ae903e5950c9d2af03271eb34d61e656454b8da311512fb21",
     "apps/desktop/src/pages/codexGui/UserMessageEditor.tsx": "2750c65b920d93de45749b7627bd95af29720bda4dfed7e879108479bfe692e4",
@@ -2192,6 +2192,7 @@
     "shared/accounts/AntigravityAccountModal.tsx": "6b93ec8c2c7267a413000fd21c8054a2c157eb0dfe249a9df1eb607572b28456",
     "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8",
     "shared/accounts/AntigravityRemoteAccounts.tsx": "9ef90459a5b047118860a87035a639e1735050e468c2cb74f835a2d5bedbdaf6",
-    "shared/accounts/AntigravityAccountModal.module.css": "6deb8a8b039acbcd2b9eff442b5ebfd4d510700cffb25e1185cdc0063acf1057"
+    "shared/accounts/AntigravityAccountModal.module.css": "6deb8a8b039acbcd2b9eff442b5ebfd4d510700cffb25e1185cdc0063acf1057",
+    "shared/chat/imageEditorBounds.ts": "02046014966837e991eea7d025ceac208212459c885681de15662e70e6b3276b"
   }
 }
