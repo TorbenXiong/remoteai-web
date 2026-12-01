@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "cec0539ddbc11b43ebb00a63e95508f3d220d228",
+  "revision": "b814fe1144317f85e6970928e56d446355f92306",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "5656bef4cbe1bf7caf48e275a128bb895f581a9b"
+    "revision": "382ab3fa28952a170b8def8314d918a5a79b9fec"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2164,10 +2164,10 @@
     "shared/testing/browserTabSorting.mts": "169bde2344e02821a827698b3123f05982714d887b3df45b96e9675e495690d1",
     "shared/provider-market/browserTabDrag.ts": "580bbb04b66669c85a27a6b035a81f142052a55812d1146db2bf7e9b94c4ec30",
     "shared/provider-market/browserTabDragLayout.ts": "9776d4a6637663e1c36e9b2a57d55da87d6e12cf747ea0c23d4eadd1121cffc4",
-    "shared/storage-cleanup/CleanupPage.tsx": "6ffdf57900c7045ac92fc907b44ca2615681585387548c15655f697b69c233b1",
+    "shared/storage-cleanup/CleanupPage.tsx": "7dcbcae23fa0c73307f3d837415aad7d66cda774ad8e7c23bc79b99c0c09a893",
     "shared/storage-cleanup/browser.ts": "995a643519092cecf6ec8d2ed40e2994151a67bb39a321e767658e9078b9dd0a",
     "shared/storage-cleanup/types.ts": "575c6bd674d967b8169bb6f918d1356d95707b20ad067a8f269405f8ed443301",
     "shared/storage-cleanup/useCleanup.ts": "04acbb2c7b68e3cc456195bdf9a695c14ce19e14db8ef8f522789b9601dd1868",
-    "shared/storage-cleanup/cleanup.css": "347ff468da639e88d75dc362ab6a4b24e15b65558331927331d34cd6964e0919"
+    "shared/storage-cleanup/cleanup.css": "c64e963124dfe63ced1120ac86b9cef7de586c018f490c1715732f62e6ee297c"
   }
 }
