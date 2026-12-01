@@ -1,5 +1,6 @@
 import type { AuthSession } from '../types';
 import { ClaudeAccounts } from './ClaudeAccounts';
+import { AntigravityAccounts } from './AntigravityAccounts';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { useCallback, useState } from 'react';
 import { Empty, PullToRefresh, SpinLoading, Toast } from 'antd-mobile';
@@ -31,6 +32,7 @@ export function AccountsPage({ session }: { session: AuthSession }) {
   const [switchId, setSwitchId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [addingClaude, setAddingClaude] = useState(false);
+  const [addingAntigravity, setAddingAntigravity] = useState(false);
   const [consumeDeviceName, setConsumeDeviceName] = useState<string | null>(null);
   const detail = accounts.find(account => account.id === detailId);
   const target = accounts.find(account => account.id === switchId);
@@ -60,7 +62,11 @@ export function AccountsPage({ session }: { session: AuthSession }) {
         <AccountOverview count={accounts.length} online={online.length} privateMode={privateMode}
           refreshing={refreshing} consuming={consumingQuota} busy={usageBusy} onConsume={openConsumption}
           updatedAt={lastRefreshAt} onPrivacy={() => setPrivateMode(value => !value)}
-          onRefresh={() => void refresh()} onAdd={source => source === 'codex' ? setAdding(true) : setAddingClaude(true)} />
+          onRefresh={() => void refresh()} onAdd={source => {
+            if (source === 'antigravity') setAddingAntigravity(true);
+            else if (source === 'claudeCode') setAddingClaude(true);
+            else setAdding(true);
+          }} />
         {loading ? <div className="page-loading"><SpinLoading /><span>{t("client.accounts.loadingAccounts")}</span></div>
           : !accounts.length ? <Empty description={t("client.accounts.noAccountsYetSelectAddAccountToGetStarted")} />
             : <div className="accounts-grid">{accounts.map(account => <AccountCard key={account.id}
@@ -69,6 +75,8 @@ export function AccountsPage({ session }: { session: AuthSession }) {
               onSwitch={() => setSwitchId(account.id)} />)}</div>}
         <ClaudeAccounts session={session} devices={devices} preferredDevice={selectedChatDeviceId}
           privacyMode={privateMode} add={addingClaude} onAdded={() => setAddingClaude(false)} />
+        <AntigravityAccounts session={session} devices={devices} preferredDevice={selectedChatDeviceId}
+          privacyMode={privateMode} add={addingAntigravity} onAdded={() => setAddingAntigravity(false)} />
       </div>
     </PullToRefresh>
     {detail && <AccountDetails key={detail.id} account={detail} devices={devices} privateMode={privateMode}
