@@ -97,7 +97,7 @@ function WebChat({ session, device, selected, reportHost, ...props }: Props & {
   device?: RemoteDevice; selected: boolean; reportHost: ReportSshHost; chooseDevice: (id: string) => void;
   deviceRefresh: ComputerListRefresh;
 }) {
-  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device));
+  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), selected && Boolean(device));
   useReportChatUnread({ deviceId: device?.deviceId ?? '', sidebar: chat.state.sidebar,
     report: props.reportChatUnread });
   const desktop = useDesktopLayout();

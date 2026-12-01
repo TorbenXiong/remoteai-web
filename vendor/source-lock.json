@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "36bd74c951a6b3a1fa26b2b4e351e3d3ab8f5cb5",
+  "revision": "8b7d0a3f97ffbd1153b7baeac8ae5a467677d59d",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "142593e65ef434c676628c935b2f86eef5624818"
+    "revision": "69ec1ff0ad177c181c79ac9206b3876443b1d217"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -354,7 +354,7 @@
     "shared/port-mapping/socket.ts": "e759533a0a9073352022422d74539119e71acb49b0528ed2f40c29439675ec57",
     "shared/browser/automation.ts": "c9300832a8edcd17c76168593d9c1472dd4af77d2d8279ef27cc89b0391de1af",
     "shared/remote-chat/views/HistoryContent.tsx": "bd88b4ad0d02972d5481ff3479d95388839529a0e855ecd4a498b28c0b866a4d",
-    "shared/remote-chat/views/useMobileHistoryAnchor.ts": "0a54b8469d90a0fc5df18721c72e0a797b5cb9099b84c620eca584c12f38c083",
+    "shared/remote-chat/views/useMobileHistoryAnchor.ts": "da29a535e45f53dcfe57e1620139d38fc4444609f9caee1542b525b40dcdf258",
     "shared/chat/useCommittedCallback.ts": "3a7c27f5637c3b57ad801dcbe1835fb11c1b9e02abd942867467934ab6349e83",
     "shared/remote-chat/client/messageProps.ts": "87c52cd3799c92dcb6833c9f958050cda8771fdde007fb482ecfc1743ece83dd",
     "shared/chat/useConversationEntries.ts": "7dda02766e75d2113797c4216d119c7ae457c654b3a048435c42f29cff29e7dd",
@@ -365,7 +365,7 @@
     "shared/conversation/turnTiming.ts": "de8270c15839dc02c294bc320184590c05e390d63a316945cbeb82e1ac4ec034",
     "shared/remote-chat/views/formatters.ts": "08d5df888b77a41286d60632e70a4b0bc5d835a9bd611597709ff721aa0509d1",
     "shared/remote-chat/views/ChatWorkDrawer.tsx": "4697ae7e10fc0ada355e3fceefcdff5fd09037e99f804811eeca08c24e02f789",
-    "shared/remote-chat/views/useHistoryScroll.ts": "2ded151511f42684ae1a401d7d99bc7d424293b706574ad690c1a7db101fdfde",
+    "shared/remote-chat/views/useHistoryScroll.ts": "51822a9eade258402eabfdb8a3a8c21e005e982a7e87f90518f428740a8fe241",
     "shared/remote-chat/views/ChatMessage.tsx": "c4739e56a93fe4e3ba8c0642900321613fcec5712c538e0b784640e1a49a7a52",
     "shared/remote-chat/views/ChatTurnDetails.tsx": "1022150def5a585fb05477ac84f3571f11417a93ebf17114f3b2c81d70935e33",
     "shared/remote-chat/views/ChatTurnSummary.tsx": "c4cb577ee96b1e785d738e6f63c0a5d8abd3eb1f83e48db702bb64792bfd8e35",
@@ -972,9 +972,9 @@
     "shared/conversation/autoSwitchSettings.ts": "856dd57ac2081d1e012001502b93708261eb9def2cd708c77b97d02ca30535b4",
     "shared/remote-chat/diagnosticSchema.ts": "d33f7bd306b5be0258fdaa154d2461b37e1e356deb0ca14b1a219239875fbe8d",
     "shared/port-mapping/service.ts": "01bcdf769c7a9ed77442063b0620760126e016b475e5feb88899a1ec4476858a",
-    "shared/remote-chat/views/MobileHistoryContent.tsx": "101d99104c8f56dc76384623e2490b9bd1d271b2583b5503f25a108057d67208",
+    "shared/remote-chat/views/MobileHistoryContent.tsx": "7879076171786bfd2ef293e4f48741a65650ce77add7100cf22296e20726b637",
     "shared/chat/virtualScroll.ts": "958c14c640123073aaa4ff7b9206c7c18032819faed3173f25dd9520cd8ec5cc",
-    "shared/remote-chat/views/mobileHistoryObserver.ts": "4d2534163b2124918e158a4ee523794351ccc80827c5c4ed3b807c392b370db1",
+    "shared/remote-chat/views/mobileHistoryObserver.ts": "b5fd4333fd6d6c7b227079ab7539e58cc8f82fa27da523fafa43bbacbe390789",
     "shared/conversation/continuation.ts": "6ba4f87b80f292bf061118167cd89760637795136123f336d7ff966a6f7bebce",
     "shared/chat/turnGroups.ts": "db997f471bb8d6b3ac2c7e6ad1c205680caaabcc1163b05ab171b6501b4269a4",
     "shared/chat/processContent.ts": "108093f38c7245747fa8ce539e83cde76c8ba02e4a732df6363e70caaa9ab8f5",
