@@ -38,10 +38,11 @@ interface Props {
   sshDiscovery?: boolean; closeSshDiscovery?: () => void;
   deviceDesktop?: { deviceId: string; close: () => void };
   acceptDownload?: boolean;
+  acceptBrowserAnnotation?: boolean;
 }
 
 export function ChatPage({ session, devices, active, openAccounts, deviceDesktop,
-  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, reportChatUnread }: Props) {
+  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
   const dispatch = useAppDispatch();
@@ -81,6 +82,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
         <WebChat session={session} device={chatDevice} devices={devices} selected={selected} reportHost={hosts.report}
           reportChatUnread={reportChatUnread}
           deviceDesktop={deviceDesktop?.deviceId === chatDevice?.deviceId ? deviceDesktop : undefined}
+          acceptBrowserAnnotation={acceptBrowserAnnotation && selected}
           acceptDownload={acceptDownload && selected}
           tokenSummary={tokenSummary && selected} closeTokenSummary={closeTokenSummary}
           sshDiscovery={sshDiscovery && selected} closeSshDiscovery={closeSshDiscovery}
