@@ -1,16 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "a4d3c5250d00ad8d08d8be62333bb0f83a74f9f1",
+  "revision": "04624555917306c8041ea435ce7dc0d7d82d6a0a",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "31b32475c14df943a4c322be540dffa2f94c922b"
-  },
-  "retainedTestSources": {
-    "repository": "https://github.com/piperhex/remoteai",
-    "revision": "7802db347b48d89578370bd0fe7c5605c02fba7d",
-    "paths": [
-      "apps/desktop/e2e/"
-    ]
+    "revision": "934d40cf4bb126d3e81773439042421842c0cd19"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -117,7 +110,7 @@
     "apps/desktop/e2e/font-size-harness.tsx": "f513b82848c8791cb587517c4968a4161a7558f1f91060ad710c8f7bc9b24c30",
     "apps/desktop/e2e/git-virtualization-checks.ts": "91714b29119add791bb352b1617d0ac642ca28544b7e92875ec3bea9427e463f",
     "shared/remote-chat/views/ChatImageEditor.tsx": "3aeb07a53c81d527596516fb97a34f7bc1563dbd340af1ba4a21db406090fae0",
-    "apps/desktop/e2e/image-preview-annotation-harness.tsx": "f2355d0634d4d0047d2bee430c7dbfc0fa9d690e8ab7f7b209423528fbe5cbe9",
+    "apps/desktop/e2e/image-preview-annotation-harness.tsx": "7a045cc12cb3c8804e519061619b45ace6bf231c59b2567271e47983a557a163",
     "apps/desktop/e2e/json-preview-harness.tsx": "ee7126005fa7343212c489c1abda62879d00b7c375281472e7758ed1e5adb662",
     "apps/desktop/e2e/message-edit-harness.tsx": "a0132f42d73cde9f16adf24141c19b9b0511916126f666d203b96ace9c19b2d6",
     "apps/desktop/e2e/message-edit-checks.ts": "f9f88590d997bd267486e8ee139373e0ea767769d4d266a8ddcd9ec17699444e",
@@ -195,7 +188,7 @@
     "shared/legal/AgreementConsent.tsx": "7f81c1bafb923942ae9ec23b70c7ad19fb6d79e10628887f91099e983c3f3e72",
     "shared/legal/useAgreementConsent.ts": "27e80e0c8b705249e25bc04a3c0a9280b7ab44cbf01f566d46769f9fe65eefd1",
     "shared/navigation/PageSwipeContext.ts": "7c84446bb0864d68c94d559cad8dfd686299b9a888a9827e385161130c7fca83",
-    "shared/remote-chat/views/ConnectedChat.tsx": "2efae2944af886f3baeab10828df3c70d8085a82da23465e55efa4c08248f743",
+    "shared/remote-chat/views/ConnectedChat.tsx": "48003f2e2a949696f5ae9b7f9795bd0e259144d57cf30a3c55f657b92eb3ea85",
     "shared/downloads/useDownloadConnection.ts": "ebed873bdb88001a04fd2a9fb61c9b60043130c129050130481cbab1bd0608fc",
     "shared/remote-chat/useRetainedChatDevices.ts": "cf9b84e565a3208e3b6746651c9f1a7b64ae1733976b47fa7b569f63aa2e0cf1",
     "shared/remote-chat/ComputerSearchBar.tsx": "b10e8f111c7974063ba49b5b406760aa5c2b98f124d5822a9210d268620e9801",
@@ -534,7 +527,7 @@
     "shared/conversation/GuiChatSettingsButton.tsx": "de0c756e0748654a1f65e900110ffff38c241850b648d4e4c86bc32e5da0edf5",
     "apps/desktop/e2e/font-size-harness.css": "e2e5f5565a0e4d22268f423337c4a68b188ad5db97c8a15d227e107ac0b85482",
     "apps/desktop/src/pages/SettingsPage/index.module.less": "d80f7c94ab996a31ab0de110d9091a76a550d3395ebdc75fcb7aa648442af7b6",
-    "shared/chat/ImageEditor.tsx": "dbe45086fcd87f3716320757454158e7c93b8273b67d208073e38ed4c24815c8",
+    "shared/chat/ImageEditor.tsx": "dda45022ed9c56c1d71aa92a78b97bc9447ca2a4cd8cc4456740c207f0e38231",
     "shared/file-preview/workspace/api.ts": "da1c32c9fe12adb1f7cddfb29c48914091dbd6520faf7a1c87eb7ef92c88c8ae",
     "apps/desktop/src/pages/settings/ProjectBrowserSettingsCard.tsx": "e08764cc504c0010266928dd21edd1fd2ab4fd4986ee4871f5678ab1da9082f0",
     "apps/desktop/src/pages/codexGui/remote/RemoteUserMessage.tsx": "0ec0e5ed110e9b4a0353707bb97b5886f83a8ccc0ce7950326e928e948ef623a",
@@ -2175,7 +2168,7 @@
     "shared/cli-gui/useCliImageAnnotation.ts": "804600387ba45354ee9d0792edbf5b3e9ac793404e901e0769435181f2564b1f",
     "shared/browser/useTabAnnotationRequest.ts": "d4907a9aa09d31121f0412764e051edd13786f2a2aea90a615567c31e4047dab",
     "shared/provider-market/BrowserTabContextMenu.tsx": "25314d03ba9eae77c1299bcf750851412c5cd08279f3c8450df0e140b7ea4c19",
-    "apps/desktop/e2e/BrowserAnnotationHarness.tsx": "a3ea3d62c70ceb70554a7280b85db2ab9c5a431cb2fa24efdfe30d831766a383",
+    "apps/desktop/e2e/BrowserAnnotationHarness.tsx": "8729c74ad0c80ff70eaec863f8d8bb4eebac83b14a05279fd286779ec7d511dd",
     "apps/desktop/src/pages/codexGui/queueMerge.ts": "dea06e1fbb32abdb5483f68b0733ffacf759ed2f8fe3d38e51d21c307acb247c",
     "shared/downloads/synchronization.ts": "f0e44e5ba397c3181a2a04433eabfb1d63d519e87beaffbefdc100315658c464",
     "shared/platform/hostedWebCredentials.ts": "f1f0843bed107a69b764ab41ad254788b6f165811d777baab537c2dc1ae6ebf7"
