@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "f5e9f951777f4a9a089f4d577059dea2bc126373",
+  "revision": "7802db347b48d89578370bd0fe7c5605c02fba7d",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "06526b501e20445709be1074032947bdb124d719"
+    "revision": "3d3440c873a9a59a01084eb91f69631b9b2d8a07"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -652,7 +652,7 @@
     "apps/desktop/src/pages/codexGui/threadModelSettings.ts": "981b962d7b73e6e37afd331d5b753f6912718644f1089b7b2b802da660c33519",
     "apps/desktop/src/pages/codexGui/modelCatalog.ts": "1bf2d8351adb9a6fc6c06a3b7e221d854eb7bda46906417e06aa752ceeadf0ef",
     "apps/desktop/src/pages/codexGui/threadTitles.ts": "87ed9afb755e7b1d9dbc7473c45c158144d4113ee63364e4e024533d367b61bd",
-    "shared/platform/localBackend.ts": "74a131d70de944426c569c80c35ad16126f35b3f694bc7442201de548679977f",
+    "shared/platform/localBackend.ts": "eeae43928b02407cb4c02ebcf89eccb2ad3f624fb36fed17413b1325b283d8d7",
     "shared/conversation/webEvents.ts": "5d05a5d87a7f83ddaf7a814e57c6624aca5deefa0831525b53b569894fc724d8",
     "shared/remote-chat/composerAttachments.ts": "d5747d332e29ab60a819262e0cd7376b6dea6192e899328c506f70c835d86242",
     "shared/remote-chat/framing.ts": "643d1303d7588fa983e8870b5f2d17834a9ff4603c80e197d60664e9ec5ddf86",
@@ -1533,7 +1533,7 @@
     "apps/desktop/src/pages/codexGui/session.ts": "24ac4f72d11f38c99aebcfd987468a06ef2bfcc067f14b9acd640616f2df4f99",
     "apps/desktop/src/remoteChat/guiAccountBalances.ts": "f6749da155c43ade42aa8e45fccca74ee6910f8681b1f69f036345936503a496",
     "shared/provider-market/providerWebsite.ts": "d199e20933fa43a18a0330740f2a1529af188c4a1ac337a01a95adf3f42f4173",
-    "apps/desktop/src/components/TokenUsageDashboard/dashboardQuery.ts": "ac6a5dc3d4d4e774cc41f145330f5c6057210a3e64ad01c1c413a78ebe57fb6e",
+    "apps/desktop/src/components/TokenUsageDashboard/dashboardQuery.ts": "bee9d6f902067bf61619079257f5cb6725cc406b79a4552a19beeec271d4a264",
     "apps/desktop/src/utils/tokenCostLongContext.ts": "51eccc826d86f4835a872495f3085f5003dd37569a3a582150b454dfaa08e799",
     "apps/desktop/src/api/officialUsage.ts": "2e094af8c401e7cb85344b5ce7335c9cbf5d444cc88ed51ba5c7c6b682e75a7c",
     "shared/port-mapping/remoteStreams.ts": "fc8af6dfa71a4d50579f72dbc7f5f4e8565e9c00ff19d30314f27496b8c055c1",
@@ -2170,6 +2170,7 @@
     "shared/provider-market/BrowserTabContextMenu.tsx": "25314d03ba9eae77c1299bcf750851412c5cd08279f3c8450df0e140b7ea4c19",
     "apps/desktop/e2e/BrowserAnnotationHarness.tsx": "a3ea3d62c70ceb70554a7280b85db2ab9c5a431cb2fa24efdfe30d831766a383",
     "apps/desktop/src/pages/codexGui/queueMerge.ts": "dea06e1fbb32abdb5483f68b0733ffacf759ed2f8fe3d38e51d21c307acb247c",
-    "shared/downloads/synchronization.ts": "f0e44e5ba397c3181a2a04433eabfb1d63d519e87beaffbefdc100315658c464"
+    "shared/downloads/synchronization.ts": "f0e44e5ba397c3181a2a04433eabfb1d63d519e87beaffbefdc100315658c464",
+    "shared/platform/hostedWebCredentials.ts": "f1f0843bed107a69b764ab41ad254788b6f165811d777baab537c2dc1ae6ebf7"
   }
 }
