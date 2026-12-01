@@ -50,9 +50,9 @@ test('adds text, custom colors and mosaic to the saved photo', async ({ page }) 
   await expect(editor(page).getByRole('button', { name: '自定义颜色' })).toHaveAttribute('aria-pressed', 'true');
   await editor(page).getByRole('button', { name: '文字', exact: true }).click();
   await editor(page).locator('canvas').click();
-  const textDialog = editor(page).getByRole('dialog', { name: '添加文字' });
-  await textDialog.getByRole('textbox').fill('重点\nReview this');
-  await textDialog.getByRole('button', { name: '添加', exact: true }).click();
+  const textInput = editor(page).getByRole('textbox', { name: '标注文字' });
+  await textInput.fill('重点\nReview this');
+  await textInput.press('Enter');
   const text = await snapshot(page);
   expect(text).not.toBe(clean);
   await editor(page).getByRole('button', { name: '马赛克', exact: true }).click();
@@ -71,18 +71,18 @@ test('adds text, custom colors and mosaic to the saved photo', async ({ page }) 
   await expect(page.getByRole('img', { name: '保存的图片' })).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
 });
 
-test('cancels a text dialog without closing the image editor', async ({ page }) => {
+test('cancels inline text without closing the image editor', async ({ page }) => {
   const clean = await snapshot(page);
   await editor(page).getByRole('button', { name: '文字', exact: true }).click();
   await editor(page).locator('canvas').click();
   await editor(page).getByRole('textbox', { name: '标注文字' }).fill('Discard this');
   await page.keyboard.press('Escape');
-  await expect(editor(page).getByRole('dialog')).not.toBeVisible();
+  await expect(editor(page).getByRole('textbox', { name: '标注文字' })).not.toBeVisible();
   await expect(editor(page).getByRole('button', { name: '完成', exact: true })).toBeEnabled();
   expect(await snapshot(page)).toBe(clean);
 });
 
-test('undoes one action per shortcut press and leaves text undo in the text dialog', async ({ page }) => {
+test('undoes one action per shortcut press and leaves text undo in the inline input', async ({ page }) => {
   const clean = await snapshot(page);
   await stroke(page);
   const first = await snapshot(page);

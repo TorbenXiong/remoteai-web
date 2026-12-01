@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "8b7d0a3f97ffbd1153b7baeac8ae5a467677d59d",
+  "revision": "473088cdb1797deb334c552e981d2c3150540307",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "69ec1ff0ad177c181c79ac9206b3876443b1d217"
+    "revision": "b853c11309fb7cef8ef2aeca91c1fe37340e1a86"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "0cd55172abc707ba0bc968f9d1b8fc7d4d1b4ef2"
+    "revision": "ba5c05557927c2e08028df112551f57b03aaa615"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.59/remoteai-i18n-0.1.59.tgz",
   "files": {
@@ -534,7 +534,7 @@
     "shared/conversation/GuiChatSettingsButton.tsx": "de0c756e0748654a1f65e900110ffff38c241850b648d4e4c86bc32e5da0edf5",
     "apps/desktop/e2e/font-size-harness.css": "e2e5f5565a0e4d22268f423337c4a68b188ad5db97c8a15d227e107ac0b85482",
     "apps/desktop/src/pages/SettingsPage/index.module.less": "d80f7c94ab996a31ab0de110d9091a76a550d3395ebdc75fcb7aa648442af7b6",
-    "shared/chat/ImageEditor.tsx": "0ce4e972079434ba0fcc8b729deacb44afb125383e44ca6030ad3c56a0dc15b9",
+    "shared/chat/ImageEditor.tsx": "9674468b68b07359c70f293b8a1df9bda080948fca99cf7948a08e312499e53b",
     "shared/file-preview/workspace/api.ts": "da1c32c9fe12adb1f7cddfb29c48914091dbd6520faf7a1c87eb7ef92c88c8ae",
     "apps/desktop/src/pages/settings/ProjectBrowserSettingsCard.tsx": "e08764cc504c0010266928dd21edd1fd2ab4fd4986ee4871f5678ab1da9082f0",
     "apps/desktop/src/pages/codexGui/remote/RemoteUserMessage.tsx": "0ec0e5ed110e9b4a0353707bb97b5886f83a8ccc0ce7950326e928e948ef623a",
@@ -677,7 +677,7 @@
     "shared/remote-chat/testing/gitFixture.ts": "c4d6f6b9f5d3312a8c7b20e54ceadceceb3609cbbe1e422cf58883e6a86de467",
     "apps/desktop/e2e/ssh-mentions-harness.tsx": "c7f3e623193cb7f1238d71d5cc93275ef8bf1a5267123a5febd36f86986b9251",
     "shared/chat/imageEditorAsset.ts": "f56ccb341888de7484fdd5a4b230aa1f7b8aee2fee1572d72f18e5ba6d7accac",
-    "shared/chat/imageEditorScript.ts": "1e73638b90d9d06390dc065cdb1712bea5d5c498fa712b0e0880d7217e74920e",
+    "shared/chat/imageEditorScript.ts": "82ba725d287ea0852f0b75bb963ee3b917b8f48e011bdc22d1158e5542684412",
     "shared/chat/WorkspaceDrawerTab.tsx": "69c9e8509a5f386089cd5e59a7662d75c624f7c51bde48db90528112ca8d7643",
     "shared/layout/useSheetDrag.ts": "8ef7d71ee9be3f02b3ba6d5b813493bb1c114f71d10038ef77789d5f5081fd7c",
     "shared/realtime/reconnectBackoff.ts": "3dfbd223824809c2f146bfe8fa7be1a7252aa118967632d32cd5cc7eadf18187",
@@ -1137,8 +1137,8 @@
     "apps/desktop/src/pages/settings/GlobalFontSettingsCard.module.less": "c56ec378ecb89cd0306ee65d7fcfc23409fde2dad68f14117f6c58a7b5661b34",
     "shared/conversation/GuiAppearanceSettings.module.less": "feb8e5e2fabeb2c49e734622a89ab948e3bb74f9212b75182d01cbe6e45bc6b4",
     "shared/conversation/GuiMessageSettings.tsx": "f30eba502e7b8116c215bc915a6c137c9d5071cab62b12fbe42fcd3db903c357",
-    "shared/chat/imageEditorHtml.ts": "548ffb77c8df17c3797d3edf4bc1614befd87673f743360eedafd71efc4096cd",
-    "shared/chat/imageEditor.css": "a69cc4b747ec14aea641c17b2e7026eca712a5b60f8873aa35c0c31583c048b0",
+    "shared/chat/imageEditorHtml.ts": "f199a15651a17725021df48eed8261f3deb29f079401bb187c4dde57c87329ea",
+    "shared/chat/imageEditor.css": "163ebce85e6d53616fd7dd3a419620c8e36be5a09430c90f5414948faa5c9756",
     "apps/desktop/src/pages/codexGui/UserMessage.tsx": "e0472cf8b806363a408701a94d75171ce07ca6172a8d4554ce8aa1b84e648764",
     "shared/project-explorer/ProjectExplorer.tsx": "6014eaad9ef7463c13bd4fcd8bea3a8b93d674dc03f75ba9a755d12f7b0777e3",
     "shared/remote-chat/views/MobileProjectPicker.tsx": "039cbc5d68426408d642168d98bfb97758df9b17fb7f37c37454f87fac0f859e",
@@ -1217,8 +1217,8 @@
     "shared/remote-chat/testing/gitRepositoriesFixture.ts": "e23506999c139dcfa08ac587171c95826c2efa35a95766f55cfd9eaed59465f2",
     "apps/desktop/e2e/ssh-mentions-harness.css": "e9547fc972b9e7baaad92f710a02f02ea50b89a6986c35c2b443bb00f19de5ac",
     "shared/chat/imageEditorDrawing.ts": "8f652214fa5efe2d300a9acf0bab267bdd8560c88268c4f6a9d4e02fb1f079a4",
-    "shared/chat/imageEditorDialogScript.ts": "5fa2148d20db962c5a4329f3a3bf5c14f351a7c8373d1d3dc4e026422c159fee",
-    "shared/chat/imageEditorViewport.ts": "ee060acd1f2998fd457866178cbcbb65f20b5d2372ed3e6ac68e763811dd00ae",
+    "shared/chat/imageEditorDialogScript.ts": "250130179b920e6148a1ac257cec6b35eb109b2cf0c73d4afa45127ce0115728",
+    "shared/chat/imageEditorViewport.ts": "325adbcbb51e04e14046dc09233744e8038b1ef0f940d381a616afd7a9d3ce52",
     "shared/chat/workspaceDrawer.css": "260d1397d43fa426778f056f280b03ffd6cd849d25625fbec17d1902f59b10da",
     "shared/sheets/dragDismiss.ts": "2b2ab19c531377d64a47ab89a254e01a1b3f0d83a726aa744deb9cb12ecf797f",
     "shared/lounge/groupReceipts.ts": "c9f8f9d826b50b8442b2f1d01a833961bb0275a113c2bbd252bc527060292af6",
@@ -1568,11 +1568,11 @@
     "shared/conversation/MessageLink.module.less": "86e6b3f89b03b82a005623b8e487e6b325ab9c4a532f60434f11a282198f74b4",
     "shared/conversation/ComposerCatalogIcon.tsx": "346376244efcb28ec67375dba7e16c2da750a697fe01dcd237538b7be0329149",
     "shared/conversation/GuiMessageSettings.module.less": "80006c552ae3c4203e17eca6bad94ca761bcd9a728269db728b88189a6a03ecf",
-    "shared/chat/imageEditorControls.ts": "f3898df0bf02c22e7843631961838cf2b2c594ac0a03c8f1491d390b296e3f49",
+    "shared/chat/imageEditorControls.ts": "19ba3f97da5fc1ecad8dd63ebd584a7060b24ef5dc2cbfca33c631345f5497ca",
     "shared/chat/imageEditorIcons.ts": "14e65c84d751fd3e3a90e39968ff01d8a553f74ab558ab283e9a5ce725114661",
-    "shared/chat/imageEditorStyles.ts": "453cbf812ddc44b8b9b8815c5e28e0edbf4d77f3c537327083a0ea5c5babdebd",
-    "shared/chat/imageEditorDesktop.ts": "d632154281492659a99fee1d3b4ea5aef7ec10512a1ed60a10419fe8e3a48a7b",
-    "shared/chat/imageEditorDesktopStyles.ts": "183c50aafbac996b4687b33e2d4774e9dfb6028eb2d4568054c3e95fc7d88760",
+    "shared/chat/imageEditorStyles.ts": "6de164165720dfbd19f57fa9a593209448adfcf30aca8b1ef73f96500605cbff",
+    "shared/chat/imageEditorDesktop.ts": "6ab220ec38a512278004b5a5b0d62af80b2e415522734ba4e4ac89054fe93e75",
+    "shared/chat/imageEditorDesktopStyles.ts": "6f667d5fe67e591623cf372f595ac28b709ac045ccf95dbef666f929c59e8317",
     "apps/desktop/src/pages/codexGui/UserMessageEditor.tsx": "2750c65b920d93de45749b7627bd95af29720bda4dfed7e879108479bfe692e4",
     "apps/desktop/src/pages/codexGui/MessageQuotes.tsx": "9392f617552b1a88c11b2c3e3e5cdf793b265687f7570ebb293b1778bf5d99cc",
     "apps/desktop/src/pages/codexGui/UserMessage.module.less": "41609092c173ade62293fb799e2c4503939bed6c1d6f394b895ea890fd6d0a79",
@@ -2193,7 +2193,11 @@
     "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8",
     "shared/accounts/AntigravityRemoteAccounts.tsx": "9ef90459a5b047118860a87035a639e1735050e468c2cb74f835a2d5bedbdaf6",
     "shared/accounts/AntigravityAccountModal.module.css": "6deb8a8b039acbcd2b9eff442b5ebfd4d510700cffb25e1185cdc0063acf1057",
-    "shared/chat/imageEditorBounds.ts": "02046014966837e991eea7d025ceac208212459c885681de15662e70e6b3276b",
-    "shared/testing/imageEditorLayout.mts": "d1a752b7fa7963ae4b098127fa50c27eb29e0ee271a752dfa0a7ba981362b9e7"
+    "shared/chat/imageEditorBounds.ts": "dc9be4e9cca98d2d85652d7cfe32c8eeffc0ebf2e08c7e4b9f2ef8ec160f1b6d",
+    "shared/testing/imageEditorLayout.mts": "41243246c14d979599b7f88c886595ec267bed0b0ff7962573b665d068f51400",
+    "shared/testing/imageEditorText.mts": "01084ec5c28f29ddf46682263d4733917df36756b7d85baba9b9631048511ca8",
+    "shared/chat/imageEditorHistory.ts": "da8c4ce6f9ed04e6a3b428e2bbe77285e21c1648b979c59ff1fdef69ac796a1a",
+    "shared/chat/imageEditorText.ts": "86c4380f7c4e55fbe464ef2bacb138bbb8346f29ccd7189c490404944fd26b03",
+    "shared/chat/imageEditorTextStyles.ts": "638d5718ceb41097f61a59415e9c382a32776d41b4021dad4f58c84d89c8f246"
   }
 }
