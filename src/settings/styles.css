@@ -3,6 +3,7 @@
 .settings-group { overflow: hidden; margin-bottom: 18px; border: 1px solid var(--app-border, #edf0f3);
   border-radius: 16px; background: var(--app-surface, #fff); }
 .settings-profile-group { min-width: 0; align-self: start; }
+.settings-category-title { margin: 0; padding: 14px 18px 0; font-size: 1em; font-weight: 600; color: var(--app-ink); }
 .settings-profile { display: flex; align-items: center; gap: 14px; width: 100%; padding: 24px 18px;
   border: 0; background: transparent; text-align: left; }
 .settings-profile-details-button { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0;
