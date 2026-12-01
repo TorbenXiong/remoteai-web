@@ -1,5 +1,5 @@
 /** Missing source identifies accounts created before source-aware account management. */
-export type OfficialAccountSource = 'codex' | 'claudeCode' | 'antigravity';
+export type OfficialAccountSource = 'codex' | 'claudeCode';
 
 export interface AccountSource {
   accountSource?: string;

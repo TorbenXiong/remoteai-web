@@ -16,7 +16,7 @@
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "fe61581a72032ea85833848d4abd0439ac7a50ab"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.59/remoteai-i18n-0.1.59.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.58/remoteai-i18n-0.1.58.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -46,7 +46,7 @@
     "apps/desktop/e2e/changes-selection-harness.tsx": "54c698c35545250181ee4e09761b01364008ab85c3ed1e834d3267977b3281e5",
     "shared/remote-chat/views/ChatProfileMenu.tsx": "f2c1a91e3c041376008e06cae6449c734fb161b58d74310128772cf49ed4227c",
     "shared/remote-chat/views/ChatDesktopAccountPicker.tsx": "d0ad46f6e2016f08093c83452a4fbc776a81892053db3e4665658c365e8892e0",
-    "shared/conversation/remote/RemoteAccountPicker.tsx": "3a0d95654b65b4bec2b78d5e4e605430497a8da5ea741b787ec0b8a93fb4facb",
+    "shared/conversation/remote/RemoteAccountPicker.tsx": "151948c6aff7093a492b72f3bbbcf5fe5217c555dcedb4dc9cb1ed182219f69b",
     "shared/remote-chat/views/ChatSidebar.tsx": "8a5d1d187f14cc742d7ad8b309fe66ae20333c5ec3d0ad4152b3ec956d107648",
     "shared/layout/useDesktopLayout.ts": "b590f4904c79addcd34b6883b826ea59feae49571aa7511f608b09c4f76d87f2",
     "shared/remote-chat/guiAccounts.ts": "a07487fd77f43e45cc53942d1f14bb99902ebac9243775d99aaeb816bd9a339f",
@@ -85,7 +85,7 @@
     "shared/remote-chat/views/ChatConnectionHealth.tsx": "012d50e1c1e9ecb1910e63094e204f6f905ae377a584ea5ff49dc644e697d227",
     "shared/remote-chat/views/ChatConnectionInfo.tsx": "221c8f381af1184daf9f2ca63ac75c37a955a9125d99a9755435343e181ad65a",
     "shared/remote-chat/views/ComposerFooter.tsx": "685abb04ea2500bb4dc9d5ad1559dba84d72e2086aaca3fcb51948e06698ba71",
-    "shared/remote-chat/client/controller.ts": "c54a6b08f3007808c774ce5965103370e19284e9e0470b7615ae3d19cdf09ce2",
+    "shared/remote-chat/client/controller.ts": "0e4b655558b5c24e5bbd1aecb7efe1556f7a67ef1193ccb24551a522e4f62598",
     "shared/remote-chat/trustedHost.ts": "0108ec06a394f6812d014a2536e574bb076730c77ff9d33f37dedc8abc3cb024",
     "shared/remote-chat/views/composer.css": "43aea89373d80ead58a57b7483d6adc3f7101f47e56375315345bd145040b19d",
     "shared/remote-chat/views/composerDesktop.css": "9fa61d81fb5821e09442d9e9254def651073a65742a2ae487ff4100cb4693421",
@@ -498,7 +498,7 @@
     "shared/conversation/sync/sync.module.less": "dd6d7e0c131524dc7611afbfcdbffb7a8f5705633884f0f39e9ba7c910022916",
     "apps/desktop/src/pages/codexGui/ActivityRow.tsx": "9af67fd7dad9a60b13c70fbe6ab86bd7c91b6a492e09d6f71583399f1464feb8",
     "shared/chat/DeferredToolDetails.tsx": "3b2d04073a5ab0ff76dc2521583fd9fb43bd5a42b66af3fabb77d64610b8bcd3",
-    "apps/desktop/src/remoteChat/operations.ts": "c4b29b1b898b6fdb4d2d489a6bc0fca193f88b6d9cbdbdea9d9ab4d3007e62e8",
+    "apps/desktop/src/remoteChat/operations.ts": "bb7a9417dccb2b0d16155cafc6e49d3fe2bf97cb38e76953af63e8856b954f16",
     "apps/desktop/e2e/remote-dictation-harness.tsx": "ca6aced55c9ea5efc10a8b00af4f4e5d3d92a0487b2a783569c6c847b26d7a60",
     "apps/desktop/src/pages/codexGui/DiffView.tsx": "824c4781f798cef4fe1de48d114fe89fa3672001c1438a942547a105185d82c2",
     "apps/desktop/src/pages/codexGui/RunningChangesSummary.tsx": "a873a1ef9e96dd8d3163a4b37cd200b54c2cb6942de3fdd28107d1acac7e707c",
@@ -1096,7 +1096,7 @@
     "apps/desktop/src/remoteChat/commandMetrics.ts": "3ccf0cef28600acd070d723e62bebdc37873b7448b9dd037e02b5550c510fad5",
     "apps/desktop/src/remoteChat/composerCatalog.ts": "50e81f1766aeb0bf5508a1c2b53dcdc901f13f4ec2dcca01ee45aca7be44e33f",
     "apps/desktop/src/remoteChat/queue.ts": "545605b6eb629eabc39939aa30d65c82ca6b2e2c8bc2d96885015b8a351add8f",
-    "apps/desktop/src/remoteChat/guiAccounts.ts": "28196d16d126146deaea701206ce7a5c59f135c18dbf77188dbd47ed7c77737e",
+    "apps/desktop/src/remoteChat/guiAccounts.ts": "16b1f6f75398b46e2312924bad24d83a227c7e2fc895670cecd7dd0dabc74e2e",
     "apps/desktop/src/remoteChat/acknowledgedMessages.ts": "0c21193874d98d02ca4b9de98405066fa1ded722af13a742b4ad8ac0c08058ce",
     "apps/desktop/src/remoteChat/tokenSummary.ts": "8fffc2f7c73250b54984fac82e928124748d36b67f65051026a21d6b073f0969",
     "apps/desktop/src/remoteChat/contextSettings.ts": "723f30c73eb1434ec00eeb756cdaba85af73c41212dc498fa32310310d56e2ac",
@@ -1824,8 +1824,8 @@
     "shared/accounts/claudeAccounts.ts": "c61cb324cf5946d674dc2f84ff1f88986d22728930af8dd5420984e37dc2d673",
     "shared/accounts/ClaudeAccountModal.tsx": "d7eef9309802d8644a978186c71e19bd26dfe16936839ca65fdc1e1e6a1bd6a6",
     "shared/accounts/useClaudeLogin.ts": "b95df06ec57e88cbc921ae93d608cfbcbe5430a052eef5afd412d3039ad4d231",
-    "shared/accounts/source.ts": "4b54344196c66b3da1915086cae15dd7ac95af58c003e259e59a2b67b3e9c53b",
-    "shared/accounts/AddOfficialAccountButton.tsx": "1d62562092f8382dd951bcf41e93d17c87f5245ed9678fab4919890b34197b60",
+    "shared/accounts/source.ts": "7405e05e417c8d21678cec3e9d637c1ac11f4c6762383af506439fb3c877a9ff",
+    "shared/accounts/AddOfficialAccountButton.tsx": "c057d7469e9cf6bea288c07e1723d2d2f69b96e109f98a168a83642eed055134",
     "shared/cli-gui/CliChangesButton.tsx": "c04b88db55a2ba8fca6ff66042ddd448f336d69bbe90e0ad7d1c54fc58408a92",
     "shared/accounts/AccountLoginChoice.tsx": "a5f84f27abe39aa0b73130fca11ef427aa7d7ea7d2a9487c7db5b849dfad9296",
     "shared/accounts/ClaudeBrowserActions.tsx": "e4f4825763b7f65ada2867907ad54b791764ffbd2143f9694247ae826e83ea53",
@@ -2186,10 +2186,6 @@
     "shared/lounge/useLoungeHistoryActions.ts": "b12aca4e3665e60df8f7b74c25462b765e9ff05a3f7f8d1aef8f8d02b7e0c622",
     "shared/lounge/LoungeHistoryActions.tsx": "b7e13a9151605c18b23714ae0c725e599fbf87d45e810b46536b755422f100d7",
     "shared/lounge/HistorySelectableRow.tsx": "d2fb184ad67818ef579a94938c36f136743b96a4fa59c96bd4b93932442856fa",
-    "shared/lounge/historyActions.css": "aeffc351dede1ffa205abf3f0a4055174e96f2cda0a0b455ba0ad74d9936b311",
-    "shared/accounts/AntigravityAccountsPanel.tsx": "20c5c4c1063ceca42fc9bce8e23b6c1ecaf7b573109f2ccf1cdf2258041eca87",
-    "shared/accounts/antigravityAccounts.ts": "9c9e260cd01701f074e34136be3a20fba727a5b56b8f183d2f87d4fbbcb8ffce",
-    "shared/accounts/AntigravityAccountModal.tsx": "14fd620eb5d06bb489684b4da206d8864217c95d90dee8f10035955c47c994a8",
-    "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8"
+    "shared/lounge/historyActions.css": "aeffc351dede1ffa205abf3f0a4055174e96f2cda0a0b455ba0ad74d9936b311"
   }
 }

@@ -8,7 +8,6 @@ import { RefreshCw, Settings } from 'lucide-react';
 import type { GuiAccountsClient, SelectableGuiAccount } from '../../remote-chat/guiAccounts';
 import { useGuiAccounts } from '../../remote-chat/client/useGuiAccounts';
 import { maskAccountEmail } from '../../accounts/privacy';
-import { antigravityDisplayName } from '../../accounts/antigravityAccounts';
 import { GuiAccountMenu } from '../GuiAccountMenu';
 import { GuiAccountList } from '../GuiAccountList';
 import { RemoteAccountSummary } from './RemoteAccountSummary';
@@ -43,8 +42,7 @@ function AccountPicker({ active, ready, computers, privacyMode, renderSettings, 
   const selection = guiAccountSelectionForEngine(accounts.snapshot?.selection,
     accounts.snapshot?.choices ?? [], cli?.state.engine);
   const current = accounts.snapshot?.choices.find(choice => isGuiAccountSelected(choice, selection));
-  const name = current ? privacyMode && current.kind === 'account' ? maskAccountEmail(current.name)
-    : antigravityDisplayName(current.id, current.name, privacyMode)
+  const name = current ? privacyMode && current.kind === 'account' ? maskAccountEmail(current.name) : current.name
     : uiText("client.conversation.chooseGuiAccount");
   const disabled = !ready || accounts.loading || Boolean(accounts.saving) || !accounts.snapshot?.running;
   useEffect(() => { if (!active) { setOpen(false); setSettingsOpen(false); } }, [active]);
@@ -58,7 +56,6 @@ function AccountPicker({ active, ready, computers, privacyMode, renderSettings, 
     }
   };
   const choices = accounts.snapshot?.choices.map((choice) => ({ ...choice,
-    name: antigravityDisplayName(choice.id, choice.name, privacyMode),
     // Older computers only send a full description; render it once without adding empty quota fields.
     accountDetails: choice.kind === 'account' && choice.accountSource !== 'claudeCode' && choice.plan !== undefined
       && choice.primaryRemainingPercent !== undefined && choice.secondaryRemainingPercent !== undefined
