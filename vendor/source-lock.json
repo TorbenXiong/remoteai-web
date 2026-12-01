@@ -3,7 +3,7 @@
   "revision": "f9e7fb08349044741ee762e307f7f8d2ef084e9f",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "7745aa97acb63e15e54eb547fcaf198f6c307752"
+    "revision": "c8f908a31959c99cd517747a2bf23741b67ce9b6"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
