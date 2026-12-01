@@ -1,9 +1,16 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "7802db347b48d89578370bd0fe7c5605c02fba7d",
+  "revision": "a4d3c5250d00ad8d08d8be62333bb0f83a74f9f1",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "3d3440c873a9a59a01084eb91f69631b9b2d8a07"
+    "revision": "31b32475c14df943a4c322be540dffa2f94c922b"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "7802db347b48d89578370bd0fe7c5605c02fba7d",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1231,7 +1238,7 @@
     "shared/lounge/LoungeDeliveryStatus.tsx": "25fc2a44b931834943ad3dce2997a46c487240143f454c291f38dc6490528cc6",
     "shared/lounge/useGroupReadObserver.ts": "03ee0790ddc55a1b1a933f198056e82d7b388e6832d951db60d0eafed1c9fd68",
     "shared/lounge/MobileLoungeHistory.tsx": "e01158569f2652cd4781c1fb1a9fe530051facf6c65b950d02859a1a944a5b2c",
-    "shared/lounge/DesktopLoungeHistory.tsx": "694baa1dec3379e625991a04a35050fc3c675eea1f67ebf797f3eadd8bb5f114",
+    "shared/lounge/DesktopLoungeHistory.tsx": "e4d2778554be408eaed613d9f271c0bc50d5bc6230e3235b1e8685fb2279d21f",
     "shared/chat/ImageViewerFrame.tsx": "84cd872d27d1b081a2ea82d272a31e85775aa1400c3f7d0b37dd6deb16dc75eb",
     "shared/lounge/saveImage.ts": "7e4d300f5ee22b038407bbcb86c6acfabe6ae318142c05a9aabe4a7eacce93d3",
     "shared/lounge/clipboard.ts": "ccbb84ab25f7db02a67580d269af48a4e9bef9c39507b5b502ccab4b91df2c87",
@@ -1629,7 +1636,7 @@
     "shared/lounge/MobileLoungeHistoryMessage.tsx": "45c33b389245e492989e860d69fea7cab1d20cfb2fd86542f5519b2b51eafd00",
     "shared/lounge/mobileHistory.css": "c959569f67161f6bd0b31f547f037af4b3cd67cd7192a9f8ef60197a6abb8a12",
     "shared/lounge/DesktopLoungeHistoryList.tsx": "7082e68ededdda718a87aa06ebdc69ff60f7db6f251963eec3a266f763597bbc",
-    "shared/lounge/desktopHistory.css": "b67eaa48b4a5ad2cbcde465ee401260660d80e8dd02f926a1a72011b70887123",
+    "shared/lounge/desktopHistory.css": "7cefe80c6d86498f26d3042806a88dc2ad89b1e617b5daf734f5e9890c65466a",
     "shared/chat/useImageNavigationKeys.ts": "5c424d2dd81a131982f77419999705f521d9f36e38f5d27318c975be8486d69c",
     "shared/chat/useImageBackdropDismiss.ts": "7385d2b3eb6fc12ac5a440c93d42e7ff0cf1c1d6ba7b2ca0c813f9a353cef29b",
     "shared/chat/imageViewer.css": "f50c9c9e728f95c938900d1992cfafed4916c16eeca78b41daf62308a0cf6c6b",
