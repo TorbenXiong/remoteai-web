@@ -1,20 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "3c5a22f0e7117acfed7db43211d35caa41c84650",
+  "revision": "24ee0f25cd5a01f9bade7a560f60dc2535f3709a",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "cf08dc92f3fc6627de814015484165742b01390e"
-  },
-  "retainedTestSources": {
-    "repository": "https://github.com/piperhex/remoteai",
-    "revision": "377a534cbcfe40eaf450149ba9d396df92832f26",
-    "paths": [
-      "apps/desktop/e2e/"
-    ]
+    "revision": "4fbbaf2b78689aa9bca15e9fc5327a21380aec8a"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "792f361ecc46701dcbba49324236cafbf9322007"
+    "revision": "0ea0be810c3ae01afad8fa6133c08eb3d845bc3b"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.53/remoteai-i18n-0.1.53.tgz",
   "files": {
@@ -27,7 +20,7 @@
     "apps/desktop/e2e/mobile-fixture.mjs": "cb3f949542ff02fbb29758470a43be4321f196d1ab84e97ad7c2ab9a31d2b405",
     "apps/desktop/src-tauri/icons/32x32.png": "f1ef425afd70853a3f0b4abd58163ef5614d707d7e5e210f27e7077b352c02b0",
     "apps/desktop/src-tauri/icons/128x128.png": "7bddfd1a2388c61fc938654c7693453b737b609fe3646e6af34ee9c3cef1e132",
-    "apps/desktop/src-tauri/tauri.conf.json": "3e20c96b253b931c3288cdabdda0bbe87755833ee9ae60f9fb3bcbc0732e80c5",
+    "apps/desktop/src-tauri/tauri.conf.json": "325dc7e6a07edc5f22a8c0f2ac8eeacc8857eafdb6324861afe6b5a011c602bd",
     "shared/localization/testLocale.ts": "6ca4daa3a6a5d9442013a8b5861803edfafebf20d2bd875d6a2608158dc53e35",
     "apps/desktop/e2e/browser-chrome-checks.ts": "fa6e849fb44f9d95d53f0e970260170e36078382c2a0efb6f749e08e02d94452",
     "apps/desktop/e2e/browser-loading-checks.ts": "5f4de7daccff9a8ba701c9fc451b67a078c780e8beb6dd9f1cec909efe3fa759",
@@ -925,13 +918,13 @@
     "shared/provider-market/i18n.ts": "99dda5e97e45baf4e6a78c6db8ecf6df1dae0d66356af9647cfe4264dd9413b2",
     "shared/file-preview/workspace/preview.module.less": "ab254b31294a88ac66379927c40523f47cf90756c44da0f2670b9509890d8701",
     "shared/remote-chat/views/remoteFilePreview.css": "fabb7a21c444c886f938711c288702b314d08dcc3e4ca38bbb198229cf700080",
-    "shared/provider-market/ProviderBrowser.tsx": "43727ee47843676b849443a998c7e530cf1b97c5b510ae149e8e5f681ba16abd",
+    "shared/provider-market/ProviderBrowser.tsx": "f3b64f114f2726b2d741efee67a5fc187aae6a1157d74085a0de42c0094703c0",
     "shared/file-preview/workspace/ManagedBrowserSurface.tsx": "cd132c8a7ec2e481c02d666a953cd800d317f9a92fdd24de38dbeefb7a645308",
     "shared/remote-chat/views/ChatBinaryFilePreview.tsx": "d18d95c89fcd05ddd62ce5d23297c65dede1f4712cb97af8f641650b0818ad97",
     "shared/remote-chat/filePreview.ts": "8d369c8a09c5a195afe36a072b33eba610baf26717f370c0a7911d6457314096",
     "shared/file-preview/ResourceDownloadCard.tsx": "0b82b12a2fd3c2ac7149abcec77059a6a3b878f5515cc9efd5f890425d6b5387",
     "shared/file-preview/workspace/resourceNavigation.tsx": "f80345bb705bdfb648fbb066ddf067bd78aea650880f24b225eb44bcedfa1286",
-    "shared/file-preview/workspace/useWebsiteTabs.ts": "21c19d58f6fe5b77ceecb62a5d0b5c229eb643b1e746a009dd782f5391fb861a",
+    "shared/file-preview/workspace/useWebsiteTabs.ts": "88578c72f2101ae9e3196a7ecefc4624913b9b9ab523deaa5a58ef544c40f0a6",
     "shared/file-preview/workspace/fileResource.tsx": "71c97f1d6033be8da9b3dfbe7432ff06b01a054cf55b58c27cf3fe43628b6dc5",
     "shared/file-preview/workspace/downloadResource.tsx": "b672eb906f63a9200267140830e8fd3a5790e3d1fa5e697ec1298375d04e7d83",
     "shared/conversation/CodeBlock.tsx": "ab1692c50a7b8454ade9cf98d12b0439fffdfb1cac67f72bc16b4e94760aad72",
@@ -1296,7 +1289,7 @@
     "shared/terminal/SshHiddenFilesMenuItem.tsx": "98c31c729403637a3c9d62675c2697eb04afbbaaf33902f1c3d33f18af73b7da",
     "shared/terminal/sshProjectBrowser.css": "b1898e1a5f118dd72b6d02eb1035da9318964ca0c33c5006031f514464efaae4",
     "shared/file-preview/sshLoader.ts": "6bdd91ccee554cbdd89bbd5962a6edd6e00ff0e4909a8c8631a04dbf2f32d619",
-    "shared/project-browser/useTabOverflow.ts": "889d0e603ab0d01a7920ebb16dca6bf6d4459d14212e97f2516e5f30ae33dc9c",
+    "shared/project-browser/useTabOverflow.ts": "12d93dc703533cec4f09a9b6d0eb6637dd91faca8c9c36a2e3e8c6ec1d2bdbcf",
     "shared/terminal/views/TerminalTabItem.tsx": "9686f304d71453073327619b6babf8d62c80fe6e34682a3309a41544e92a60de",
     "shared/terminal/zmodemMessage.ts": "8d1a316f008f17079acfcdb7a90ab2febd7a742fb583698e9897fb9795b4ed77",
     "shared/remote-chat/gitFiles.ts": "545e134feed068d493d10ea972a41cf0a82488a35e3fd50247c9746eccae52bb",
@@ -1430,15 +1423,15 @@
     "shared/conversation/WorkspaceStartPage.module.less": "e6c921893d78472dc6df154aeeb4731f3770694444ae83f0428560f00ec705ee",
     "shared/provider-market/browserAddress.ts": "28602d473ca5425be305603ffe43cee27ef49a453f367043682e3ec49ce9da2f",
     "shared/provider-market/browserState.ts": "942f1f31d8707c68624f8efa87f3ba11371dce1e8d7c828e78b0ca19f46f2d55",
-    "shared/provider-market/BrowserTabs.tsx": "a99be0e6c1183df35bdcfc93decaba3e5b162bf456869ed7cd455c74b3553c76",
+    "shared/provider-market/BrowserTabs.tsx": "c5e62af8f9c2b7552e8d3e19bd6dc0cc048fab16bf61dd72f4411932576a85b7",
     "shared/provider-market/ProviderWebsiteIcon.tsx": "e03aee8c1159720a22becc8c296d5b255257c349d2c838112b9f6322693314d7",
-    "shared/provider-market/providerBrowser.css": "2ee1e4755338ed315c0564569c30082bb8c19c14a14752d9717ae6bb5bca0a2c",
+    "shared/provider-market/providerBrowser.css": "5b6c84a94c1dffa37bc082727ec307ae775ef3667cbd4ae1a2a606c9cc8309e8",
     "shared/browser/managed/ProviderBrowserSurface.tsx": "6ccf497030cda2bd4542544b8c224ac32a0e42562872d263c9dfd7649a1c2026",
     "shared/browser/managed/browserOverlays.ts": "7049ab695b456b6b81304be6a4d09ee9f789c3e20e5762799c86a3f56c507a4f",
     "shared/file-preview/workspace/nativeBrowserPlacement.ts": "1c92017b8a513a44853dc406d12c1213895a66842db6a3c82259dc8d81336967",
     "shared/file-preview/resourceDownloadCard.css": "814b092087b2377aab8e9e883a629d8743671980e2c3e87b44af5dff1345a3ce",
     "shared/provider-market/pageLink.ts": "cef18ddf701dd9befaceda9e05ee1c91b89e0c341cfa4c6660bda68bd95be03c",
-    "shared/provider-market/browserTabCommands.ts": "0d0f798666e34221ca6f8d17a5fc88a1e1a0d23ade7ed3da0879bd804cbd3d41",
+    "shared/provider-market/browserTabCommands.ts": "d1b4134e0cbbd5c233c42342ab1d39c7a9c29bc51d4326f5e4da9d5317d6b560",
     "shared/conversation/CodeBlock.module.less": "a67df8ffe10f2c69d9e19855483220eef11911836c43b869fcbd385f763c0bae",
     "shared/conversation/MessageImagePreview.tsx": "aba2777098b815d3b5704ad609be6d4a8e77c366b7eb0c40ed54f6b98c025447",
     "shared/conversation/CodeReviewComment.module.less": "052889345ec785f10e332bb087ebbe3c48ed7a96e144e86163b55a2e7729bb77",
@@ -1850,7 +1843,7 @@
     "shared/browser/browserPage.css": "ce911269f8c7d9258bc010546d7736e4ee008b8c107ff9d119d4805f76bdc5f0",
     "shared/browser/bookmarks/channel.ts": "d86a18bbebc35d1786ed119d05f835a4f109ef867b474069b9fe1622588ce39b",
     "shared/browser/bookmarks/store.ts": "c9501be61d70ff74e07d2f89a79c25fa807cb1bead8a307b208ff6643202403e",
-    "shared/browser/bookmarks/useBrowserBookmarks.tsx": "edf993a45be789fe63ace43a8cc92d0f774b4b74c7dd5ae049e0752282486175",
+    "shared/browser/bookmarks/useBrowserBookmarks.tsx": "a4d3f4e64dbf45ee15e55644fcb3696bbb446b9717fab274ab016b059f5457e4",
     "shared/browser/bookmarks/model.ts": "1edefc05a39f73cbddd690ceefc469895e4e9456f2141264a8d8ea97d9dae0d8",
     "shared/browser/bookmarks/BookmarkBar.tsx": "9cc4af307c95ebb84b8758e5a5dbd73fac66924a0aaf1b9c115770489c26af3d",
     "shared/browser/bookmarks/BookmarkEditor.tsx": "32ac60ae4f767561d84b06cdf97b2391055c1ed0ceb16d5bcac3141be895c0d0",
@@ -1859,7 +1852,7 @@
     "apps/desktop/e2e/nested-scroll-checks.ts": "d069d4904859fd6d130d21f6d8169cdd17e45e65c6ffa7d443d3dbfd8f06dbb4",
     "shared/chat/canScrollWithin.ts": "8d95c7965ce767bd659b54250f5d97462b6337596f5ad87930bf6fc00004318d",
     "shared/browser/bookmarks/BookmarkContextMenu.tsx": "21d62c8418758f585646b91e9ecb2926da4247a5ef59367cc9a58f2d3b04cc8f",
-    "shared/browser/bookmarks/useBookmarkDrag.ts": "553eb7a92364b089b35899e9ab5aab380ef5d915beae64fe6c45c4c953784522",
+    "shared/browser/bookmarks/useBookmarkDrag.ts": "ea60c8443ec5c390fc28a819056972f2f90270d442bf30d6f37afdf7df526609",
     "shared/chat/useScrollChain.ts": "18175cb18ec0015543c5075fe1866cdcd37600d709e301c6be5cd1fb3a354404",
     "shared/browser/bookmarks/status.ts": "003546ca89e4a6cf202165b03127402770046146fde1abc3d29b64169dcfea9e",
     "shared/browser/bookmarks/BookmarkDrawer.tsx": "82197d41bf07721f65efb5ffa1f279cac660840faafe8219fab50ca05c57d7f8",
@@ -1870,12 +1863,12 @@
     "shared/browser/searchEngine.ts": "6f3d67eabc3cb333ca29447b9e96c10f8740c58dd00ce9f357ac2194e6291bd4",
     "shared/browser/searchPreference.ts": "e735f5fd02aa753eaa37018d75d3baeb6fcdb0ba6e84c2535af4e2b5b2c8e4da",
     "shared/browser/MobileBrowserToolbar.tsx": "2a2c66ba7675e2b7673cd404611695ed33ae9b603831aeb13f809ccdad15ff71",
-    "shared/browser/BrowserPages.tsx": "6d163454ed4cf8ef0def66794853326c9c992cacee00385678abb537d7f36dde",
+    "shared/browser/BrowserPages.tsx": "c85324ff433503ff30e088c3a35228d1f5259b46b5934aab3fb03b18d7f0b8c9",
     "shared/browser/BrowserEdgeGestures.tsx": "1577ede3c8eae8703d1c9bfebc103ae158ed8c90a432785aca6bfaa557f44748",
     "shared/browser/mobileBrowser.css": "c362250c3c43b84c38388bd198ad3bed353dbd098ea384f255e0908e00f0fdf3",
     "shared/browser/BrowserSiteModeSetting.tsx": "83bbe064d816a63907e6c7fb43e36972b0f86d7dd39a3c67252be3420b29ba4e",
     "shared/browser/bookmarks/useCurrentBookmark.ts": "462056ddc2baf95b0a88bb4a6304ad9ec5f01e4b1a971706e10c7fbc32b7dc8d",
-    "shared/browser/SwipeableBrowserPage.tsx": "bdbe6aa1c0941d0748f7eae4e085e2f9d1b483dfb8ac8efcd72a044430c3210f",
+    "shared/browser/SwipeableBrowserPage.tsx": "8c2ce15b6a02ec9a6c1a1f58ecc0318da17f7c453809882224563f58fb938dd2",
     "shared/browser/siteMode.ts": "f3a8bde3b6066ec266fa8191ab3a4976c164696eabc915b7001d49cc7072be62",
     "shared/browser/BrowserNavigationProvider.tsx": "0faf053c91aab5131e6521a0cbc36d9d2e6e0d426dd4e78c7f2aea7b18cdec22",
     "shared/remote-chat/views/MobileChatBrowser.tsx": "3af059519e989982114618bef14dac5af7bdd287859b5df76f28b314b915237d",
@@ -2160,6 +2153,9 @@
     "apps/native/vendor/shared/theme/mode.ts": "d27ddb4c18a6bdae69e82278457d225466f600bdf003be6e7c34ff9b79f83550",
     "apps/native/e2e/pdf-touch.mjs": "bf0adf7508dfa9085fbb65cd89c9a398eeb21b5422e2836809caf44e1bf8e39f",
     "shared/platform/hostedChannelPoll.ts": "afac6f5e45a3ea267faaf5fdbe4a86d1dda2499a4791d293a68791fbc8815445",
-    "shared/platform/hostedStreamRequest.ts": "84941cd5c97c5614a6d43460c85c4254e7afffff67ae4a26e9a0ea57dd42bfc9"
+    "shared/platform/hostedStreamRequest.ts": "84941cd5c97c5614a6d43460c85c4254e7afffff67ae4a26e9a0ea57dd42bfc9",
+    "shared/testing/browserTabSorting.mts": "169bde2344e02821a827698b3123f05982714d887b3df45b96e9675e495690d1",
+    "shared/provider-market/browserTabDrag.ts": "580bbb04b66669c85a27a6b035a81f142052a55812d1146db2bf7e9b94c4ec30",
+    "shared/provider-market/browserTabDragLayout.ts": "9776d4a6637663e1c36e9b2a57d55da87d6e12cf747ea0c23d4eadd1121cffc4"
   }
 }
