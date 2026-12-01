@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "927dfe579a0409032e807898c3c3f0df94990645",
+  "revision": "36bd74c951a6b3a1fa26b2b4e351e3d3ab8f5cb5",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "fb0af5026c9b974c6238dffe5fcee73cbfe96cec"
+    "revision": "142593e65ef434c676628c935b2f86eef5624818"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -534,7 +534,7 @@
     "shared/conversation/GuiChatSettingsButton.tsx": "de0c756e0748654a1f65e900110ffff38c241850b648d4e4c86bc32e5da0edf5",
     "apps/desktop/e2e/font-size-harness.css": "e2e5f5565a0e4d22268f423337c4a68b188ad5db97c8a15d227e107ac0b85482",
     "apps/desktop/src/pages/SettingsPage/index.module.less": "d80f7c94ab996a31ab0de110d9091a76a550d3395ebdc75fcb7aa648442af7b6",
-    "shared/chat/ImageEditor.tsx": "dda45022ed9c56c1d71aa92a78b97bc9447ca2a4cd8cc4456740c207f0e38231",
+    "shared/chat/ImageEditor.tsx": "0ce4e972079434ba0fcc8b729deacb44afb125383e44ca6030ad3c56a0dc15b9",
     "shared/file-preview/workspace/api.ts": "da1c32c9fe12adb1f7cddfb29c48914091dbd6520faf7a1c87eb7ef92c88c8ae",
     "apps/desktop/src/pages/settings/ProjectBrowserSettingsCard.tsx": "e08764cc504c0010266928dd21edd1fd2ab4fd4986ee4871f5678ab1da9082f0",
     "apps/desktop/src/pages/codexGui/remote/RemoteUserMessage.tsx": "0ec0e5ed110e9b4a0353707bb97b5886f83a8ccc0ce7950326e928e948ef623a",
@@ -1138,7 +1138,7 @@
     "shared/conversation/GuiAppearanceSettings.module.less": "feb8e5e2fabeb2c49e734622a89ab948e3bb74f9212b75182d01cbe6e45bc6b4",
     "shared/conversation/GuiMessageSettings.tsx": "f30eba502e7b8116c215bc915a6c137c9d5071cab62b12fbe42fcd3db903c357",
     "shared/chat/imageEditorHtml.ts": "548ffb77c8df17c3797d3edf4bc1614befd87673f743360eedafd71efc4096cd",
-    "shared/chat/imageEditor.css": "fca6c465e98d11e61edb1731097b903d1683d99f1094085bf4849f3a9eda5084",
+    "shared/chat/imageEditor.css": "a69cc4b747ec14aea641c17b2e7026eca712a5b60f8873aa35c0c31583c048b0",
     "apps/desktop/src/pages/codexGui/UserMessage.tsx": "e0472cf8b806363a408701a94d75171ce07ca6172a8d4554ce8aa1b84e648764",
     "shared/project-explorer/ProjectExplorer.tsx": "6014eaad9ef7463c13bd4fcd8bea3a8b93d674dc03f75ba9a755d12f7b0777e3",
     "shared/remote-chat/views/MobileProjectPicker.tsx": "039cbc5d68426408d642168d98bfb97758df9b17fb7f37c37454f87fac0f859e",
@@ -1572,7 +1572,7 @@
     "shared/chat/imageEditorIcons.ts": "14e65c84d751fd3e3a90e39968ff01d8a553f74ab558ab283e9a5ce725114661",
     "shared/chat/imageEditorStyles.ts": "453cbf812ddc44b8b9b8815c5e28e0edbf4d77f3c537327083a0ea5c5babdebd",
     "shared/chat/imageEditorDesktop.ts": "d632154281492659a99fee1d3b4ea5aef7ec10512a1ed60a10419fe8e3a48a7b",
-    "shared/chat/imageEditorDesktopStyles.ts": "569897cc4ce0721ae903e5950c9d2af03271eb34d61e656454b8da311512fb21",
+    "shared/chat/imageEditorDesktopStyles.ts": "183c50aafbac996b4687b33e2d4774e9dfb6028eb2d4568054c3e95fc7d88760",
     "apps/desktop/src/pages/codexGui/UserMessageEditor.tsx": "2750c65b920d93de45749b7627bd95af29720bda4dfed7e879108479bfe692e4",
     "apps/desktop/src/pages/codexGui/MessageQuotes.tsx": "9392f617552b1a88c11b2c3e3e5cdf793b265687f7570ebb293b1778bf5d99cc",
     "apps/desktop/src/pages/codexGui/UserMessage.module.less": "41609092c173ade62293fb799e2c4503939bed6c1d6f394b895ea890fd6d0a79",
@@ -2193,6 +2193,7 @@
     "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8",
     "shared/accounts/AntigravityRemoteAccounts.tsx": "9ef90459a5b047118860a87035a639e1735050e468c2cb74f835a2d5bedbdaf6",
     "shared/accounts/AntigravityAccountModal.module.css": "6deb8a8b039acbcd2b9eff442b5ebfd4d510700cffb25e1185cdc0063acf1057",
-    "shared/chat/imageEditorBounds.ts": "02046014966837e991eea7d025ceac208212459c885681de15662e70e6b3276b"
+    "shared/chat/imageEditorBounds.ts": "02046014966837e991eea7d025ceac208212459c885681de15662e70e6b3276b",
+    "shared/testing/imageEditorLayout.mts": "d1a752b7fa7963ae4b098127fa50c27eb29e0ee271a752dfa0a7ba981362b9e7"
   }
 }
