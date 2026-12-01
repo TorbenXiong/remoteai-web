@@ -1,9 +1,16 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "24ee0f25cd5a01f9bade7a560f60dc2535f3709a",
+  "revision": "bf47543dac5bebf8823001a267432f99ea781036",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "4fbbaf2b78689aa9bca15e9fc5327a21380aec8a"
+    "revision": "2b27b3c2401ca79ba3c79e6095109844c077ad6a"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "bf47543dac5bebf8823001a267432f99ea781036",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1066,7 +1073,7 @@
     "shared/remote-chat/views/useComposerMenu.ts": "d5daf4405aebe9ec070647fdbf7ffb8981de9642cb0d06bb7a8470f7409c42c5",
     "shared/remote-chat/views/useComposerPaste.ts": "fa1d98faf0fe7019564fb22af73255e55b772e27dcc7c815837951ca2e661360",
     "shared/chat/promptSuggestionCache.ts": "4d09e4a98600a4c3cf455763c42b35d818e3a78e9959891bb0960b10c8666248",
-    "shared/remote-chat/skills.ts": "f3f462cad46060048ef495b7ad5b5889088ddc703868e53b0236d158142021c6",
+    "shared/remote-chat/skills.ts": "dcaed94714a7e2e67e45c4effa3fc2e1712efd14977154da6a4a2318e8814139",
     "shared/chat/usageFooter.css": "c6135f33902fbd904a5432b7a238661fb18855da1570d445107e05212b3dd2a8",
     "shared/cli-gui/cliGui.css": "daa1247cdc991c3e18f41f385ee1a51c6ac3a89ad24165f4db586316bc0ff080",
     "shared/codex-status/CodexVersionStatus.tsx": "60739cbf3aa016875fdd9ac2bd8cf7da62c3c5584c5de7281e2c3fd2c11798a1",
