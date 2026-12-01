@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "0e32913ec0ada401970386a79014dea3af640008",
+  "revision": "edb2593d6f9a7ae51ef7402d3601afd696b4e618",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "8785de9329429beb34f896b974ac3153ca692fd1"
+    "revision": "01c62446305c12256a4635e488695a13108caea5"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -2219,7 +2219,8 @@
     "shared/accounts/AntigravityAccountsPanel.tsx": "20c5c4c1063ceca42fc9bce8e23b6c1ecaf7b573109f2ccf1cdf2258041eca87",
     "shared/accounts/antigravityAccounts.ts": "9c9e260cd01701f074e34136be3a20fba727a5b56b8f183d2f87d4fbbcb8ffce",
     "shared/accounts/AntigravityRemoteAccounts.tsx": "9ef90459a5b047118860a87035a639e1735050e468c2cb74f835a2d5bedbdaf6",
-    "shared/accounts/AntigravityAccountModal.tsx": "14fd620eb5d06bb489684b4da206d8864217c95d90dee8f10035955c47c994a8",
-    "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8"
+    "shared/accounts/AntigravityAccountModal.tsx": "6b93ec8c2c7267a413000fd21c8054a2c157eb0dfe249a9df1eb607572b28456",
+    "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8",
+    "shared/accounts/AntigravityAccountModal.module.css": "6deb8a8b039acbcd2b9eff442b5ebfd4d510700cffb25e1185cdc0063acf1057"
   }
 }
