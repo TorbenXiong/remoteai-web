@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { ConfigProvider, theme } from 'antd';
 import { ChatImageEditor } from '../../../shared/remote-chat/views/ChatImageEditor';
 import { setLanguage } from '../../../shared/localization/browserClient';
+import { setThemeMode } from '../src/theme/preference';
 import '../src/styles.css';
 
 const params = new URLSearchParams(location.search);
 if (params.has('english')) setLanguage('en');
+setThemeMode(params.has('dark') ? 'dark' : 'light');
 
 function testImage() {
   const canvas = document.createElement('canvas');
@@ -36,4 +39,7 @@ function Harness() {
   </>;
 }
 
-createRoot(document.getElementById('root')!).render(<Harness />);
+createRoot(document.getElementById('root')!).render(<ConfigProvider theme={{
+  algorithm: params.has('dark') ? theme.darkAlgorithm : theme.defaultAlgorithm,
+  token: { fontSize: params.has('large') ? 20 : 14 },
+}}><Harness /></ConfigProvider>);
