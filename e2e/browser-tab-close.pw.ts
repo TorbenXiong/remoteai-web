@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { longPress } from '../../desktop/e2e/project-browser-touch';
 
 async function openBrowser(page: Page, enlarged: boolean) {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -48,7 +49,11 @@ for (const enlarged of [false, true]) test(`closing last and all mobile tabs ret
       await expect(address).toHaveValue(`https://tabs.example/${name}`);
     }
     await browser.getByRole('button', { name: '管理标签页（3）' }).click();
-    await browser.locator('.browser-tab-card-header button').first().click();
+    await longPress(page, browser.locator('.browser-tab-select').first(), '标签页操作');
+    const tabMenu = page.getByRole('menu', { name: '标签页操作' });
+    await expect(tabMenu.getByRole('menuitem').last()).toHaveText('标注并引用');
+    await page.screenshot({ path: info.outputPath('tab-context-menu.png'), animations: 'disabled' });
+    await tabMenu.getByRole('menuitem', { name: '关闭', exact: true }).click();
     await expect(manager).toBeVisible(); await expect(browser.locator('.pm-browser-page')).toHaveCount(2);
     await more.click();
     const closeAll = page.getByRole('menuitem', { name: '关闭全部标签页', exact: true });
