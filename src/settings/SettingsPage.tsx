@@ -34,9 +34,12 @@ import { AccountAvatarButton } from '../../../../shared/lounge/AccountAvatarButt
 import { accountLabel } from '../../../../shared/lounge/accountLabel';
 import type { LoungeController } from '../../../../shared/lounge/controller';
 import { StatusRefreshSettings } from '../../../../shared/codex-status/StatusRefreshSettings';
+import { Trash2 } from 'lucide-react';
+import { CleanupPage } from '../../../../shared/storage-cleanup/CleanupPage';
+import { browserCleanup } from '../../../../shared/storage-cleanup/browser';
 
 type Panel = 'profile' | 'refresh' | 'totp' | 'password' | 'about'
-  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'petDock' | 'codexStatus' | null;
+  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'petDock' | 'codexStatus' | 'cleanup' | null;
 
 export function SettingsPage({ totpManager, loungeController }: {
   totpManager: ReturnType<typeof useTotpVault>; loungeController: LoungeController;
@@ -60,6 +63,7 @@ export function SettingsPage({ totpManager, loungeController }: {
     if (confirmed) void dispatch(signOut());
   };
   if (panel === 'about') return <AboutPage onBack={close} />;
+  if (panel === 'cleanup') return <CleanupPage service={browserCleanup} t={t} onBack={close} />;
   return <>
     <div className="page-body settings-page">
       <div className="settings-layout"><div className="settings-profile-group">
@@ -95,6 +99,7 @@ export function SettingsPage({ totpManager, loungeController }: {
           <SettingsRow label={petDockText(getLanguage(), 'settings.petDock.title')}
             icon={PawPrint} onClick={() => setPanel('petDock')} />
           <QuotaWindowSyncGuidance />
+          <SettingsRow label={t('client.cleanup.title')} icon={Trash2} onClick={() => setPanel('cleanup')} />
         </section>
         {profile?.role === 'admin' && <section className="settings-group">
           <SettingsRow label={t("client.settings.adminConsole")} icon={Grid2X2}
