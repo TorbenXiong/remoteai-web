@@ -54,6 +54,8 @@ test('desktop companion loads on demand and opens the task on its own computer',
   const requestedImages = new Set<string>();
   page.on('request', req => {
     if (req.resourceType() === 'image') requestedImages.add(req.url());
+    // The enable switch needs its settings layout even while the companion runtime is disabled.
+    if (new URL(req.url()).pathname.endsWith('/petDisplaySettings.css')) return;
     if (/\/(?:WebCompanionPet|CompanionPet|PetPortrait|SkinSettings|PetDisplaySettings|PetPosePreview|PetStatusBubble)(?=[.-])/i
       .test(req.url()) || /\/(?:PetUsageView|petUsage)(?=[.-])/i.test(req.url())) {
       runtimeRequests.push(req.url());
