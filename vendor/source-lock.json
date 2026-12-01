@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "ef48cc2cb6ed624c2b8d112ac4d003cde6546cb4",
+  "revision": "1a01a74758026aebb19563e4b4b2f2768fd6e734",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "0bff949fd8c469876f069c94f8035981ae645ed3"
+    "revision": "f5dc70d76e2565280eda039610a37cb466ed2654"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -2124,7 +2124,7 @@
     "apps/desktop/src/api/browserFileTransfers.ts": "737aa861c9a64847ea3bc5f8daa658287833b5acfedd20d077f7f505e326b391",
     "apps/desktop/src/api/browserFileSelections.ts": "33d32d6f23d72c33651a1bfc4c8bfd2ad4938cd5674f6639b777364df2737a11",
     "shared/clipboardPasteDialog.css": "fe9742f47e56023938c3d7f4d0780a3d0013b2ab0906e84dba3463b278be091f",
-    "shared/platform/hostedChannel.ts": "0b497399fdf8f50de1f30ed4249d8e3ac4c16545bf132ee90265574b2cb0ad22",
+    "shared/platform/hostedChannel.ts": "b76c9b3a5725caaaa8f852efd6a199a9e4298ad8cb2e820257577c458ca69dc5",
     "shared/browser/managed/HostedBrowserSurface.tsx": "6459a187f112135c8f8c6f2bcd92db45bb2c0fe1f0d94f20148b43bc90f470a6",
     "shared/terminal/pathFiles.ts": "eb3fd5f6080615b3dfddf5c6896a188eedfe972c7e19c45f07b1d53722b63657",
     "shared/terminal/useTerminalPath.ts": "d51975c69b2a8c8c5d26f52798c6dd8d48e44c142df5c0c6ebfa15196a3fc4f3",
@@ -2193,10 +2193,10 @@
     "apps/desktop/src/api/quotaDisplay.ts": "80a9fc529f8316c094c414a81efe11c0d2827f2436fbdc56b49bccd4375a5f3a",
     "apps/desktop/src/utils/providerTokenUsage.ts": "7a5462f8f14250f9d354b77a9b58d2968817620e6becbe7ce6b9021e2bf1b80a",
     "shared/companionPet/PetPosePreview.tsx": "f8ac75877c397ca1114237c5f1818b299d94b97e42e2c23a27d255e7887e361e",
-    "shared/storage-cleanup/CleanupPage.tsx": "6ffdf57900c7045ac92fc907b44ca2615681585387548c15655f697b69c233b1",
+    "shared/storage-cleanup/CleanupPage.tsx": "7dcbcae23fa0c73307f3d837415aad7d66cda774ad8e7c23bc79b99c0c09a893",
     "shared/storage-cleanup/browser.ts": "995a643519092cecf6ec8d2ed40e2994151a67bb39a321e767658e9078b9dd0a",
     "shared/storage-cleanup/types.ts": "575c6bd674d967b8169bb6f918d1356d95707b20ad067a8f269405f8ed443301",
     "shared/storage-cleanup/useCleanup.ts": "04acbb2c7b68e3cc456195bdf9a695c14ce19e14db8ef8f522789b9601dd1868",
-    "shared/storage-cleanup/cleanup.css": "347ff468da639e88d75dc362ab6a4b24e15b65558331927331d34cd6964e0919"
+    "shared/storage-cleanup/cleanup.css": "c64e963124dfe63ced1120ac86b9cef7de586c018f490c1715732f62e6ee297c"
   }
 }
