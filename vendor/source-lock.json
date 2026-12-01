@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "92a2aeb1a8469806811f366b42cfbaa8807d9468",
+  "revision": "f9e7fb08349044741ee762e307f7f8d2ef084e9f",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
     "revision": "7745aa97acb63e15e54eb547fcaf198f6c307752"
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "ba5c05557927c2e08028df112551f57b03aaa615"
+    "revision": "aa6099ff125eceacc2bc38441a644a77cbe5bd4c"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.60/remoteai-i18n-0.1.60.tgz",
   "files": {
@@ -1218,7 +1218,7 @@
     "apps/desktop/e2e/ssh-mentions-harness.css": "e9547fc972b9e7baaad92f710a02f02ea50b89a6986c35c2b443bb00f19de5ac",
     "shared/chat/imageEditorDrawing.ts": "8f652214fa5efe2d300a9acf0bab267bdd8560c88268c4f6a9d4e02fb1f079a4",
     "shared/chat/imageEditorDialogScript.ts": "250130179b920e6148a1ac257cec6b35eb109b2cf0c73d4afa45127ce0115728",
-    "shared/chat/imageEditorViewport.ts": "5f43f06b4e434c388725489a6bd2f067b07ccba24bf5479b4ab7bd065de524a7",
+    "shared/chat/imageEditorViewport.ts": "95d29a39d4f6ebb32796e230aab9e25f489a19e31fce7f79f3b46d8e4bff45cc",
     "shared/chat/workspaceDrawer.css": "260d1397d43fa426778f056f280b03ffd6cd849d25625fbec17d1902f59b10da",
     "shared/sheets/dragDismiss.ts": "2b2ab19c531377d64a47ab89a254e01a1b3f0d83a726aa744deb9cb12ecf797f",
     "shared/lounge/groupReceipts.ts": "c9f8f9d826b50b8442b2f1d01a833961bb0275a113c2bbd252bc527060292af6",
@@ -1571,7 +1571,7 @@
     "shared/chat/imageEditorControls.ts": "dea04ad7feca48c836c63e2c4575e3a1680b7b77296fe7781b2bc69d26af3555",
     "shared/chat/imageEditorIcons.ts": "79a36a92a55f7a9f15f1e2af338f3158290e41cfd57abd3e31f21ce316a6194a",
     "shared/chat/imageEditorStyles.ts": "6de164165720dfbd19f57fa9a593209448adfcf30aca8b1ef73f96500605cbff",
-    "shared/chat/imageEditorDesktop.ts": "4fa62162081721a4b10ba05f11d1cd1cd965d9ee84dc9b12970c1e9ccbdfe6db",
+    "shared/chat/imageEditorDesktop.ts": "fd01a6ef285237c7ef083b5916860336c7c6cb855487ee1db9ce62d4879eeb44",
     "shared/chat/imageEditorDesktopStyles.ts": "6f667d5fe67e591623cf372f595ac28b709ac045ccf95dbef666f929c59e8317",
     "apps/desktop/src/pages/codexGui/UserMessageEditor.tsx": "2750c65b920d93de45749b7627bd95af29720bda4dfed7e879108479bfe692e4",
     "apps/desktop/src/pages/codexGui/MessageQuotes.tsx": "9392f617552b1a88c11b2c3e3e5cdf793b265687f7570ebb293b1778bf5d99cc",
@@ -2199,7 +2199,7 @@
     "shared/chat/imageEditorHistory.ts": "eaa506d94a62614871efe43c209c9ae6a98f8925ff7689a4f879798b84a69a93",
     "shared/chat/imageEditorText.ts": "873f5b31133e0afa12c84778b5699bf8b99509d3ceffd5d6d03b9c23aee230b7",
     "shared/chat/imageEditorTextStyles.ts": "638d5718ceb41097f61a59415e9c382a32776d41b4021dad4f58c84d89c8f246",
-    "shared/chat/imageEditorMobileStyles.ts": "fbfba4490f90d91406c2068e16714ea206778cc11270fb0be3c8280a50c09a6f",
+    "shared/chat/imageEditorMobileStyles.ts": "cc628a9226898ce65e5b8fc28b18fbac34fc15981505afe3192e3282bc87a6ec",
     "shared/chat/imageEditorCrop.ts": "34b0e3c6958c4298d926caf017ad59fcc1f234ac0e7c406ca8fbf6f40f12b50b",
     "shared/chat/imageEditorCropControls.ts": "00a8ac7d3d07245a503eacd31084ed6600ebe57c3e92cfabff2b1c2335cc87ef",
     "shared/chat/imageEditorCropStyles.ts": "ae57261e9bc87c1a4cb3d1573ee4c71ba1b9cf858585a0acda1dd87ad4f9bead",

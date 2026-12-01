@@ -215,8 +215,8 @@ async function cropFromCorner(page: Page) {
 }
 
 test('crops the photo and annotations together, with move, cancel, reset, undo and redo', async ({ page }, info) => {
-  await page.setViewportSize({ width: 390, height: 844 });
   const tools = editor(page);
+  const label = `${info.project.name}-web-light`;
   const dimensions = () => tools.locator('canvas').evaluate((node: HTMLCanvasElement) => [node.width, node.height]);
   const original = await dimensions();
   const clean = await snapshot(page);
@@ -229,7 +229,7 @@ test('crops the photo and annotations together, with move, cancel, reset, undo a
   const before = (await selection.boundingBox())!;
   await tools.locator('#crop-move').press('Shift+ArrowRight');
   expect((await selection.boundingBox())!.x).toBeGreaterThan(before.x);
-  await page.screenshot({ path: info.outputPath('mobile-web-light-crop.png') });
+  await page.screenshot({ path: info.outputPath(`${label}-crop.png`) });
   await page.keyboard.press('Escape');
   expect(await snapshot(page)).toBe(marked);
   await expect(tools.locator('#crop-overlay')).toBeHidden();
@@ -247,7 +247,7 @@ test('crops the photo and annotations together, with move, cancel, reset, undo a
   expect(await snapshot(page)).toBe(clean);
   await tools.getByRole('button', { name: '撤销', exact: true }).click();
   expect(await snapshot(page)).toBe(cropped);
-  await page.screenshot({ path: info.outputPath('mobile-web-light-cropped.png') });
+  await page.screenshot({ path: info.outputPath(`${label}-cropped.png`) });
   await tools.getByRole('button', { name: '完成', exact: true }).click();
   const saved = page.getByRole('img', { name: '保存的图片' });
   await expect(page.locator('iframe')).toHaveCount(0);
