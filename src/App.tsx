@@ -507,6 +507,7 @@ function AppShell() {
             hideCompanionPet={page === 'remote-desktop'}
             deviceDesktop={page === 'devices' && desktopDeviceId
               ? { deviceId: desktopDeviceId, close: () => setDesktopDeviceId(undefined) } : undefined}
+            acceptBrowserAnnotation={page === 'browser'}
             acceptDownload={page === 'downloads' && !desktopLayout}
             openAccounts={openAccounts}
             active={page === 'chat' || page === 'ssh'} tokenSummary={page === 'token-summary'}
@@ -519,7 +520,7 @@ function AppShell() {
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>
-            <BrowserPage language={language} active={page === 'browser'}
+            <BrowserPage onReferenced={() => dispatch(pageChanged('chat'))} language={language} active={page === 'browser'}
               sidebarToggle={toggleInBrowser && menuToggle} tabBarHost={browserTabBarHost}
               homeBaseUrl={session?.baseUrl}
               onClose={() => dispatch(pageChanged('discover'))} />

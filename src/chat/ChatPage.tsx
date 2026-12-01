@@ -45,10 +45,11 @@ interface Props {
   deviceDesktop?: { deviceId: string; close: () => void };
   acceptDownload?: boolean;
   hideCompanionPet?: boolean;
+  acceptBrowserAnnotation?: boolean;
 }
 
 export function ChatPage({ session, devices, active, openAccounts, deviceDesktop,
-  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, reportChatUnread, hideCompanionPet }: Props) {
+  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
   const dispatch = useAppDispatch();
@@ -110,6 +111,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
           reportPetComputer={showPet ? reportPetComputer : undefined}
           requestedThread={selected && petThread?.deviceId === chatDevice?.deviceId ? petThread : undefined}
           deviceDesktop={deviceDesktop?.deviceId === chatDevice?.deviceId ? deviceDesktop : undefined}
+          acceptBrowserAnnotation={acceptBrowserAnnotation && selected}
           acceptDownload={acceptDownload && selected}
           tokenSummary={tokenSummary && selected} closeTokenSummary={closeTokenSummary}
           sshDiscovery={sshDiscovery && selected} closeSshDiscovery={closeSshDiscovery}
