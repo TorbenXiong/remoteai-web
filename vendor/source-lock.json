@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "af45552508ed60a7a1aed677aa1cd3a9fe433dbd",
+  "revision": "e921ced506ebee7505eca82ef40d060c5c4bb101",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "022a39aafe152c5e8edc0d5994febd987d536073"
+    "revision": "e246059a6a88fe047436b656ef182dde595c7ec5"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -704,7 +704,7 @@
     "shared/lounge/archive.ts": "c3b12714f4c39d1851d05b87dd1569d3a8b40f8b979e4c68a0bd35fc5ce12f93",
     "shared/lounge/useLoungeNavigation.ts": "9378ac004636c42c2f795d41fb2cffb3f30e645057da5a2c25e0ab3abc58c881",
     "shared/lounge/scrollToMessage.ts": "76e41636190800e6b4356865b92f9acb3d2de905582b5ab6256fd5ed3e45b10d",
-    "shared/lounge/LoungeDesktopProfile.tsx": "242aa5c09167d92e1e45be90d74e77562be8c550a432539e32d0266aadcd53ee",
+    "shared/lounge/LoungeDesktopProfile.tsx": "a20ee2c59d0bcc356f3a659c70e108449424c70c2946979f8045236d30305e7c",
     "shared/lounge/LoungeClientVersion.tsx": "6cd3fc9a39a5836245c68fe847d5635629ad7ca20bd78ce5509a08893802f85b",
     "shared/lounge/LoungeAssistance.tsx": "fe1cbc37799663b9aae7485a912a98d80f6cb2569080396a6099be3f11bc44d6",
     "shared/lounge/LoungeDeleteDialog.tsx": "76378aaba798491aedc0840f36c069ca0fd742fe05d0f9806338ccf69303c7bb",
@@ -1247,16 +1247,15 @@
     "shared/lounge/useLoungeNotificationSettings.ts": "029fa68f56e2fa36057aa96ead31175cb4a1c166edaec02fc47e41874309dc80",
     "shared/lounge/LoungeUnreadBadge.tsx": "7dc93804b032ac162bf36bf258f035704099c8b2a1e2729fdae81b68d58d8172",
     "shared/lounge/useNewLoungeChat.ts": "c847e97a7a7659497da426aa391e1773463d32b25cd5989aed084d896f04836e",
-    "shared/lounge/DesktopLoungeNewChat.tsx": "896338aafa346523d3125ccac44c4da7477da81d63197ccb605eb99311224d61",
+    "shared/lounge/DesktopLoungeNewChat.tsx": "37aa7e24d68ecd6068610591b53acbfae5b1e4813b6010b7f16fdfe41605776a",
     "shared/lounge/useMobileLounge.ts": "8fc66ec816865d928be06d4a07c54d8fbae01a6b4315892f6f2080a84c4dc122",
     "shared/lounge/clientPresence.ts": "7357d40173fefb7041ceb13495db98ba1373373b87118ecb7f0668da763e8c69",
     "shared/lounge/MobileLoungeChats.tsx": "bf205d52092bc3674fc373cfd11d7b8cab15ca188b2ae4f008bca8a790688f23",
     "shared/lounge/MobileLoungeThread.tsx": "9d11f5fec6a70d1dab632f1ce940e5fa89f5bbb1901340bfdc1ae85f158d46b4",
     "shared/lounge/MobileLoungeProfile.tsx": "385fc24496b84ba2aaa5963bf97e5686d0134d60bbf1bbd1096078b8cc7a0ba2",
     "shared/lounge/mobile.css": "58b7784565d63c1feae5af4ad8599fd0736a381dd9395bcd61b0eb1e735c29d5",
-    "shared/lounge/LoungeNameFields.tsx": "f3621441b2bb35f8edccc84cde40183586cc0511a1ccee6e3c9f1500ed43972c",
+    "shared/lounge/LoungeNameFields.tsx": "d623404b574525e64b6405e0d1e9f1b7a8a669abeb7f17a80f9747518499dd0c",
     "shared/lounge/useLoungeNameNavigation.ts": "75d8aa2fd162bb6d5841b2bb17f8736dc3720fffb8fee28d36bdf17cbb5fe3b7",
-    "shared/lounge/desktopProfile.css": "ed3e8d32ef33841340205baebfbe0530dbbc8d13a8109217edf43f89cc40c7ff",
     "shared/lounge/clientVersion.css": "bf92ed97a854867ed57e02758bd2f8c06c8ee28894c5c176cee72b233f4e3a29",
     "shared/lounge/assistance.css": "910713a5502e35d5a8066712ded1ea1f43183b41b6368767c6fdde47f780d17f",
     "shared/remote-chat/client/useChatUsage.ts": "5a2b151270e2d1abac6e49651a4996343d5383d7c656d8fddccc913b7a4e407c",
@@ -1642,7 +1641,7 @@
     "shared/lounge/myAccount.css": "d7c0a7d87115bbddc01a97095e0f6ee452656427fd9856bde6c1f6771fd8b291",
     "shared/lounge/notificationSettings.css": "8ee2f8032ca7399390b921491917d53b22454001d32096283ad51ae7aa726dc1",
     "shared/lounge/useDesktopNewLoungeChat.ts": "3d46d0f11d901520b88c0dbd0d07488c3b922b1d017161ef97b12bfe9a122820",
-    "shared/lounge/desktopNewChat.css": "5e0baea2ed0ce8058f8035b1213f200d675bd924adab55b182e884390f8a8fbc",
+    "shared/lounge/desktopNewChat.css": "75b0eb2cd2454ed23924248eb6bcbffaa7c41392cba5850f944c0c7d21e8e167",
     "shared/lounge/conversationRows.ts": "3e5a40719507bf099771d1ce24324e425dbab551ec2d48f8872e07cb144c225b",
     "shared/lounge/MobileLoungeChatRow.tsx": "4237c3c020deddd4c7c13d9d2533ab56fd92475571f5b7b1371d8ac371fea739",
     "shared/lounge/LoungeSwipeRow.tsx": "5fef3489996906734a9e48d33db6620b7762bb5956d02ede269ea9979daa11fd",
@@ -1650,7 +1649,7 @@
     "shared/lounge/MobileLoungeChatTrigger.tsx": "dd7c2a928f6969973dd369d5ba118fbde9188d1ba3032fe82f474e22e1b5f10d",
     "shared/lounge/profile.css": "752c5cd5e2ce14858dc3a252c22a9048e0e8b04e64ad4492421a816d58725047",
     "shared/lounge/useLoungeNameEditor.ts": "04335ffed0caef6c2cfaa56bdcfb95c8f6e527dcbfca92c3668ac64867acc442",
-    "shared/lounge/nameFields.css": "bedb363c0aa3760a25f10db98c8a6120d313427c8b3bba54b797510544affe2c",
+    "shared/lounge/nameFields.css": "2f3eb1ff98f956bb4f92adcaffe53e1904cf326b7e2c79489af73932f6f0a89b",
     "shared/remote-chat/usageSummary.ts": "8fc21ef14a964eeed2fb334c27497c52424f624e243bf6fcd250687967dc451b",
     "shared/chat/attachmentMetadata.ts": "ccbdb2ec4f5af2c8f1e9f6e7f30b83218f69ec22ed3f63c68ef778d0da84d470",
     "shared/cli-gui/presentation.ts": "ee8cf1c28920ab86c776996a522aa7da0834853a316f076f8f470d4194204df3",
@@ -2227,6 +2226,7 @@
     "shared/browser/extensions/ExtensionPopup.tsx": "1a8cc01dca2bee5d0631978673463ea0860b0d9801ec1ca7bab3f8edb31ae9b8",
     "shared/remote-chat/views/ChatWorkspaceTextPreview.tsx": "0f1d8dba95ad1e349a1e1b1300a5052223722981e4e289bdb667dfdf6f84d794",
     "shared/remote-chat/remoteFileActions.ts": "57d4aefbad37ff8c521b032077800360ca4eb30d7ea07b83a63046541adbc30f",
-    "shared/conversation/StreamRetryButton.tsx": "614db40a2970ba1430b860f4177bb15165d217ce11912e9b401222b77e0ffa30"
+    "shared/conversation/StreamRetryButton.tsx": "614db40a2970ba1430b860f4177bb15165d217ce11912e9b401222b77e0ffa30",
+    "shared/lounge/desktopProfile.css": "883d023f1abc2cfa132d411eb08a922d12a511d18a04abd224804957025e2def"
   }
 }
