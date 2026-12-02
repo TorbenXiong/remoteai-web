@@ -138,5 +138,7 @@ for (const enlarged of [false, true]) test(`web desktop browser ${enlarged ? 'da
     await page.screenshot({ path: info.outputPath(`${prefix}-bookmarks.png`), animations: 'disabled' });
     await bookmarks.getByRole('menuitem', { name: '管理书签', exact: true }).click();
     await expect(settings).toBeHidden();
-    await expect(page.getByRole('dialog', { name: '管理书签', exact: true })).toBeVisible();
+    const manager = page.getByRole('tabpanel', { name: '管理书签', exact: true });
+    await expect(manager.getByRole('heading', { name: '管理书签' })).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`${prefix}-manager.png`), animations: 'disabled' });
   });
