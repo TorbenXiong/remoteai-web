@@ -1,5 +1,43 @@
 import { expect, test } from '@playwright/test';
 
+for (const enlarged of [false, true]) test(`mobile source preview fills the tab ${enlarged}`, async ({ page }, info) => {
+  await page.setViewportSize({ width: enlarged ? 360 : 390, height: 844 });
+  await page.addInitScript(enlarged => {
+    localStorage.setItem('codex-switch.web.theme.v1', enlarged ? 'dark' : 'light');
+    localStorage.setItem('codex-switch:global-font-size', enlarged ? '20' : '14');
+  }, enlarged);
+  await page.goto('e2e/mobile-chat-browser-harness.html');
+  for (const long of [false, true]) {
+    await page.getByRole('button', { name: long ? '文件清单.ts' : '代码预览.ts', exact: true }).click();
+    const preview = page.locator('.browser-tab-selected .chat-mobile-text-preview');
+    const code = preview.locator('pre');
+    const text = preview.locator('.chat-file-metadata span').first();
+    const download = preview.getByRole('button', { name: '下载', exact: true });
+    await expect(text).toContainText(long ? /当前文件内容.*79/ : '当前文件内容');
+    await expect(download).toBeEnabled();
+    await expect(code).toContainText(long ? 'const files' : 'const retained');
+    const label = (await text.boundingBox())!;
+    const action = (await download.boundingBox())!;
+    expect(action.x).toBeGreaterThanOrEqual(label.x + label.width);
+    expect(label.y + label.height / 2).toBeGreaterThan(action.y);
+    expect(label.y + label.height / 2).toBeLessThan(action.y + action.height);
+    const box = (await preview.locator('.chat-code-block').boundingBox())!;
+    const nav = (await page.locator('nav').last().boundingBox())!;
+    expect(Math.abs(nav.y - box.y - box.height)).toBeLessThan(20);
+    if (long) {
+      await code.hover();
+      await page.mouse.wheel(0, 620);
+      await expect.poll(() => code.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+      expect(await download.boundingBox()).toEqual(action);
+      expect(await page.locator('nav').last().boundingBox()).toEqual(nav);
+      await page.screenshot({ path: info.outputPath(`web-mobile-${enlarged ? 'dark-20px' : 'light-14px'}-code.png`) });
+    } else {
+      expect(await code.evaluate(node => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+    }
+    await page.locator('nav').getByRole('button', { name: '聊天', exact: true }).click();
+  }
+});
+
 for (const enlarged of [false, true]) test(`chat previews allocate retained browser tabs ${enlarged}`, async ({ page }, info) => {
   await page.setViewportSize({ width: enlarged ? 360 : 390, height: 844 });
   await page.addInitScript(enlarged => {
