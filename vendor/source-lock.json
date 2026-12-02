@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "15e925b5cb76558e8cb8f4c0c3c028c1a4c57c89",
+  "revision": "b561722815d0aea00e6f07d76409906d40e85cf8",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "6d116e51355ec4507dae738c42ee81eff15d7fcb"
+    "revision": "d6afe028bff377d495990bdbc688f4f8bfa469d3"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -166,7 +166,7 @@
     "apps/desktop/e2e/workspace-tab-menu-checks.ts": "2f8f9bea3133fa128c7a9fb1c22f11edaa5ce6fc9edd0b699bf265b0b364032f",
     "apps/desktop/e2e/message-edit-harness.html": "dc3c9907455d2b810a0fee06e35c4c171170729c562cb23dea58f883bddaf1da",
     "apps/desktop/e2e/ssh-mentions-harness.html": "44ac509d608dddf0caf1c270585c59e66cf408be9499e6b819af8f1848bf8132",
-    "shared/chat/imageEditorPlugin.ts": "cf256c239cb3f45a7c80c99925e344bac3a0703cabf37cf3f83d70502ada6c97",
+    "shared/chat/imageEditorPlugin.ts": "d583207c637e947b7b274f30023dc42970733d7c747c22cabcd473e4ee6835bb",
     "shared/appearance/fontSizePlugin.ts": "71189f47d46d3130ae6ac33f8e7e5247d919b5eb8a883cd1a645b188b3ec82dd",
     "shared/file-preview/pdfAssetsPlugin.ts": "f1652b139ac6620efe7324fd9339ad3a94361b1e2d89f0baeb3efd66982d3890",
     "shared/layout/AdaptiveSheet.tsx": "e7c6482073298a767adc48ed6a5714b63ba645e703977d3fd8d08b55542174b7",
@@ -527,7 +527,7 @@
     "shared/conversation/GuiChatSettingsButton.tsx": "de0c756e0748654a1f65e900110ffff38c241850b648d4e4c86bc32e5da0edf5",
     "apps/desktop/e2e/font-size-harness.css": "e2e5f5565a0e4d22268f423337c4a68b188ad5db97c8a15d227e107ac0b85482",
     "apps/desktop/src/pages/SettingsPage/index.module.less": "d80f7c94ab996a31ab0de110d9091a76a550d3395ebdc75fcb7aa648442af7b6",
-    "shared/chat/ImageEditor.tsx": "9674468b68b07359c70f293b8a1df9bda080948fca99cf7948a08e312499e53b",
+    "shared/chat/ImageEditor.tsx": "71ea9a090a0d8294875c6fcf466e012f50b426d992d5c6296741224db5f534d5",
     "shared/file-preview/workspace/api.ts": "da1c32c9fe12adb1f7cddfb29c48914091dbd6520faf7a1c87eb7ef92c88c8ae",
     "apps/desktop/src/pages/settings/ProjectBrowserSettingsCard.tsx": "e08764cc504c0010266928dd21edd1fd2ab4fd4986ee4871f5678ab1da9082f0",
     "apps/desktop/src/pages/codexGui/remote/RemoteUserMessage.tsx": "0ec0e5ed110e9b4a0353707bb97b5886f83a8ccc0ce7950326e928e948ef623a",
@@ -669,7 +669,7 @@
     "apps/desktop/e2e/git-large-fixture.ts": "1f6480956cee3a4ee985fc51cf63234cef8df49b717c9796b237a98b9592a3a9",
     "shared/remote-chat/testing/gitFixture.ts": "c4d6f6b9f5d3312a8c7b20e54ceadceceb3609cbbe1e422cf58883e6a86de467",
     "apps/desktop/e2e/ssh-mentions-harness.tsx": "c7f3e623193cb7f1238d71d5cc93275ef8bf1a5267123a5febd36f86986b9251",
-    "shared/chat/imageEditorAsset.ts": "f56ccb341888de7484fdd5a4b230aa1f7b8aee2fee1572d72f18e5ba6d7accac",
+    "shared/chat/imageEditorAsset.ts": "0318b8050f3fdbcad85aa6e0c5fd5c5c94eda334d4d22d0511d2d0309481b568",
     "shared/chat/imageEditorScript.ts": "a8109bdd05fac621fb8ac6a5482bf3de4ffa0248db910a6177ff2f4dbe6bb14d",
     "shared/chat/WorkspaceDrawerTab.tsx": "69c9e8509a5f386089cd5e59a7662d75c624f7c51bde48db90528112ca8d7643",
     "shared/layout/useSheetDrag.ts": "8ef7d71ee9be3f02b3ba6d5b813493bb1c114f71d10038ef77789d5f5081fd7c",
