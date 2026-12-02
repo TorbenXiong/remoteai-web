@@ -1,8 +1,10 @@
 import type { AuthSession } from '../types';
-import { ClaudeAccounts } from './ClaudeAccounts';
+import { ClaudeAccountCard } from './ClaudeAccountCard';
 import { Alert } from 'antd';
+import { ClaudeAccountDialogs } from '../../../../shared/accounts/ClaudeAccountDialogs';
 import { AntigravityAccountDialogs } from '../../../../shared/accounts/AntigravityAccountActions';
-import { AntigravityAccountCard, useDeviceAntigravityAccounts } from './AntigravityAccounts';
+import { AntigravityAccountCard } from './AntigravityAccounts';
+import { useDeviceAccounts } from './useDeviceAccounts';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { useCallback, useState } from 'react';
 import { Empty, PullToRefresh, SpinLoading, Toast } from 'antd-mobile';
@@ -26,29 +28,32 @@ export function AccountsPage({ session }: { session: AuthSession }) {
   useLanguage();
   const dispatch = useAppDispatch();
   const { accounts, devices, loading, refreshing, switchingAccountId, lastRefreshAt } = useAppSelector(s => s.data);
-  const { consumingQuota, refreshingAccountId, selectedChatDeviceId } = useAppSelector(s => s.data);
+  const { consumingQuota, refreshingAccountId, accountDeviceId } = useAppSelector(s => s.data);
   const usageBusy = refreshing || consumingQuota || Boolean(refreshingAccountId);
   const promptRestart = useRemoteModelRestartPrompt();
   const [privateMode, setPrivateMode] = useState(true);
   const [detailId, setDetailId] = useState<string | null>(null);
   const [switchId, setSwitchId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [addingClaude, setAddingClaude] = useState(false);
-  const { manager: antigravity, deviceSelector, openLogin } =
-    useDeviceAntigravityAccounts(session, devices, selectedChatDeviceId);
-  const accountCount = accounts.length + antigravity.accounts.length;
+  const { claude, antigravity, deviceSelector, openLogin } = useDeviceAccounts(session, devices, accountDeviceId);
+  const accountCount = accounts.length + claude.accounts.length + antigravity.accounts.length;
+  const deviceBusy = claude.busy || antigravity.busy;
+  const reloadClaude = claude.reload;
   const reloadAntigravity = antigravity.reload;
   const [consumeDeviceName, setConsumeDeviceName] = useState<string | null>(null);
   const detail = accounts.find(account => account.id === detailId);
   const target = accounts.find(account => account.id === switchId);
   const online = devices.filter(device => device.online);
   const refresh = useCallback(async () => {
-    reloadAntigravity();
+    reloadAntigravity(); reloadClaude();
     try { await dispatch(refreshAll()).unwrap(); }
     catch { /* The global toast reports the failure. */ }
-  }, [dispatch, reloadAntigravity]);
+  }, [dispatch, reloadAntigravity, reloadClaude]);
+  const refreshAllSources = async () => {
+    await Promise.all([claude.refreshAll(), antigravity.refreshAll(), dispatch(refreshAll())]);
+  };
   const openConsumption = () => {
-    try { setConsumeDeviceName(usageDevice(devices, selectedChatDeviceId).name); }
+    try { setConsumeDeviceName(usageDevice(devices, accountDeviceId).name); }
     catch (error) { Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.mobile.tryAgainLater") }); }
   };
 
@@ -63,32 +68,35 @@ export function AccountsPage({ session }: { session: AuthSession }) {
   };
 
   return <>
-    <PullToRefresh onRefresh={refresh} renderText={status => REFRESH_TEXT[status]}>
+    <PullToRefresh onRefresh={refreshAllSources} renderText={status => REFRESH_TEXT[status]}>
       <div className="page-body accounts-page">
         <AccountOverview count={accountCount} canConsume={accounts.length > 0}
           online={online.length} privateMode={privateMode}
-          refreshing={refreshing || antigravity.busy} consuming={consumingQuota}
-          busy={usageBusy || antigravity.busy} onConsume={openConsumption}
+          refreshing={refreshing || deviceBusy} consuming={consumingQuota}
+          busy={usageBusy || deviceBusy} onConsume={openConsumption} deviceSelector={deviceSelector}
           updatedAt={lastRefreshAt} onPrivacy={() => setPrivateMode(value => !value)}
-          onRefresh={() => { void antigravity.refreshAll(); void refresh(); }} onAdd={source => {
-            if (source === 'antigravity') openLogin();
-            else if (source === 'claudeCode') setAddingClaude(true);
-            else setAdding(true);
+          onRefresh={() => void refreshAllSources()} onAdd={source => {
+            if (source === 'codex') setAdding(true);
+            else openLogin(source);
           }} />
-        {deviceSelector}
+        {!online.length && !loading && <Alert type="info" message={t('client.officialAccounts.noDevice')} />}
+        {claude.error && <Alert type="error" showIcon message={claude.error} />}
+        {claude.notice && <Alert type="success" showIcon message={t(`client.officialAccounts.${claude.notice}`)}
+          closable onClose={() => claude.setNotice(undefined)} />}
         {antigravity.error && <Alert type="error" showIcon message={antigravity.error} />}
-        {loading || (!accountCount && antigravity.loading) ? <div className="page-loading">
+        {loading || (!accountCount && (antigravity.loading || claude.loading)) ? <div className="page-loading">
           <SpinLoading /><span>{t("client.accounts.loadingAccounts")}</span></div>
           : !accountCount ? <Empty description={t("client.accounts.noAccountsYetSelectAddAccountToGetStarted")} />
             : <div className="accounts-grid">{accounts.map(account => <AccountCard key={account.id}
               account={account} privateMode={privateMode} busy={Boolean(switchingAccountId)}
               switching={switchingAccountId === account.id} onOpen={() => setDetailId(account.id)}
               onSwitch={() => setSwitchId(account.id)} />)}
+              {claude.accounts.map(account => <ClaudeAccountCard key={account.id}
+                account={account} privateMode={privateMode} manager={claude} />)}
               {antigravity.accounts.map(account => <AntigravityAccountCard key={account.id}
                 account={account} privateMode={privateMode} manager={antigravity} />)}
             </div>}
-        <ClaudeAccounts session={session} devices={devices} preferredDevice={selectedChatDeviceId}
-          privacyMode={privateMode} add={addingClaude} onAdded={() => setAddingClaude(false)} />
+        <ClaudeAccountDialogs manager={claude} />
         <AntigravityAccountDialogs manager={antigravity} />
       </div>
     </PullToRefresh>
@@ -96,7 +104,7 @@ export function AccountsPage({ session }: { session: AuthSession }) {
       onClose={() => setDetailId(null)} onUpdated={refresh}
       onSwitch={() => { setDetailId(null); setSwitchId(detail.id); }} />}
     {consumeDeviceName && <QuotaConsumptionSheet accounts={accounts} privateMode={privateMode}
-      deviceName={selectUsageDevice(devices, selectedChatDeviceId)?.name ?? consumeDeviceName}
+      deviceName={selectUsageDevice(devices, accountDeviceId)?.name ?? consumeDeviceName}
       onClose={() => setConsumeDeviceName(null)} />}
     <AddAccountSheet open={adding} onClose={() => setAdding(false)} onAdded={refresh} />
     <AdaptiveSheet open={Boolean(target)} title={t("client.accounts.switchOnADevice")}

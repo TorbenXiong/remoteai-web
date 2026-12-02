@@ -2,7 +2,7 @@ import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { usePagePreview } from '../../../../shared/navigation/PageSwipeContext';
 import { useAppDispatch } from '../hooks';
-import { chatDeviceSelected } from '../store';
+import { accountDeviceSelected } from '../store';
 import type { AuthSession, RemoteDevice } from '../types';
 import { ConnectedChat } from '../../../../shared/remote-chat/views/ConnectedChat';
 import { useSshHosts, type ReportSshHost } from '../../../../shared/terminal/workspace/useSshHosts';
@@ -56,7 +56,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
     if (device && deviceId !== device.deviceId) setDeviceId(device.deviceId);
   }, [deviceId, device?.deviceId]);
   useEffect(() => {
-    dispatch(chatDeviceSelected(device?.deviceId ?? null));
+    dispatch(accountDeviceSelected(device?.deviceId ?? null));
   }, [dispatch, device?.deviceId]);
   useChatViewport(active);
   const scope = JSON.stringify([session.baseUrl, session.email]);

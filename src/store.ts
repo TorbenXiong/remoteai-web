@@ -41,7 +41,7 @@ interface DataState {
   loading: boolean;
   refreshing: boolean;
   consumingQuota: boolean;
-  selectedChatDeviceId: string | null;
+  accountDeviceId: string | null;
   refreshingAccountId: string | null;
   deletingDeviceId: string | null;
   switchingAccountId: string | null;
@@ -97,7 +97,7 @@ export const refreshAll = createAsyncThunk("data/refreshAll", async (_, { getSta
   const accounts = preserveLatestUsage(data.accounts, current.accounts);
   try {
     const result = await runRemoteUsage({ accounts, devices: data.devices,
-      selectedDeviceId: current.selectedChatDeviceId, action: 'refresh' });
+      selectedDeviceId: current.accountDeviceId, action: 'refresh' });
     return { ...data, accounts: result.accounts, error: result.failed
       ? t("client.accountUsage.usageCouldNotBeRefreshedForAccountsTryAgainLater", { count: result.failed }) : null };
   } catch (error) {
@@ -112,7 +112,7 @@ export const refreshAll = createAsyncThunk("data/refreshAll", async (_, { getSta
 export const refreshOneAccount = createAsyncThunk("data/refreshAccount", async (accountId: string, { getState }) => {
   const state = (getState() as { data: DataState }).data;
   const result = await runRemoteUsage({ accounts: state.accounts.filter(account => account.id === accountId),
-    devices: state.devices, selectedDeviceId: state.selectedChatDeviceId, action: 'refresh' });
+    devices: state.devices, selectedDeviceId: state.accountDeviceId, action: 'refresh' });
   const usage = result.accounts[0]?.usage;
   if (!usage || usage.error) throw new Error(usage?.error || t("client.accountUsage.couldNotRefreshUsagePleaseTryAgainLater"));
   return { accountId, usage };
@@ -121,7 +121,7 @@ export const refreshOneAccount = createAsyncThunk("data/refreshAccount", async (
 export const consumeQuota = createAsyncThunk('data/consumeQuota', async (accountIds: string[], { getState }) => {
   const state = (getState() as { data: DataState }).data;
   return runRemoteUsage({ accounts: state.accounts.filter(account => accountIds.includes(account.id)),
-    devices: state.devices, selectedDeviceId: state.selectedChatDeviceId, action: 'consume' });
+    devices: state.devices, selectedDeviceId: state.accountDeviceId, action: 'consume' });
 }, { condition: (_, { getState }) => !usageBusy(getState() as { data: DataState }) });
 
 export const removeDevice = createAsyncThunk("data/removeDevice", async (deviceId: string) => {
@@ -220,7 +220,7 @@ const authSlice = createSlice({
 const initialDataState: DataState = {
   accounts: [], providers: [], devices: [], profile: null, page: "chat",
   loading: false, refreshing: false, refreshingAccountId: null, deletingDeviceId: null,
-  consumingQuota: false, selectedChatDeviceId: null,
+  consumingQuota: false, accountDeviceId: null,
   switchingAccountId: null, switchingProvider: null, switchingOpenAiAuth: null,
   restartingDeviceId: null, lastRefreshAt: null, error: null,
 };
@@ -230,7 +230,7 @@ const dataSlice = createSlice({
   initialState: initialDataState,
   reducers: {
     pageChanged(state, action: PayloadAction<AppPage>) { state.page = action.payload; },
-    chatDeviceSelected(state, action: PayloadAction<string | null>) { state.selectedChatDeviceId = action.payload; },
+    accountDeviceSelected(state, action: PayloadAction<string | null>) { state.accountDeviceId = action.payload; },
     deviceSocketMessage(state, action: PayloadAction<DeviceStatusSocketMessage>) {
       const message = action.payload;
       if (message.type === "devices-snapshot") {
@@ -377,7 +377,7 @@ const dataSlice = createSlice({
 export const store = configureStore({ reducer: { auth: authSlice.reducer, data: dataSlice.reducer } });
 subscribeSession((session) => store.dispatch(authSlice.actions.sessionUpdated(session)));
 
-export const { pageChanged, chatDeviceSelected, deviceSocketMessage, resetData,
+export const { pageChanged, accountDeviceSelected, deviceSocketMessage, resetData,
   clearError: clearDataError } = dataSlice.actions;
 export const { clearError: clearAuthError } = authSlice.actions;
 export type RootState = ReturnType<typeof store.getState>;
