@@ -252,10 +252,20 @@ test('desktop and mobile terminals are isolated by project and restored after re
     const desktop = info.project.name === 'desktop';
     await page.getByRole('button', { name: desktop ? '选择远程项目' : '选择项目', exact: true }).click();
     await page.getByRole('button', { name: '新建项目', exact: true }).click();
-    await page.getByRole('button', { name: '此电脑', exact: true }).click();
-    await page.getByRole('button', { name: 'F:', exact: true }).click();
-    await page.getByRole('button', { name: 'projects', exact: true }).click();
-    await page.getByRole('button', { name: '选择此文件夹', exact: true }).click();
+    if (desktop) {
+      const picker = page.getByRole('dialog', { name: '选择项目', exact: true });
+      await picker.getByRole('navigation', { name: '文件夹地址' }).getByRole('button', { name: '此电脑' }).click();
+      await picker.getByRole('option', { name: /^F:/ }).dblclick();
+      await picker.getByRole('option', { name: /^projects / }).click();
+      await picker.getByRole('button', { name: '选择文件夹', exact: true }).click();
+    } else {
+      const picker = page.locator('.chat-project-picker');
+      await picker.getByRole('button', { name: '文件夹地址', exact: true }).click();
+      await picker.getByRole('button', { name: '此电脑', exact: true }).click();
+      await picker.getByRole('button', { name: 'F:', exact: true }).click();
+      await picker.getByRole('button', { name: 'projects', exact: true }).click();
+      await picker.getByRole('button', { name: '使用此文件夹', exact: true }).click();
+    }
   };
   const drawer = info.project.name === 'desktop'
     ? page.getByRole('region', { name: '终端', exact: true })
