@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "b561722815d0aea00e6f07d76409906d40e85cf8",
+  "revision": "5138f40ceeb47234d3868080863608e827314062",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "d6afe028bff377d495990bdbc688f4f8bfa469d3"
+    "revision": "89a1e28c4403af80cf73ad2dcda147074c79652e"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -2172,7 +2172,7 @@
     "shared/companionPet/usePetUsage.ts": "b2afd1f0dea102541e9f9fbdf367aadbdf76035800285613dfe21e018ca94b3f",
     "shared/companionPet/PetMenu.tsx": "5f903553dee96f75eac646b3b494df4f167786ac404cfc640dcfe7f25b8eacbf",
     "shared/companionPet/usePetPosition.ts": "0677ccc3c6a196c4f56c3c63309dd7d2471e78a5b0d7e396166ff9fc839354f7",
-    "shared/companionPet/companionPet.css": "c8219130ffbfd6629edebdc5aa22ea1c700070cb473a54cdbbf5733f87a5ca41",
+    "shared/companionPet/companionPet.css": "0e3f085aed9761b1e8b9c075bde56d8a99ab681890760acc9e0bf577b1096632",
     "shared/companionPet/petDisplaySettings.css": "b7f96c1090f1ca3c89c37e00a2e7cadf483deacbcde385364ada1c2b4c8df03e",
     "shared/companionPet/SkinSettings.tsx": "b6d0b844642778446f31c622b4604ef2702cb5c3ac9f48bec68a600bb7b9c45e",
     "apps/desktop/src/taskPet/replySource.ts": "c3468b377287e14dcf5eb3260db578f8e98c41f29a488b01d06c7579609ff564",
