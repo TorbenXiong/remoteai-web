@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { AddOfficialAccountButton } from '../../../../shared/accounts/AddOfficialAccountButton';
 import type { OfficialAccountSource } from '../../../../shared/accounts/source';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
@@ -6,9 +7,10 @@ import { Clock3, Eye, EyeOff, Laptop, RefreshCw, Users, Zap } from 'lucide-react
 import { displayDate } from './formatters';
 
 export function AccountOverview({ count, canConsume, online, privateMode, refreshing, consuming, busy,
-  updatedAt, onPrivacy, onRefresh, onConsume, onAdd }: {
+  updatedAt, onPrivacy, onRefresh, onConsume, onAdd, deviceSelector }: {
   count: number; canConsume: boolean; online: number; privateMode: boolean; refreshing: boolean;
   updatedAt: number | null;
+  deviceSelector: ReactNode;
   consuming: boolean; busy: boolean;
   onPrivacy: () => void; onRefresh: () => void; onConsume: () => void; onAdd: (source: OfficialAccountSource) => void;
 }) {
@@ -31,7 +33,9 @@ export function AccountOverview({ count, canConsume, online, privateMode, refres
       </div>
     </section>
     <div className="accounts-toolbar"><span><Clock3 size={16} />{t("client.accounts.usageUpdated")}{updatedAt ? displayDate(new Date(updatedAt).toISOString()) : t("client.accounts.notRefreshed")}</span>
-      <AddOfficialAccountButton className="official-account-add" label={t("client.accounts.addAccount")} onSelect={onAdd} />
+      <div className="accounts-toolbar-controls">{deviceSelector}
+        <AddOfficialAccountButton className="official-account-add" label={t("client.accounts.addAccount")} onSelect={onAdd} />
+      </div>
     </div>
   </>;
 }

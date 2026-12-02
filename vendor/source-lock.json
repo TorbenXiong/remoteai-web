@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "4c8d2aeab04b46b41d0cc638bbe8d233d225a3f8",
+  "revision": "15e925b5cb76558e8cb8f4c0c3c028c1a4c57c89",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "1c17bafdef9ec7e9c106c6f2443c83f7193e7907"
+    "revision": "6d116e51355ec4507dae738c42ee81eff15d7fcb"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1813,7 +1813,6 @@
     "shared/conversation/recovery/TaskRecoveryPrompt.tsx": "5dfa481fa3648b73dfee4a9f032729ea38c5ad640ac10e7acb6250eb155ce3d1",
     "shared/conversation/recovery/useTaskRecovery.ts": "aa25dea0f8cfbc88fd6b6bf21c1deb73adea97e9f525af304bf8360cb1bb8252",
     "shared/testing/TaskRecoveryHarness.tsx": "806a03951772848cb8901d9f4b3978691a859e77dbe743bf616318a7bfc62008",
-    "shared/accounts/ClaudeAccountsPanel.tsx": "ecf992c031808310b3e6720d024561617a4a34ed3bd795420d9ad3f5065d975b",
     "shared/accounts/claudeAccounts.ts": "c61cb324cf5946d674dc2f84ff1f88986d22728930af8dd5420984e37dc2d673",
     "shared/accounts/ClaudeAccountModal.tsx": "d7eef9309802d8644a978186c71e19bd26dfe16936839ca65fdc1e1e6a1bd6a6",
     "shared/accounts/useClaudeLogin.ts": "b95df06ec57e88cbc921ae93d608cfbcbe5430a052eef5afd412d3039ad4d231",
@@ -2246,6 +2245,8 @@
     "shared/accounts/AntigravityAccountActions.tsx": "707523e483b509a2a84bbec3a12ad30408db149361c255727f502a8b6bef5b14",
     "shared/accounts/AntigravityUsage.tsx": "e24f1db2594cccab2c72172fd1ba7e3d2604a9e0f4898b204fc00d61bd66a924",
     "shared/accounts/useAntigravityAccounts.ts": "533038ea453329b756ca58e7beeeba1ce2fb2e0c6d616f222e86747ede3d5cc2",
-    "shared/accounts/AntigravityUsage.module.css": "aaaff7c08d6b2424ac63a033edfb6444ed1db4107a6fa68d45a61e1d1506d0b6"
+    "shared/accounts/AntigravityUsage.module.css": "aaaff7c08d6b2424ac63a033edfb6444ed1db4107a6fa68d45a61e1d1506d0b6",
+    "shared/accounts/ClaudeAccountDialogs.tsx": "f0770f3d7416e9ab1b945352fac8f050bfcfc1e4b77dd0410223bd9d04b282a7",
+    "shared/accounts/useClaudeAccounts.ts": "af4de52f2253f754a877fc24afa30f893618066ccc1cb71b24ac79378be783c6"
   }
 }

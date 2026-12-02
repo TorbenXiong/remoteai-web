@@ -33,6 +33,22 @@ test.beforeEach(async ({ request }) => {
   await request.post(`${fixtureUrl}/test/reset`);
 });
 
+test('account management follows the computer selected in chat', async ({ page }) => {
+  await provideComputers(page, computers);
+  await login(page);
+  await connect(page);
+  await chooseLaptop(page);
+  await connectedTo(page, '另一台电脑');
+  await navigate(page, '账号');
+  const selected = page.locator('.accounts-device-selector');
+  await expect(selected).toContainText('另一台电脑');
+  await navigate(page, '聊天');
+  await chooseComputer(page);
+  await connectedTo(page, '我的工作电脑');
+  await navigate(page, '账号');
+  await expect(selected).toContainText('我的工作电脑');
+});
+
 test('mobile device management opens another desktop without changing the selected chat computer',
   async ({ page, request }, info) => {
     test.skip(info.project.name !== 'mobile');
