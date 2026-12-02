@@ -22,13 +22,14 @@ function createController(session: AuthSession, deviceId: string) {
   return controller;
 }
 
-export function useChat(session: AuthSession, deviceId: string, active: boolean) {
+export function useChat(session: AuthSession, deviceId: string, active: boolean, selected = active) {
   // Token refresh keeps the same conversation; reconnect reads the renewed account credentials.
   const controller = useMemo(() => createController(session, deviceId), [session.baseUrl, session.email, deviceId]);
   const state = useSyncExternalStore(controller.subscribe, controller.snapshot);
   useActiveChatPolicy(active, state.mode);
   const [foreground, setForeground] = useState(document.visibilityState === 'visible');
-  useEffect(() => { controller.setHistoryActive(active && foreground); }, [controller, active, foreground]);
+  // Page navigation pauses polling; only leaving this device or the app releases its resident history.
+  useEffect(() => { controller.setHistoryActive(selected && foreground); }, [controller, selected, foreground]);
   useEffect(() => {
     const update = () => setForeground(document.visibilityState === 'visible');
     const hide = () => setForeground(false);

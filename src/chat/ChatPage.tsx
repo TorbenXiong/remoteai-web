@@ -127,7 +127,7 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   deviceRefresh: ComputerListRefresh;
   reportPetComputer?: ReportPetComputer; requestedThread?: PetThreadRequest;
 }) {
-  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device));
+  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), selected && Boolean(device));
   useReportChatUnread({ deviceId: device?.deviceId ?? '', sidebar: chat.state.sidebar,
     report: props.reportChatUnread });
   const desktop = useDesktopLayout();

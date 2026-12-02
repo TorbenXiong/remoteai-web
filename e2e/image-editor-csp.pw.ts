@@ -55,11 +55,11 @@ test('can close while the editor is still loading', async ({ page }) => {
   await page.route('**/image-editor.js', async route => { await waiting; await route.abort(); });
   try {
     await page.goto('e2e/image-editor-harness.html', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: '关闭图片', exact: true }).click();
+    await page.frameLocator('iframe').getByRole('button', { name: '取消', exact: true }).click();
     await expect(page.locator('iframe')).toHaveCount(0);
     await page.getByRole('button', { name: '打开标注' }).click();
     await expect(page.locator('iframe')).toHaveCount(1);
-    await page.getByRole('button', { name: '关闭图片', exact: true }).click();
+    await page.frameLocator('iframe').getByRole('button', { name: '取消', exact: true }).click();
     await expect(page.locator('iframe')).toHaveCount(0);
   } finally { release(); }
 });
