@@ -47,6 +47,10 @@ body:has(.accounts-page)
 .account-row-main { display: block; flex: 1; min-width: 0; padding: 0; border: 0; background: transparent;
   text-align: left; cursor: pointer; }
 .account-row-identity { display: flex; align-items: center; gap: 10px; }
+.accounts-grid:has([data-account-source="antigravity"]) { align-items: start; }
+[data-account-source="antigravity"] { align-items: flex-start; }
+.antigravity-card-body { display: grid; gap: 1em; flex: 1; min-width: 0; }
+.antigravity-identity { flex: 1; min-width: 0; flex-wrap: wrap; }
 .account-row-identity strong { overflow: hidden; color: var(--app-ink, #101125); font-size: 17px;
   text-overflow: ellipsis; white-space: nowrap; }
 .account-row .plan-badge { flex-shrink: 0; text-transform: none; font-size: 13px; padding: 5px 9px; }
@@ -134,7 +138,11 @@ button.account-info-row { cursor: pointer; }
   .accounts-toolbar .adm-button { padding: 8px; font-size: 13px; }
   .account-row { gap: 12px; padding: 12px; }
   .account-row-identity { gap: 8px; line-height: 1.25; }
-  .account-row-identity strong { font-size: 17px; }
+  .accounts-grid:has([data-account-source="antigravity"]) { align-items: start; }
+[data-account-source="antigravity"] { align-items: flex-start; }
+.antigravity-card-body { display: grid; gap: 1em; flex: 1; min-width: 0; }
+.antigravity-identity { flex: 1; min-width: 0; flex-wrap: wrap; }
+.account-row-identity strong { font-size: 17px; }
   .account-row .plan-badge { font-size: 13px; padding: 5px 8px; }
   .account-switch.adm-button { display: none; }
   .account-detail-switch { display: block; }
