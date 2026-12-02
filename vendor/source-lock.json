@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "29425b5581a63887cbdb9be31063925831185352",
+  "revision": "af45552508ed60a7a1aed677aa1cd3a9fe433dbd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "55d8a8e1a3a0d50a584d84689b481c87687abf55"
+    "revision": "022a39aafe152c5e8edc0d5994febd987d536073"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "718cf8ef8018a7a0cb1c681b85aaf301beab52f4"
+    "revision": "87836ce7346389dca9944156115d87c8cf3c54bd"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.60/remoteai-i18n-0.1.60.tgz",
   "files": {
@@ -1970,8 +1970,8 @@
     "shared/git/views/gitUpdate.css": "fd0e570bac08edfabf234b9fe741b18a1cf9e931f3fb57e5d7e3c772d6834657",
     "apps/desktop/e2e/browser-suggestions-checks.ts": "3d8fe7390fea12180f146d7b93f4f340bba5c8cd2a8cb1f81e3336de228f0516",
     "shared/browser/BrowserToolbar.tsx": "723e44d436cc1a6a7130f5379c81d0709c300d6c98ae1bf4f649f042a8f40bbd",
-    "shared/browser/BrowserAddressField.tsx": "d5f9f0102295b57b05a010d58d33421eff0debebad782d0f2152bc8144c9d406",
-    "shared/browser/useAddressSuggestions.ts": "a69fc3aebbeefd9cd69f70faa83ea150eb2aec931d291e1f3706445ece394b80",
+    "shared/browser/BrowserAddressField.tsx": "61e553f8a557ff7c470aa740d58ca53fb7ef71af053ecd0584f9dbd7ad39cce5",
+    "shared/browser/useAddressSuggestions.ts": "49d1ad91251d2173e75a97d1b0312ece46c4fca9abe8ffe19bbaa662c14ec491",
     "shared/browser/browserAddress.css": "0dc0d623472eedd77889896739c72fcf796edaf47c36c8e8e3a9f426c271b7f7",
     "shared/browser/addressSuggestions.ts": "d78b951359c5ff9f9f62832ed8900c50778323dfbf09041f314b5b9701f2588c",
     "shared/remote-desktop/runtime.ts": "030bd4ea34578880860011cc18b054791e279a9def94360776225caeadaa1ebe",
