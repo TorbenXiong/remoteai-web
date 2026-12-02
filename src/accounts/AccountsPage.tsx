@@ -1,6 +1,8 @@
 import type { AuthSession } from '../types';
 import { ClaudeAccounts } from './ClaudeAccounts';
-import { AntigravityAccounts } from './AntigravityAccounts';
+import { Alert } from 'antd';
+import { AntigravityAccountDialogs } from '../../../../shared/accounts/AntigravityAccountActions';
+import { AntigravityAccountCard, useDeviceAntigravityAccounts } from './AntigravityAccounts';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { useCallback, useState } from 'react';
 import { Empty, PullToRefresh, SpinLoading, Toast } from 'antd-mobile';
@@ -32,15 +34,19 @@ export function AccountsPage({ session }: { session: AuthSession }) {
   const [switchId, setSwitchId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [addingClaude, setAddingClaude] = useState(false);
-  const [addingAntigravity, setAddingAntigravity] = useState(false);
+  const { manager: antigravity, deviceSelector, openLogin } =
+    useDeviceAntigravityAccounts(session, devices, selectedChatDeviceId);
+  const accountCount = accounts.length + antigravity.accounts.length;
+  const reloadAntigravity = antigravity.reload;
   const [consumeDeviceName, setConsumeDeviceName] = useState<string | null>(null);
   const detail = accounts.find(account => account.id === detailId);
   const target = accounts.find(account => account.id === switchId);
   const online = devices.filter(device => device.online);
   const refresh = useCallback(async () => {
+    reloadAntigravity();
     try { await dispatch(refreshAll()).unwrap(); }
     catch { /* The global toast reports the failure. */ }
-  }, [dispatch]);
+  }, [dispatch, reloadAntigravity]);
   const openConsumption = () => {
     try { setConsumeDeviceName(usageDevice(devices, selectedChatDeviceId).name); }
     catch (error) { Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.mobile.tryAgainLater") }); }
@@ -59,24 +65,31 @@ export function AccountsPage({ session }: { session: AuthSession }) {
   return <>
     <PullToRefresh onRefresh={refresh} renderText={status => REFRESH_TEXT[status]}>
       <div className="page-body accounts-page">
-        <AccountOverview count={accounts.length} online={online.length} privateMode={privateMode}
-          refreshing={refreshing} consuming={consumingQuota} busy={usageBusy} onConsume={openConsumption}
+        <AccountOverview count={accountCount} canConsume={accounts.length > 0}
+          online={online.length} privateMode={privateMode}
+          refreshing={refreshing || antigravity.busy} consuming={consumingQuota}
+          busy={usageBusy || antigravity.busy} onConsume={openConsumption}
           updatedAt={lastRefreshAt} onPrivacy={() => setPrivateMode(value => !value)}
-          onRefresh={() => void refresh()} onAdd={source => {
-            if (source === 'antigravity') setAddingAntigravity(true);
+          onRefresh={() => { void antigravity.refreshAll(); void refresh(); }} onAdd={source => {
+            if (source === 'antigravity') openLogin();
             else if (source === 'claudeCode') setAddingClaude(true);
             else setAdding(true);
           }} />
-        {loading ? <div className="page-loading"><SpinLoading /><span>{t("client.accounts.loadingAccounts")}</span></div>
-          : !accounts.length ? <Empty description={t("client.accounts.noAccountsYetSelectAddAccountToGetStarted")} />
+        {deviceSelector}
+        {antigravity.error && <Alert type="error" showIcon message={antigravity.error} />}
+        {loading || (!accountCount && antigravity.loading) ? <div className="page-loading">
+          <SpinLoading /><span>{t("client.accounts.loadingAccounts")}</span></div>
+          : !accountCount ? <Empty description={t("client.accounts.noAccountsYetSelectAddAccountToGetStarted")} />
             : <div className="accounts-grid">{accounts.map(account => <AccountCard key={account.id}
               account={account} privateMode={privateMode} busy={Boolean(switchingAccountId)}
               switching={switchingAccountId === account.id} onOpen={() => setDetailId(account.id)}
-              onSwitch={() => setSwitchId(account.id)} />)}</div>}
+              onSwitch={() => setSwitchId(account.id)} />)}
+              {antigravity.accounts.map(account => <AntigravityAccountCard key={account.id}
+                account={account} privateMode={privateMode} manager={antigravity} />)}
+            </div>}
         <ClaudeAccounts session={session} devices={devices} preferredDevice={selectedChatDeviceId}
           privacyMode={privateMode} add={addingClaude} onAdded={() => setAddingClaude(false)} />
-        <AntigravityAccounts session={session} devices={devices} preferredDevice={selectedChatDeviceId}
-          privacyMode={privateMode} add={addingAntigravity} onAdded={() => setAddingAntigravity(false)} />
+        <AntigravityAccountDialogs manager={antigravity} />
       </div>
     </PullToRefresh>
     {detail && <AccountDetails key={detail.id} account={detail} devices={devices} privateMode={privateMode}

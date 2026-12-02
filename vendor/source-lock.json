@@ -3,7 +3,7 @@
   "revision": "5448fc1f7d6f79e4f028db91e5a131cb23a94564",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "8db5b06744792f84a07b350782bd63d1731e9585"
+    "revision": "6dd50117f844380d145b2eb486c321aa1e33a3df"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1817,7 +1817,7 @@
     "shared/accounts/claudeAccounts.ts": "c61cb324cf5946d674dc2f84ff1f88986d22728930af8dd5420984e37dc2d673",
     "shared/accounts/ClaudeAccountModal.tsx": "d7eef9309802d8644a978186c71e19bd26dfe16936839ca65fdc1e1e6a1bd6a6",
     "shared/accounts/useClaudeLogin.ts": "b95df06ec57e88cbc921ae93d608cfbcbe5430a052eef5afd412d3039ad4d231",
-    "shared/accounts/source.ts": "4b54344196c66b3da1915086cae15dd7ac95af58c003e259e59a2b67b3e9c53b",
+    "shared/accounts/source.ts": "eb89f8de978aee7a072db074bc93cfac134ae2c329198644c37de25926412ad4",
     "shared/accounts/AddOfficialAccountButton.tsx": "1d62562092f8382dd951bcf41e93d17c87f5245ed9678fab4919890b34197b60",
     "shared/cli-gui/CliChangesButton.tsx": "c04b88db55a2ba8fca6ff66042ddd448f336d69bbe90e0ad7d1c54fc58408a92",
     "shared/accounts/AccountLoginChoice.tsx": "a5f84f27abe39aa0b73130fca11ef427aa7d7ea7d2a9487c7db5b849dfad9296",
@@ -2180,8 +2180,8 @@
     "shared/lounge/LoungeHistoryActions.tsx": "b7e13a9151605c18b23714ae0c725e599fbf87d45e810b46536b755422f100d7",
     "shared/lounge/HistorySelectableRow.tsx": "d2fb184ad67818ef579a94938c36f136743b96a4fa59c96bd4b93932442856fa",
     "shared/lounge/historyActions.css": "aeffc351dede1ffa205abf3f0a4055174e96f2cda0a0b455ba0ad74d9936b311",
-    "shared/accounts/AntigravityAccountsPanel.tsx": "20c5c4c1063ceca42fc9bce8e23b6c1ecaf7b573109f2ccf1cdf2258041eca87",
-    "shared/accounts/antigravityAccounts.ts": "9c9e260cd01701f074e34136be3a20fba727a5b56b8f183d2f87d4fbbcb8ffce",
+    "shared/accounts/AntigravityAccountsPanel.tsx": "0459a6ee9a39b838a168f58f9f97a7d6ff94d3b9a07cfc3b0836c82624bffe65",
+    "shared/accounts/antigravityAccounts.ts": "5ddf88863069897c4909e1b792e35526eb50550813391ca3631abcf22dbf7273",
     "shared/accounts/AntigravityAccountModal.tsx": "6b93ec8c2c7267a413000fd21c8054a2c157eb0dfe249a9df1eb607572b28456",
     "shared/accounts/useAntigravityLogin.ts": "b524a6981c52d9f9e77c44078722e88471d8756452ce3aee14ced9aa6c9233d8",
     "shared/accounts/AntigravityRemoteAccounts.tsx": "9ef90459a5b047118860a87035a639e1735050e468c2cb74f835a2d5bedbdaf6",
@@ -2206,6 +2206,10 @@
     "shared/chat/imageEditorTextTouch.ts": "b4453c812a3a77c9c1484452f742f1e271a7481205f4d90583a313a6f0315a90",
     "shared/chat/imageEditorTextControls.ts": "18fc6880136069108a3bbd3c2333d9e7bdc0e0262ecce00f30118bc953370a0e",
     "shared/chat/turnOrder.ts": "378de41c67c41af32652ab052b1b1168507b431d655df0839fd21d3886a18160",
-    "apps/desktop/src/pages/codexGui/interruptedInput.ts": "ee8cc60b8384dd2fb5ea5de90cf28d5bca29031b6f08c180062304c9d5962c24"
+    "apps/desktop/src/pages/codexGui/interruptedInput.ts": "ee8cc60b8384dd2fb5ea5de90cf28d5bca29031b6f08c180062304c9d5962c24",
+    "shared/accounts/AntigravityAccountActions.tsx": "707523e483b509a2a84bbec3a12ad30408db149361c255727f502a8b6bef5b14",
+    "shared/accounts/AntigravityUsage.tsx": "e24f1db2594cccab2c72172fd1ba7e3d2604a9e0f4898b204fc00d61bd66a924",
+    "shared/accounts/useAntigravityAccounts.ts": "533038ea453329b756ca58e7beeeba1ce2fb2e0c6d616f222e86747ede3d5cc2",
+    "shared/accounts/AntigravityUsage.module.css": "aaaff7c08d6b2424ac63a033edfb6444ed1db4107a6fa68d45a61e1d1506d0b6"
   }
 }

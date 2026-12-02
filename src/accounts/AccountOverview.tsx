@@ -5,9 +5,10 @@ import { Button } from 'antd-mobile';
 import { Clock3, Eye, EyeOff, Laptop, RefreshCw, Users, Zap } from 'lucide-react';
 import { displayDate } from './formatters';
 
-export function AccountOverview({ count, online, privateMode, refreshing, consuming, busy,
+export function AccountOverview({ count, canConsume, online, privateMode, refreshing, consuming, busy,
   updatedAt, onPrivacy, onRefresh, onConsume, onAdd }: {
-  count: number; online: number; privateMode: boolean; refreshing: boolean; updatedAt: number | null;
+  count: number; canConsume: boolean; online: number; privateMode: boolean; refreshing: boolean;
+  updatedAt: number | null;
   consuming: boolean; busy: boolean;
   onPrivacy: () => void; onRefresh: () => void; onConsume: () => void; onAdd: (source: OfficialAccountSource) => void;
 }) {
@@ -21,7 +22,7 @@ export function AccountOverview({ count, online, privateMode, refreshing, consum
         <div className="accounts-stat"><Users size={26} /><span><b>{count}</b><small>{t("client.accounts.accounts.5088a9")}</small></span></div>
         <div className="accounts-stat"><Laptop size={26} /><span><b>{online}</b><small>{t("client.accounts.onlineDevices")}</small></span></div>
         <div className="accounts-overview-actions">
-          <Button className="accounts-consume" loading={consuming} disabled={!count || busy} onClick={onConsume}
+          <Button className="accounts-consume" loading={consuming} disabled={!canConsume || busy} onClick={onConsume}
             aria-label={t("client.mobile.consumeQuota")}><Zap size={23} /><span>{t("client.mobile.consumeQuota")}</span></Button>
           <Button color="primary" loading={refreshing} disabled={!count || busy} onClick={onRefresh}
           aria-label={t("client.accounts.refreshAllUsage")}>
