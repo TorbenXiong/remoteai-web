@@ -3,7 +3,7 @@ import { verifyImageEditorLayout } from '../../../shared/testing/imageEditorLayo
 
 for (const fontSize of [14, 20]) {
   test(`web: fixed controls and growing canvas at font ${fontSize}`, async ({ page }, info) => {
-    // Stay in the Web desktop host while crossing the editor's own 900px layout breakpoint.
+    // Keep the Web desktop host active while the toolbar wraps.
     await page.setViewportSize({ width: 900, height: 700 });
     await page.addInitScript(size => localStorage.setItem('codex-switch:global-font-size', String(size)), fontSize);
     await page.goto(`e2e/image-preview-annotation-harness.html?mode=web${fontSize === 20 ? '&dark' : ''}`);

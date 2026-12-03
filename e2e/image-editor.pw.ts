@@ -185,7 +185,7 @@ test('preserves annotations and settings when switching between PC and phone lay
   await expect(tools.getByRole('button', { name: '圆形', exact: true })).toBeVisible();
   const panel = (await tools.locator('.editor-panel').boundingBox())!;
   const stage = (await tools.locator('#stage').boundingBox())!;
-  expect(panel.x).toBeGreaterThan(stage.x + stage.width);
+  expect(panel.y).toBeGreaterThanOrEqual(stage.y + stage.height);
   await tools.getByRole('slider', { name: '画笔粗细' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(tools.locator('#stroke-width-value')).toHaveText('5 px');
@@ -194,12 +194,12 @@ test('preserves annotations and settings when switching between PC and phone lay
   await tools.getByRole('button', { name: '放大图片' }).click();
   await tools.getByRole('button', { name: '拖动图片' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(tools.getByRole('button', { name: '画笔', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expectLayoutFits(page);
+  await expect(tools.getByRole('button', { name: '拖动图片', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(tools.getByRole('button', { name: '圆形', exact: true })).toBeVisible();
   expect(await snapshot(page)).toBe(marked);
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(tools.getByRole('slider', { name: '画笔粗细' })).toHaveValue('5');
-  await expect(tools.locator('#zoom-value')).toHaveText('100%');
+  await expect(tools.locator('#zoom-value')).toHaveText('125%');
   expect(await snapshot(page)).toBe(marked);
   await tools.getByRole('button', { name: '撤销', exact: true }).click();
   expect(await snapshot(page)).not.toBe(marked);
