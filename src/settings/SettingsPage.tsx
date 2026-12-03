@@ -1,8 +1,7 @@
 import { displayText } from '../../../../shared/localization/browserClient';
-import { getLanguage, t, useLanguage } from '../../../../shared/localization/browserClient';
-import { petDockText } from '@remoteai/i18n/copy/petDock';
+import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { QuotaWindowSyncGuidance } from './QuotaWindowSyncGuidance';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Button, Dialog, Switch } from 'antd-mobile';
 import { ChevronRight, Grid2X2, Info, LockKeyhole, LogOut,
   Monitor, PawPrint, RefreshCw, ShieldCheck, Type } from 'lucide-react';
@@ -37,14 +36,18 @@ import { StatusRefreshSettings } from '../../../../shared/codex-status/StatusRef
 import { Trash2 } from 'lucide-react';
 import { CleanupPage } from '../../../../shared/storage-cleanup/CleanupPage';
 import { browserCleanup } from '../../../../shared/storage-cleanup/browser';
+import { petText } from '../i18n/petText';
+
+const PetSettings = lazy(() => import('../../../../shared/companionPet/CompanionPetSettings')
+  .then(({ CompanionPetSettings }) => ({ default: CompanionPetSettings })));
 
 type Panel = 'profile' | 'refresh' | 'totp' | 'password' | 'about'
-  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'petDock' | 'codexStatus' | 'cleanup' | null;
+  | 'desktop' | 'theme' | 'language' | 'files' | 'font' | 'companionPet' | 'codexStatus' | 'cleanup' | null;
 
 export function SettingsPage({ totpManager, loungeController }: {
   totpManager: ReturnType<typeof useTotpVault>; loungeController: LoungeController;
 }) {
-  useLanguage();
+  const language = useLanguage();
   const fontSize = useGlobalFontSize();
   const filePreferences = useBrowserPreferences();
   const desktop = useDesktopLayout();
@@ -81,6 +84,9 @@ export function SettingsPage({ totpManager, loungeController }: {
         <ThemeSettingsRow onOpen={() => setPanel('theme')} />
         <LanguageSettingsRow onOpen={() => setPanel('language')} />
       </section>
+      {desktop && <section className="settings-group" aria-label={petText(language, 'settings.sections.pets.title')}>
+        <SettingsRow label={petText(language, 'companionPet.title')} icon={PawPrint} onClick={() => setPanel('companionPet')} />
+      </section>}
       </div>
       <div className="settings-preferences">
         <section className="settings-group">
@@ -96,8 +102,6 @@ export function SettingsPage({ totpManager, loungeController }: {
           <SettingsRow label={t(desktop ? 'client.app.2faKeys' : 'client.settings.twoFactorKeyCloudSync')}
             value={totpManager.cloudSyncEnabled ? t("client.settings.on") : t("client.settings.off")} icon={ShieldCheck}
             onClick={() => setPanel('totp')} />
-          <SettingsRow label={petDockText(getLanguage(), 'settings.petDock.title')}
-            icon={PawPrint} onClick={() => setPanel('petDock')} />
           <QuotaWindowSyncGuidance />
           <SettingsRow label={t('client.cleanup.title')} icon={Trash2} onClick={() => setPanel('cleanup')} />
         </section>
@@ -115,14 +119,10 @@ export function SettingsPage({ totpManager, loungeController }: {
       <Button className="settings-logout" block color="danger" fill="outline" onClick={() => void logout()}>
         <LogOut size={21} />{t("client.app.signOut")}</Button>
     </div>
-    <AdaptiveSheet open={panel === 'petDock'} title={petDockText(getLanguage(), 'settings.petDock.title')}
+    {desktop && panel === 'companionPet' && <AdaptiveSheet open title={petText(language, 'companionPet.title')}
       onClose={close} width={400}>
-      <div className="settings-sync">
-        <p>{petDockText(getLanguage(), 'settings.petDock.cloudHint')}</p>
-        <p>{petDockText(getLanguage(), 'settings.petDock.labelsHint')}</p>
-        <p>{petDockText(getLanguage(), 'settings.petDock.averageHint')}</p>
-      </div>
-    </AdaptiveSheet>
+      <Suspense fallback={null}><PetSettings t={(key, values) => petText(language, key, values)} /></Suspense>
+    </AdaptiveSheet>}
     <AdaptiveSheet open={panel === 'files'} title={t("client.projectBrowser.fileBrowserSettings")} onClose={close} width={400}>
       <div className="settings-sync"><div>
         <AutoSaveSettings preferences={filePreferences} t={displayText} /><JsonHighlightSettings t={displayText} />

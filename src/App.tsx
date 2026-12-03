@@ -504,6 +504,7 @@ function AppShell() {
         <PrimaryPagePager page={page} onChange={changePrimaryPage} pages={{
           chat: session && <ChatPage key={session.baseUrl + session.email} session={session} devices={devices}
             reportChatUnread={unreadBadge.reportChatUnread}
+            hideCompanionPet={page === 'remote-desktop'}
             deviceDesktop={page === 'devices' && desktopDeviceId
               ? { deviceId: desktopDeviceId, close: () => setDesktopDeviceId(undefined) } : undefined}
             acceptBrowserAnnotation={page === 'browser'}

@@ -1,0 +1,21 @@
+/* The composer and its send controls occupy the lower right of a desktop chat. */
+body > .companion-pet[data-floating="false"] {
+  --pet-dock-bottom: min(42vh, max(8px, calc(100vh - var(--pet-height) - 8px)));
+  bottom: var(--pet-dock-bottom);
+}
+
+body > .companion-pet[data-floating="false"][data-positioned="false"] .companion-pet-panel {
+  right: calc(100% + 8px);
+  bottom: 0;
+  max-height: min(var(--pet-panel-limit, 19em), calc(100vh - var(--pet-dock-bottom) - 8px));
+  max-width: calc(100vw - var(--pet-width) - 48px);
+}
+
+@media (min-height: 741px) {
+  body > .companion-pet[data-floating="false"][data-positioned="false"] .companion-pet-panel:not([data-panel="usage"]) {
+    right: 0;
+    bottom: 100%;
+    max-height: min(19em, calc(100vh - var(--pet-dock-bottom) - var(--pet-height) - 8px));
+    max-width: calc(100vw - 24px);
+  }
+}
