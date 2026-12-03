@@ -1,5 +1,16 @@
 import { test } from '@playwright/test';
 import { verifyImageEditorLayout } from '../../../shared/testing/imageEditorLayout.mts';
+import { verifyImageEditorLine } from '../../../shared/testing/imageEditorLine.mts';
+
+for (const mobile of [false, true]) {
+  test.describe(mobile ? 'mobile Web' : 'desktop Web', () => {
+    test.use({ hasTouch: mobile, viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 960 } });
+    test('straight line connects the endpoints of a bent drag', async ({ page }, info) => {
+      await page.goto('e2e/image-editor-harness.html');
+      await verifyImageEditorLine(page, info, mobile ? 'mobile-web' : 'desktop-web');
+    });
+  });
+}
 
 for (const fontSize of [14, 20]) {
   test(`web: fixed controls and growing canvas at font ${fontSize}`, async ({ page }, info) => {
