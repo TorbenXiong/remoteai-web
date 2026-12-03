@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "380cc9a425dd28ed2eb71191ad5442048425d8aa",
+  "revision": "ebac54bcdeb8b7d4b12851e9497cba9c256e19f6",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "3a02373291164454ec6b9701188cf5b643053736"
+    "revision": "22f47e5d10266acb04e66ec2f2b3fdcf6cd7f6e8"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "8c4f0cf2092fda47ce8b8cef169ad5ebd4bba197"
+    "revision": "562561e6dbe121a21de52d3b328b49cd98c9660a"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.65/remoteai-i18n-0.1.65.tgz",
   "files": {
@@ -222,7 +222,7 @@
     "shared/git/views/ChatGit.tsx": "f39146d59d53df6d6b0c1ec71bb537c37cf1b538e761d0a9c2277c20cb9e0581",
     "shared/remote-desktop/views/RemoteDesktop.tsx": "b3c34428ac2f0bfe7548ae46d3b877d67f9ece66e174ac5d2418081531b647de",
     "shared/git/views/git.css": "8a300638a59d6cb65696e5a6b502d6ac6b3e6bf427dbf661f12ab3caf4c56ce1",
-    "shared/project-browser/views/ProjectBrowserDrawer.tsx": "67e19f6caf346ad1a933e088545dc7836836ef33ecf9f4e12ce76d83710ce8e1",
+    "shared/project-browser/views/ProjectBrowserDrawer.tsx": "d4e47dd5ec5e887c7ab5b5f76837fa17f4f297e2ff4c086c8d13ad0a60ab61d4",
     "shared/project-browser/useProjectBrowsers.ts": "223bff35060248e5edf65033d362034fad1b6329119eeef51600b36fe7d203a8",
     "shared/remote-chat/views/EditableChatMessage.tsx": "96c444c645911a8aa49ac0f93b7b32e146f22aafefc781a03206fa28172b09ee",
     "shared/token-usage/OfficialUsageChart.tsx": "0427a79ebe8c207a86b17b94f3ea7e493e907761fabe6651009226888be2ba06",
@@ -339,7 +339,7 @@
     "shared/remote-chat/views/chat-sidebar.less": "e0059a4ca7e7ea4bee5158bc4f7760b47cf4af7757acf757029ae690933844af",
     "shared/terminal/types.ts": "42b9b9a15d14892fe255c84ba1b72878ebf7f6ec068199eec12d4f7015fb1491",
     "shared/terminal/ssh.ts": "5150ecd97087bd1e959d9680f18da0b5875831e048cbbf61c6909ddfcf63d432",
-    "shared/project-browser/protocol.ts": "6cc1e61a661a62121df46aa38c72143a5e58fe8d9cbd6a10c3757a57b932f7a4",
+    "shared/project-browser/protocol.ts": "ba18b24ba7a314f8e64809d56193d32e9ebd9ae8b7b3d12526f80438e59fd707",
     "shared/project-browser/downloads.ts": "2eac444f1b6529352b1df1af0c43cfa41aa3866ff96e9900e19ff9f7a9d0734e",
     "shared/remote-chat/files.ts": "082df8289ccb4a4e25756732ae8f2b0e179da1ce66538f84aeb23a403b990237",
     "shared/terminal/links.ts": "931700c6317e959cbc51b933514417bb6a149d952c29eb49e481650cb1268a8e",
@@ -966,7 +966,7 @@
     "shared/conversation/GuiAccountSummary.tsx": "11e1e49a1926ef86ac55e8d291fee03a216f4bae47e55381addde178d8f510e1",
     "shared/navigation/drawerMotion.ts": "6c420dce576fcc68a56ced5f4590ee17b8f6f5926809d5b109df9424891f2eda",
     "shared/remote-chat/views/drawerAnimation.ts": "62e1fd24f325d7020e33a11dd8717139a70d647be4152b8b9a52d640e1575366",
-    "shared/project-browser/fileTransfer.ts": "dc6106dd7d82d9d1208c1fed45f0a1ea622496cb21f3a8bc7d79090e16d6f521",
+    "shared/project-browser/fileTransfer.ts": "5ef1f0962ff736013f1ed5e9abeb4abc1581c74cdcaf16fc2541d34ec0b15eb4",
     "shared/remote-chat/filePreviewText.ts": "034328ffddb5fd99b262adc1a0c502980ebb2fa42ffb085b428381c33bf4fce7",
     "shared/chat/diff.ts": "6b3da6561ea170a591d78c3151162f2d3a3a2e5114e210b397a9a3c73081c611",
     "shared/conversation/autoSwitchSettings.ts": "856dd57ac2081d1e012001502b93708261eb9def2cd708c77b97d02ca30535b4",
@@ -1360,7 +1360,7 @@
     "shared/remote-desktop/views/keyboard.css": "de6d73ef7e40056757345d3e379394ec9ad08ea9968b538adda72c845fd79dea",
     "shared/remote-desktop/views/takeover.css": "792f668048e019e6cc4489adc3720494dc4cf900693c68a212900d984c6bb455",
     "shared/project-browser/ProjectEditorWorkspace.tsx": "9f317dd121425e7437e37c62786d189cff0619c5a37f2ea8813f7b371bf1316a",
-    "shared/project-browser/documents.ts": "15d3bbfe4cf293d23c2dcd6173dd00a2928709d8f8bb5e8ff6e501d62307f8ae",
+    "shared/project-browser/documents.ts": "5455de9074fcb258ae40ff0a4f55933b5069c75499b772977a6bb10558e2017e",
     "shared/project-browser/useAutoSave.ts": "57485b702e112b7abc63f5932a9e95ab3cabb14215dffb5d4060bf2514df29d9",
     "shared/project-browser/useProjectDocument.ts": "5e7f5d5ab88b620cc1ca064fdc514882e98a2b72400497fd4e276c2229e3c6fa",
     "shared/project-browser/useTreeResize.ts": "2406f731513191f87090d4b2e3890d4ae65a99efb772bc198a5276fa619cd0e1",
@@ -1677,7 +1677,7 @@
     "shared/remote-desktop/keyboard.ts": "0175340fc2730972b5d4ceb9df1997a0591f9f80ad8a1f75b848ae060beca794",
     "shared/project-browser/editorLayout.ts": "139e22bb5092e0d996082b82e587a8ca20576d67000a63633bfffabf58d3e17f",
     "shared/project-browser/EditorDivider.tsx": "0115ed8f40475e3f37ea5359becd93b210f03045adb91602ec625d429d17e2d3",
-    "shared/project-browser/ProjectEditorPane.tsx": "c79149e336c4f6dd16d6a2e2c5cc5cce35cb9234af83140b128771530318d078",
+    "shared/project-browser/ProjectEditorPane.tsx": "c78b438291c4f4c1b54298430f74e4fe7b319664ab481b2cefad39ea2aea4b60",
     "shared/project-browser/editorGroups.ts": "62104b56c296864a150770d158248d020271ec26c868a39aa0e32823f0bf8ccc",
     "shared/project-browser/tabCommands.ts": "d6fa56cc9d12b9b9b84dbb8f28e84a581087095c2ce458c8a118ef8275afd831",
     "shared/project-browser/browserFullscreen.css": "e41346c11b03af67279f2fb993cc3d4ffa2758d6057e9e1baee7adbe0015c418",
@@ -1775,7 +1775,7 @@
     "shared/git-merge/useMergeEditors.ts": "5c2ef3134379708c652f128c4f78cebfda2fac808f0245e75d8e9ab00f637c59",
     "shared/git/views/gitConflict.css": "e03834e340541ff7bc8ee8c87fe675cf90e074311e1ee5ea799c58df94b5e331",
     "shared/project-browser/ProjectTabs.tsx": "2e186b1801ad46f624018f8cd8d03b83d96f4f28a608b6af9354d4ce61404400",
-    "shared/project-browser/ProjectFilePanel.tsx": "c72c8567cf261ffae18d0f46db8dbc0188a9a252e917d3cda4bbf2ab7ebcb485",
+    "shared/project-browser/ProjectFilePanel.tsx": "b066bb0f97ceb5732fc0e50eac8534edc4a4f4df2d5f7a0d557e99a37342efa0",
     "shared/file-preview/workspace/highlight.worker.ts": "c5b42a2aefaa059150a7101a7c8d656ade780d2b4fcd67989fc96f59844d948f",
     "shared/file-preview/readPdfFile.ts": "32222fad6e58667e14e3527fb36e257f3798bed926d32fa2492278435c16cfb0",
     "shared/port-mapping/streamReceive.ts": "86db583e292cae3e0445261e8a808a052db4bb9af1c41ad59f01066eaac2167a",
@@ -2288,6 +2288,10 @@
     "shared/file-preview/office/OfficePreview.tsx": "ba0c72e6354a12f0dfff99432c1f98da0cd82eb9acc2ec1dc7c6ba4d518deb70",
     "shared/file-preview/office/assets.d.ts": "79f415bc8fe4cadf0311c04740d1c08366e875a5ca4b67dbc297a4c91a283a92",
     "shared/file-preview/office/frameDocument.ts": "7e5519ec006df438c19505a9ed7b6f7f58440309e73c5abf121ccfe0bd76e38c",
-    "shared/file-preview/office/office.css": "1424aab5d9bf5471127c11f9cea8ff06a1d8ffb4d529c93b18aa5004542e76ee"
+    "shared/file-preview/office/office.css": "1424aab5d9bf5471127c11f9cea8ff06a1d8ffb4d529c93b18aa5004542e76ee",
+    "shared/project-browser/workbook.ts": "ae5643bb7cc1a4b37007a9aea41f6198e91b583f5e4cb4dbb4b3b5fd8b860004",
+    "shared/project-browser/workbookScrollbar.less": "091092c4525ffe6a2f0e9f2e155e8f51a68aaf9cdd2eb3f71d1dd079b5b34ef7",
+    "shared/project-browser/WorkbookEditor.tsx": "7c9b1388a8901bb8778c155d624957ade1d79b7fcb31f94c8edea87588bc709a",
+    "shared/project-browser/workbook.css": "6972848fa02d2a2c72d8c317dcc6b14ec34a2f061a4cc43d1bf50a114c9d417f"
   }
 }
