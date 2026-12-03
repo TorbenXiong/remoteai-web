@@ -3,7 +3,7 @@
   "revision": "a113dcf75d58c17496df8a9a868f81fa490c9454",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "a23fabe6e37077d669f5c2d4677a09e472f19495"
+    "revision": "f48e2f84adedaf5e960cf04bf6da9d5cf19f5f69"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -2185,7 +2185,7 @@
     "shared/testing/imageEditorText.mts": "01084ec5c28f29ddf46682263d4733917df36756b7d85baba9b9631048511ca8",
     "shared/chat/imageEditorHistory.ts": "eaa506d94a62614871efe43c209c9ae6a98f8925ff7689a4f879798b84a69a93",
     "shared/chat/imageEditorText.ts": "ea7a7a3d4794b40959a97ba05366908be4ebd096ece65234808ecd85fb408b68",
-    "shared/chat/imageEditorTextStyles.ts": "2a62bc11594090b8a471b5caf16608ad3a27c7c308c284a9d040b4d6affb391e",
+    "shared/chat/imageEditorTextStyles.ts": "0852c5dee77e609c2cc76f9aaaa62eeea226247cbd14ee196ca76779c64a1600",
     "shared/chat/imageEditorMobileStyles.ts": "82ee0c8d571139c9a76e1f753785478960ad3a887c0f79825a5a90329801dbfa",
     "shared/chat/imageEditorCrop.ts": "34b0e3c6958c4298d926caf017ad59fcc1f234ac0e7c406ca8fbf6f40f12b50b",
     "shared/chat/imageEditorCropControls.ts": "b05a7bc9208914fb4c6916d4ba2d4073acf7bf623790044c5ac5897fdde3ced4",
@@ -2197,7 +2197,7 @@
     "shared/project-browser/views/ProjectDownloadCard.tsx": "b9f980c9c23ef88f671150158b97fbf177c310b723da817824c2f30eb8ea9e8d",
     "shared/testing/imageEditorTextOverflow.mts": "0d11e4bad8c0479cda010c0b2c925e45337953f63f013772e7165c39d0758588",
     "shared/testing/imageEditorWheel.mts": "fac45c3dc8edc17917a5a2ff542331c8cba72432a5154f114d993c6d6f989653",
-    "shared/chat/imageEditorTextTouch.ts": "d7d806fa1b4be9ebaafc69018f895da7fdd2eb92a309766685bf6ca0cb0ba581",
+    "shared/chat/imageEditorTextTouch.ts": "33c3f5b22bc54bfbb61e5d86982749e49c17869a3d04be847179d2946426d222",
     "shared/chat/imageEditorTextControls.ts": "f11c4d00c457a1ed78395bdea496535a4027e22bda141b029950de87c4ab8df7",
     "shared/chat/turnOrder.ts": "378de41c67c41af32652ab052b1b1168507b431d655df0839fd21d3886a18160",
     "apps/desktop/src/pages/codexGui/interruptedInput.ts": "ee8cc60b8384dd2fb5ea5de90cf28d5bca29031b6f08c180062304c9d5962c24",

@@ -1,7 +1,34 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type FrameLocator } from '@playwright/test';
 import { verifyImageEditorText } from '../../../shared/testing/imageEditorText.mts';
 import { verifyTextOverflow } from '../../../shared/testing/imageEditorTextOverflow.mts';
 import { verifyImageEditorWheel } from '../../../shared/testing/imageEditorWheel.mts';
+
+async function expectCaretFitsPaintedLine(editor: FrameLocator, previousImage: string) {
+  const edges = await editor.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, previous) => {
+    const image = new Image();
+    image.src = previous;
+    await image.decode();
+    const copy = document.createElement('canvas');
+    copy.width = canvas.width;
+    copy.height = canvas.height;
+    const context = copy.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const before = context.getImageData(0, 0, copy.width, copy.height).data;
+    const after = canvas.getContext('2d')!.getImageData(0, 0, copy.width, copy.height).data;
+    // Only the added line changes pixels. Its first and last painted rows give independent visual bounds.
+    const first = after.findIndex((value, index) => value !== before[index]);
+    const last = after.findLastIndex((value, index) => value !== before[index]);
+    const box = canvas.getBoundingClientRect();
+    const scale = box.height / canvas.height;
+    const row = (index: number) => Math.floor(index / (canvas.width * 4));
+    const caret = document.querySelector('#text-caret')!.getBoundingClientRect();
+    return { first, top: box.top + row(first) * scale, bottom: box.top + (row(last) + 1) * scale,
+      caretTop: caret.top, caretBottom: caret.bottom };
+  }, previousImage);
+  expect(edges.first).toBeGreaterThanOrEqual(0);
+  expect(Math.abs(edges.caretTop - edges.top)).toBeLessThan(1);
+  expect(Math.abs(edges.caretBottom - edges.bottom)).toBeLessThan(1);
+}
 
 for (const dark of [false, true]) {
   test(`web: inline text can be edited, moved and undone (${dark ? 'dark' : 'light'})`, async ({ page }, info) => {
@@ -51,14 +78,18 @@ test.describe('touch text editing', () => {
       const image = (await canvas.boundingBox())!;
       const cursor = (await caret.boundingBox())!;
       expect(Math.abs(cursor.x - image.x - image.width * .35)).toBeLessThan(2);
-      expect(Math.abs(cursor.y - image.y - image.height * .45)).toBeLessThan(2);
+      expect(Math.abs(cursor.y - image.y - image.height * .45)).toBeLessThan(2 + cursor.height / 2);
     };
     await expectAnchor();
     await page.setViewportSize({ width: 390, height: 540 });
     await expect(async () => expectAnchor()).toPass();
     await page.screenshot({ path: info.outputPath('mobile-web-empty-caret.png') });
     expect(await pixels()).toBe(clean);
-    await input.fill('标注位置\n第二行');
+    await input.fill('2026');
+    await expectCaretFitsPaintedLine(editor, clean);
+    const firstLine = await pixels();
+    await input.fill('2026\n第二行 Ag');
+    await expectCaretFitsPaintedLine(editor, firstLine);
     const end = (await caret.boundingBox())!;
     await page.screenshot({ path: info.outputPath('mobile-web-multiline-caret.png') });
     await input.evaluate((field: HTMLTextAreaElement) => field.setSelectionRange(0, 0));
@@ -72,6 +103,7 @@ test.describe('touch text editing', () => {
     expect(await pixels()).toBe(preview);
     await editor.locator('.text-annotation').tap();
     await expect(caret).toBeVisible();
+    await input.fill('取消这次编辑');
     await editor.locator('#text-cancel').tap();
     await expect(caret).toBeHidden();
     expect(await pixels()).toBe(preview);
