@@ -15,6 +15,12 @@ const builtinSprite = '.companion-pet-sprite[data-appearance="builtin"]';
 const importedSprite = '.companion-pet-sprite[data-appearance="imported"]';
 const dock = '.companion-pet-trigger';
 
+async function expectDeviceName(page: Page, name: string) {
+  const title = page.locator('.companion-pet-usage-heading strong');
+  await expect(title).toHaveText(name);
+  await expect.poll(() => title.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+}
+
 async function petSize(page: Page, percent: number) {
   const button = page.locator(`${dock} .companion-pet-artwork`);
   await expect(button).toHaveCSS('width', `${60 * percent / 100}px`);
@@ -173,7 +179,9 @@ test('sends a finished task suggestion to its original computer without switchin
 test('pet usage follows the selected computer, refreshes independently and stops when hidden', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'desktop');
   await request.post(fixtureUrl + '/test/reset');
-  await provideComputers(page, computers);
+  const laptopName = '另一台电脑 · 工作室长名称设备 ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  await provideComputers(page, () => computers().map(device =>
+    device.deviceId === 'laptop' ? { ...device, name: laptopName } : device));
   await login(page);
   await connect(page);
   expect(await operationCount(request, PET_USAGE_READ)).toBe(0);
@@ -187,6 +195,7 @@ test('pet usage follows the selected computer, refreshes independently and stops
   const tray = page.locator('.companion-pet-usage-tray');
   await expect(tray).toContainText('61%');
   await expect(tray).toContainText('42%');
+  await expectDeviceName(page, '我的工作电脑');
   await expect(tray.getByRole('img', { name: /重置卡/ })).toHaveText('2');
   await screenshot(page, info, 'web-desktop-pet-usage-tray');
   const trigger = page.locator(dock);
@@ -220,6 +229,7 @@ test('pet usage follows the selected computer, refreshes independently and stops
     window.dispatchEvent(new StorageEvent('storage', { key: 'codex-switch:global-font-size' }));
   });
   await expect.poll(fontSize).toBeCloseTo(defaultSize * 24 / 14);
+  await expectDeviceName(page, '我的工作电脑');
   expect(await details.evaluate(panel => panel.scrollHeight - panel.clientHeight)).toBeLessThanOrEqual(1);
   await screenshot(page, info, 'web-desktop-pet-usage-details-large');
   await page.evaluate(() => {
@@ -236,8 +246,10 @@ test('pet usage follows the selected computer, refreshes independently and stops
 
   const selectComputer = page.getByRole('button', { name: '选择电脑', exact: true });
   await selectComputer.click();
-  await page.getByRole('button', { name: '另一台电脑 在线', exact: true }).click();
+  await page.getByRole('button', { name: laptopName + ' 在线', exact: true }).click();
   await expect(tray).toContainText('75%');
+  await expectDeviceName(page, laptopName);
+  await screenshot(page, info, 'web-desktop-long-device-name');
   await expect(tray).not.toContainText('42%');
   await expect(tray.getByRole('img', { name: /重置卡/ })).toHaveCount(0);
   await expect.poll(async () => (await state(request)).operations.filter(entry =>

@@ -39,6 +39,13 @@ const assets = new Map<string, Uint8Array>();
 let assetId = 0;
 const context: FilePreviewContext = {
   threadId: 'file-preview', ready: params.get('download') !== 'offline',
+  actions: {
+    applications: async () => [{ id: 'vscode', name: 'VS Code', kind: 'editor' }],
+    perform: async (target, action) => {
+      document.body.dataset.action = JSON.stringify({ target, action });
+      return { path: target.path, saved: false };
+    },
+  },
   load: async (_threadId, path) => {
     if (!(path in files)) throw new Error('File unavailable');
     return { path, text: files[path] };

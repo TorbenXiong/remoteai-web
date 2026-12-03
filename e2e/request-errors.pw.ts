@@ -53,11 +53,16 @@ for (const failure of [
     ...(failure.name === 'connection' ? [{ id: 'reasoning', type: 'reasoning', summary: [] }] : []),
   ], plan: [{ step: '检查项目修改', status: 'inProgress' }] } });
   await emit('error', { turnId, willRetry: true,
-    error: { message: failure.message } });
+    error: { message: failure.message, ...(failure.name === 'capacity' && { retryAtMs: Date.now() + 180_000 }) } });
   await emit('item/started', { turnId, item: { id: 'reasoning', type: 'reasoning', summary: [] } });
   const notice = page.getByText(failure.notice, { exact: true });
   await expect(notice).toBeVisible();
   await expect(notice).toHaveCount(1);
+  if (failure.name === 'capacity') {
+    const button = page.locator('[data-stream-retry]').getByRole('button', { name: /重试/ });
+    await expect(button).toBeEnabled();
+    await expect(button).toHaveAttribute('title', /秒后自动重试/);
+  }
   expect(await notice.evaluate(element => element.closest('.chat-entry-error')?.parentElement
     ?.classList.contains('chat-message-content'))).toBe(true);
   const plan = page.getByRole('button', { name: '查看任务计划', exact: true });
