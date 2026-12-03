@@ -307,9 +307,9 @@ for (const dark of [false, true]) test(`mobile browser retains pages and opens b
   await address.fill('mobile search'); await address.press('Enter');
   await expect(address).toHaveValue('https://www.google.com/search?q=mobile+search');
   await browser.getByRole('button', { name: '浏览器设置', exact: true }).click();
-  await page.locator('.browser-bookmark-settings-popup .ant-select-selector').click();
-  await page.getByTitle('百度', { exact: true }).last().click();
-  await expect(page.locator('.browser-bookmark-settings-popup .ant-select-dropdown:visible')).toHaveCount(0);
+  await page.getByRole('button', { name: /默认搜索引擎/ }).click();
+  await page.getByRole('menuitem', { name: '百度', exact: true }).click();
+  await expect(page.getByRole('menuitem', { name: '百度', exact: true })).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('remoteai:browser-search-engine'))).toBe('baidu');
   await page.screenshot({ path: info.outputPath(`web-mobile-${dark ? 'dark-20px' : 'light-14px'}-search-settings.png`),
     animations: 'disabled' });
