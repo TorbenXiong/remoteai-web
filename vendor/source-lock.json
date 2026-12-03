@@ -3,7 +3,7 @@
   "revision": "a113dcf75d58c17496df8a9a868f81fa490c9454",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "12cd8e71aef6473a8cee4c48dd8bed5d21f2fe32"
+    "revision": "efc0f2a23129dc3eb102908e0c6a7e8a5ccaa3f4"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1834,9 +1834,9 @@
     "shared/chat/ImageAttachments.module.less": "f48693662f819616adeccb766be1a2b06079dbeb6b38a7a1774b7340626de28a",
     "shared/remote-chat/views/ChatRequestError.tsx": "9bcf94b85b897be1da5bcf6b656e1c286706c9c4413e5f3b6ccaf5ef2935ec96",
     "shared/conversation/turnMessageGroups.ts": "7c2123485a73a46b5611c0e75f8cfce3e323d299c978640df3ed8dafcb94dd37",
-    "shared/browser/BrowserPage.tsx": "3471f44a97fe565b36bd11dfafdc97a8d12db75ddf9e5c4140830fc779d52cd3",
+    "shared/browser/BrowserPage.tsx": "9cc61cb2ae20c571ba652aa2a4b9876376eda93c4a6ec8795a147167e48ab4b5",
     "shared/browser/bookmarks/context.tsx": "b59a30211164574668cef6363ca9b11a2c21f859a015cbf57cd99da099849418",
-    "shared/browser/browserPage.css": "cb14725896a2beb62f16f9bc4096e3cc67eb0b160324c0f7d1f6c8bc24b2ce97",
+    "shared/browser/browserPage.css": "4bf914a8723da1543a1963e58c051daad547f5eb0979110e41d3bae406288cf5",
     "shared/browser/bookmarks/channel.ts": "d86a18bbebc35d1786ed119d05f835a4f109ef867b474069b9fe1622588ce39b",
     "shared/browser/bookmarks/store.ts": "c9501be61d70ff74e07d2f89a79c25fa807cb1bead8a307b208ff6643202403e",
     "shared/browser/bookmarks/useBrowserBookmarks.tsx": "31096f7eb87dd9ef786d86242a84a49b63b9de7eafe919083ef5ac9bef0a7fa0",
@@ -2150,7 +2150,7 @@
     "apps/native/e2e/pdf-touch.mjs": "bf0adf7508dfa9085fbb65cd89c9a398eeb21b5422e2836809caf44e1bf8e39f",
     "shared/platform/hostedChannelPoll.ts": "afac6f5e45a3ea267faaf5fdbe4a86d1dda2499a4791d293a68791fbc8815445",
     "shared/platform/hostedStreamRequest.ts": "84941cd5c97c5614a6d43460c85c4254e7afffff67ae4a26e9a0ea57dd42bfc9",
-    "shared/testing/browserTabSorting.mts": "f308b3d3dd00a5c17eb9e2a17bddfefa56cd1b0d6c48c08c6edce45b0102b05a",
+    "shared/testing/browserTabSorting.mts": "e578e1df197fb4b200babf4099029b06bed68ceca4880556bcd87e55825910b4",
     "shared/provider-market/browserTabDrag.ts": "b5dc700c998f53db0f111b5405e48aa9d379ffd0230f32d178701e4f0db874e4",
     "shared/provider-market/browserTabDragLayout.ts": "9776d4a6637663e1c36e9b2a57d55da87d6e12cf747ea0c23d4eadd1121cffc4",
     "shared/storage-cleanup/CleanupPage.tsx": "7dcbcae23fa0c73307f3d837415aad7d66cda774ad8e7c23bc79b99c0c09a893",
@@ -2259,7 +2259,7 @@
     "apps/desktop/src/utils/providerTokenUsage.ts": "7a5462f8f14250f9d354b77a9b58d2968817620e6becbe7ce6b9021e2bf1b80a",
     "shared/companionPet/PetPosePreview.tsx": "f8ac75877c397ca1114237c5f1818b299d94b97e42e2c23a27d255e7887e361e",
     "shared/browser/tabWindows/useBrowserTabWindows.ts": "c01efad45bd4fa746f4f1155daf505a3b2955af1431c4297b36491116aacf462",
-    "shared/browser/tabWindows/popup.ts": "76b3869cf12a1e736b06fc1d4926a10bda435bb88e6a21ea9a033be6dd08fdcd",
+    "shared/browser/tabWindows/popup.ts": "916440a294fbedee459338943bb9843088bf292da146fe4f76de312464cfadfa",
     "shared/browser/tabWindows/geometry.ts": "8287593db2655e88b46d9d92f1f25fa6c126973cef21a157b887c92d9791d306",
     "shared/browser/tabWindows/frameTransfer.ts": "bd3c81407c885c03129285b7ad5ce964df81ba75afeb1c63f56616b6589ba1f4",
     "shared/browser/tabWindows/dragPreview.ts": "d8884df83716677c0a96da4fa369546c5d9bde20ab758a902ee9ace8813f8745"
