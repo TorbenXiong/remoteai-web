@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "c6ec0c103dabd77ac713e31281d6fa245537687f",
+  "revision": "b5543a5f814b5a978b6bef9402ffcb5f99bdb65c",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "b0a6517f7ff2c8f1a32fe8aa445ae4efb9ddad57"
+    "revision": "7864dc636ea578a2b0190a948f817cd88e7fc046"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -69,7 +69,7 @@
     "apps/desktop/e2e/chat-surface-theme-checks.ts": "8fa5ab94adadc0e9c5a4df51fc4d2f9ae7fade2a8b4c0ec6b0bc1384aa57070d",
     "apps/desktop/e2e/model-availability-checks.ts": "956bfd145bb507265082a29d2c4340bea988b07436b258241d9d8a4ecb2a0414",
     "apps/desktop/e2e/project-reference-harness.tsx": "f5f16dc5413cdd2f6dfbcbb68c485c725237d7420846f1862840b8526a96cd69",
-    "shared/remote-chat/views/ChatComposer.tsx": "18e486e5558c2f6c8881ebf5264cc129e53b1d201f05696b6a1d6f2f39bf6a6a",
+    "shared/remote-chat/views/ChatComposer.tsx": "41fdf77c9cebcc877d8ff99cb63d63d31b7ba9bd03a2d61d8d731fe2f8b95abc",
     "shared/remote-chat/views/composerProps.ts": "08c3c36c856d90bb4f5a510ada6fd8ceffca0134102f213e7fae990812087c19",
     "shared/remote-chat/client/types.ts": "54c84706ca85205e6c99d7841af414994680a86118aa9977ac748b1a2d943652",
     "shared/remote-chat/client/promptSuggestion.ts": "966b8023f9522f8e6edc05fe3a6e1be51e55cff1d0db54eeeabd78d82d24d818",
@@ -418,7 +418,7 @@
     "shared/remote-chat/views/ComposerConversationMenu.tsx": "5652999f87b918bb5a3e3c2f0657c2bdcc590c327ec80a86daae19bb662cae27",
     "shared/remote-chat/views/ComposerFileMenu.tsx": "e9dd8b72eaf61c131f1600d69e3fd947613e1d1c80edf1a2c02424ca10583053",
     "shared/remote-chat/views/ComposerSshMenu.tsx": "93f006cd21a9829c9a0e2da9acc2e69e323d5f816358c8b3f034960db129af00",
-    "shared/remote-chat/views/useComposerState.ts": "5c395d01b280d0dfd01c174e525b3f0f21cdafd58ed3704d6e0608ace4181a50",
+    "shared/remote-chat/views/useComposerState.ts": "927464af8f9d13f2b4e7f85b4a26e662b2227b41ab27576777d96bb7265b3920",
     "shared/chat/nextPromptSuggestion.ts": "ee1c040d3b9b2d3adc52e348a396153085232ffbb0154ecd713fd2aec1fb8146",
     "shared/remote-chat/client/queueProps.ts": "24c3ed7695addd9ebf55a9ef87d80ade301842d5d6e7ca10621cdc0bed815bee",
     "shared/remote-chat/uploadProgress.ts": "899df98f603e2e3f438f9bce2a1575afb54c8e54afecbe4c1217f08ba4da5a3c",

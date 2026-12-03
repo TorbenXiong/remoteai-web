@@ -1,5 +1,31 @@
 import { expect, type Page, type APIRequestContext, type TestInfo } from '@playwright/test';
 import { connect, send, settled, screenshot, state } from './chat-helpers';
+import { isDesktop } from './chat-settings';
+
+export async function originalImageFiles(page: Page, request: APIRequestContext, info: TestInfo) {
+  // A two-frame looping GIF and an RGBA PNG with transparent and translucent pixels.
+  const files = [
+    { name: 'animated.gif', mimeType: 'image/gif', data: 'R0lGODlhAgACAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4w'
+      + 'AwEAAAAh+QQADAAAACwAAAAAAgACAAAIBgABCAQQEAAh+QQBDAABACwAAAAAAgACAIEAAP8AAAAAAAAAAAAIBgABCAQQEAA7' },
+    { name: 'transparent.png', mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+K'
+      + 'AAAADklEQVR4nGP4zwAC/xsACn8Cf0Yvh0oAAAAASUVORK5CYII=' },
+  ];
+  await connect(page);
+  await expect(page.getByRole('status').filter({ hasText: 'Relay' })).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: '添加内容', exact: true }).click();
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('menuitem', { name: '文件', exact: true }).click();
+  await (await chooser).setFiles(files.map(({ name, mimeType, data }) =>
+    ({ name, mimeType, buffer: Buffer.from(data, 'base64') })));
+  const submit = page.getByRole('button', { name: '发送消息', exact: true });
+  await expect(submit).toBeEnabled();
+  await screenshot(page, info, 'original-image-files');
+  await submit.click();
+  const sent = async () => (await state(request)).operations.find(entry => entry.operation === 'send');
+  await expect.poll(sent).toMatchObject({ images: [], attachments: files.map(({ name, data }) =>
+    ({ kind: 'file', name, data })) });
+  expect((await state(request)).relayFrames).toBeGreaterThan(0);
+}
 
 export async function fileCancelJourney(page: Page) {
   await connect(page);
@@ -50,7 +76,12 @@ export async function attachmentJourney({ page, request, info, relay }: {
   await connect(page);
   await expect(page.getByRole('status').filter({ hasText: relay ? 'Relay' : 'P2P' }))
     .toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole('button', { name: '发送消息', exact: true })).toBeDisabled();
+  const submit = page.getByRole('button', { name: '发送消息', exact: true });
+  if (isDesktop(page)) await expect(submit).toBeDisabled();
+  else {
+    await expect(page.getByRole('button', { name: '语音输入', exact: true })).toBeVisible();
+    await expect(submit).toHaveCount(0);
+  }
   await page.getByRole('button', { name: '添加内容', exact: true }).click();
   await screenshot(page, info, 'photo-drawer');
   await page.keyboard.press('Escape');
