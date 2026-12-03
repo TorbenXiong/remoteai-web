@@ -1,15 +1,17 @@
+import { readFile } from 'node:fs/promises';
 import { expect, type Page, type APIRequestContext, type TestInfo } from '@playwright/test';
 import { connect, send, settled, screenshot, state } from './chat-helpers';
 import { isDesktop } from './chat-settings';
 
-export async function originalImageFiles(page: Page, request: APIRequestContext, info: TestInfo) {
-  // A two-frame looping GIF and an RGBA PNG with transparent and translucent pixels.
-  const files = [
+// A two-frame looping GIF and an RGBA PNG with transparent and translucent pixels.
+const files = [
     { name: 'animated.gif', mimeType: 'image/gif', data: 'R0lGODlhAgACAIEAAP8AAAAAAAAAAAAAACH/C05FVFNDQVBFMi4w'
       + 'AwEAAAAh+QQADAAAACwAAAAAAgACAAAIBgABCAQQEAAh+QQBDAABACwAAAAAAgACAIEAAP8AAAAAAAAAAAAIBgABCAQQEAA7' },
     { name: 'transparent.png', mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+K'
       + 'AAAADklEQVR4nGP4zwAC/xsACn8Cf0Yvh0oAAAAASUVORK5CYII=' },
-  ];
+];
+
+export async function originalImageFiles(page: Page, request: APIRequestContext, info: TestInfo) {
   await connect(page);
   await expect(page.getByRole('status').filter({ hasText: 'Relay' })).toBeVisible({ timeout: 20_000 });
   await page.getByRole('button', { name: '添加内容', exact: true }).click();
@@ -24,6 +26,33 @@ export async function originalImageFiles(page: Page, request: APIRequestContext,
   const sent = async () => (await state(request)).operations.find(entry => entry.operation === 'send');
   await expect.poll(sent).toMatchObject({ images: [], attachments: files.map(({ name, data }) =>
     ({ kind: 'file', name, data })) });
+  expect((await state(request)).relayFrames).toBeGreaterThan(0);
+}
+
+export async function pastedOriginalImages(page: Page, request: APIRequestContext, info: TestInfo) {
+  await connect(page);
+  await expect(page.getByRole('status').filter({ hasText: 'Relay' })).toBeVisible({ timeout: 20_000 });
+  const input = page.getByRole('textbox', { name: '聊天消息' });
+  await input.evaluate((node, files) => {
+    const clipboardData = new DataTransfer();
+    for (const { name, data } of files) {
+      const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+      clipboardData.items.add(new File([bytes], name));
+    }
+    node.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+  }, files);
+  const annotate = page.getByRole('button', { name: '标注图片 1', exact: true });
+  await expect(annotate).toBeVisible();
+  await expect(page.getByRole('button', { name: '标注图片 2', exact: true })).toBeVisible();
+  await annotate.click();
+  await page.frameLocator('iframe[title="图片标注"]').getByRole('button', { name: '完成', exact: true }).click();
+  await expect(page.locator('iframe[title="图片标注"]')).toHaveCount(0);
+  await screenshot(page, info, 'pasted-original-images');
+  await page.getByRole('button', { name: '发送消息', exact: true }).click();
+  const originals = files.map(({ mimeType, data }) => `data:${mimeType};base64,${data}`);
+  const sent = () => state(request).then(result => result.operations.find(item => item.operation === 'send'));
+  await expect.poll(async () => (await sent())?.images).toEqual(originals);
+  expect((await sent())?.attachments ?? []).toEqual([]);
   expect((await state(request)).relayFrames).toBeGreaterThan(0);
 }
 
@@ -97,8 +126,8 @@ export async function attachmentJourney({ page, request, info, relay }: {
     .toBe(1);
   const sent = (await state(request)).operations.find((item) => item.operation === 'send')!;
   expect(sent.text).toBe('');
-  const imageType = relay ? /^data:image\/jpeg;base64,/ : /^data:image\/png;base64,/;
-  expect(sent.images).toEqual([expect.stringMatching(imageType)]);
+  const original = await readFile('../desktop/src-tauri/icons/128x128.png', 'base64');
+  expect(sent.images).toEqual([`data:image/png;base64,${original}`]);
 
   await settled(page);
   await send(page, 'slow image conversation');

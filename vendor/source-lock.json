@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "ebac54bcdeb8b7d4b12851e9497cba9c256e19f6",
+  "revision": "521b9293ed363bc6fd51a8e5a58c1c051ecfcebd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "22f47e5d10266acb04e66ec2f2b3fdcf6cd7f6e8"
+    "revision": "791ab9bc2ee06e0abdad4ff30efdbec15eb4ed15"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -417,7 +417,7 @@
     "shared/remote-chat/client/useConversationMetrics.ts": "9e665dc08e0d1ab2c6b20d5f7dbc1d549d2ffbb39a8f358312cfd524068ac62a",
     "shared/remote-chat/views/ComposerGoal.tsx": "7c36ef874b71cf9ba3cc8c0840e4c6ac5ade7b4d7e92c2adad0036ecbff8e601",
     "shared/remote-chat/views/ChatAttachments.tsx": "af61de16df04305d3546bd4270b0abf8b17e1d9bad913e3917d6678a878358c1",
-    "shared/remote-chat/views/pickChatImages.ts": "bf190dbd0423a171aa32fb28267d7fccc7455bba38349cad21c2808a0e19763a",
+    "shared/remote-chat/views/pickChatImages.ts": "f5c05a9f72d87ce3f7b2b7b0ed749a6cf665e4bfbc029f46a4233bc87cc0a936",
     "shared/remote-chat/views/ComposerAttachments.tsx": "761546c6ae7ef4504be7e23973180df8b98830507dc243b7f9a7076cd9e47acd",
     "shared/remote-chat/views/ChatQueue.tsx": "56407a46658fd2d1e462617a5df336435ae32ba633d8343c1509ce7b199a35bd",
     "shared/remote-chat/views/ComposerMenus.tsx": "7e0a9d8160592c76c042dd5437bb8a30c94dc53560b780fbe3f4e09cd01a136e",
@@ -717,7 +717,7 @@
     "shared/chat/ImageAiContext.ts": "514c5093df71f1aa35d2223967fffbe207fc457aa3d88c80246c5993039dc541",
     "shared/remote-chat/views/useVisibleChatUsage.ts": "8b22a3fb3a580a52174d60afd361f0928696a86471062388ba4a14acfe723b39",
     "shared/remote-chat/client/imageAiSender.ts": "a2ddd549a798e4d1182842bd408e041065627124cc0b95cd4d86a5ac114645fd",
-    "shared/remote-chat/views/prepareImageEdit.ts": "eec2bba902d3a8a5aa8e51b831d7788d6e775f346999202bce80d52b30413589",
+    "shared/remote-chat/views/prepareImageEdit.ts": "4a7cfecf1922c782cdb623b729f39dd730dcbc00aa1d56cb393e79a9a7417862",
     "shared/remote-chat/views/ChatApproval.tsx": "999caa6f1a8a3462f56f4f43cd930d80aa25ff433c66783c45b6e6c6897abde6",
     "shared/remote-chat/views/ChatAttachmentMetadata.tsx": "f4ace521635165a09ca932d36138303221c76e4870206a602e917fdc8d11fb79",
     "shared/remote-chat/views/ChatListButton.tsx": "27fbfaf9af70f3c40d2ac181474866ebd6cea3e41a01a03989ce2439852f6303",
@@ -1834,7 +1834,7 @@
     "shared/remote-chat/views/ChatSettingsSheet.tsx": "feace79b69f21771078118ff1c98f51f91f93b141cb0a6da44ca07c93738b58d",
     "shared/remote-chat/views/ChatSettingsFields.tsx": "3ca834cd3b619fb79ec8c184d966de12ff03fcbfcb47f40b039a8411888f11a9",
     "shared/cli-gui/settingsFields.ts": "b88e86bb124d9c2014d97989f0a9f311420b740638264c011360d4eb27be6735",
-    "shared/cli-gui/useCliImages.ts": "01de0c6bd16c7152d2c868b0bc869f4c8e22fc86d5fb62abee5c8d717551586d",
+    "shared/cli-gui/useCliImages.ts": "b6540fb37fc5ba07245330637320e1cdda24749567a11ee1d1eb0b7b04a7deea",
     "shared/cli-gui/CliImageProvider.tsx": "55af1f51fcb850887018ecc1a22d1105807698fcca7b000a24732dc0da866575",
     "shared/chat/ImageAttachments.tsx": "9fbdd434001cbb6842527ef70b79418b5d49147388a36451a8f2813f289316ed",
     "shared/chat/ImageAttachments.module.less": "51badab09b1171a9d49dfca213ca521bff1f8f7519eb67f3288254fee0b99062",
@@ -2275,7 +2275,7 @@
     "shared/browser/searchEngines.less": "00bb9c31040f4ebd13395e5efc906cfac1879adc23b46e838f32f4bfc2282d36",
     "shared/testing/imageEditorLine.mts": "b942f04dfef6a78ff78977c39f3b9dc205e3fefdbdefa72ce0741c642e7c975d",
     "apps/desktop/src/pages/codexGui/fileImageDraft.ts": "55065a4070ba30f5b892173069d14aee8406ca1069f1602b7aeac811d8f424e9",
-    "shared/chat/ImageAttachmentCard.tsx": "aae41a9c24521a4355436ba4a363e186fb761f177541eb317ad83ba8de118d8a",
+    "shared/chat/ImageAttachmentCard.tsx": "88554d1645b912f2c7efcd0fc5c37d1a932b94f93a1c1be864330e1873823716",
     "shared/file-preview/office/officeAssetsPlugin.ts": "f9a5153b2d5c82e0549e1ca0a92bfb39a080629287a475e23a8da6091361b0c2",
     "shared/scripts/build-office-script.d.mts": "07f678b6708f4cbdd0d75435099e613b6b7f4507e928861560cb0196961d84b6",
     "shared/scripts/build-office-script.mjs": "072595b76d9ce7bed5a162386d71d65b90bc766690fd3540f7f4d494d70a53f9",

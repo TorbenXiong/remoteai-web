@@ -43,7 +43,12 @@ async function exerciseEditor(page: Page, touch: boolean) {
   const marked = await snapshot();
   await editor.getByRole('button', { name: '撤销', exact: true }).click();
   await expect.poll(async () => await snapshot() === clean).toBe(true);
-  await editor.getByRole('button', { name: '重做', exact: true }).click();
+  if (touch) {
+    await expect(editor.getByRole('button', { name: '重做', exact: true })).toBeHidden();
+    await draw(page, true);
+  } else {
+    await editor.getByRole('button', { name: '重做', exact: true }).click();
+  }
   expect(await snapshot()).toBe(marked);
   await editor.getByRole('button', { name: '箭头', exact: true }).click();
   await editor.getByRole('button', { name: '蓝色', exact: true }).click();
@@ -52,9 +57,11 @@ async function exerciseEditor(page: Page, touch: boolean) {
   await editor.getByRole('button', { name: '红色', exact: true }).click();
   await draw(page, touch);
   const beforeResize = await snapshot();
-  await page.setViewportSize({ width: 844, height: 390 });
+  const initial = page.viewportSize()!;
+  // Rotate the phone or resize the desktop while staying in the same chat layout.
+  await page.setViewportSize(touch ? { width: 844, height: 390 } : { width: 1024, height: 768 });
   expect(await snapshot()).toBe(beforeResize);
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize(initial);
 }
 
 export async function imageEditorJourney({ page, request, info }: {

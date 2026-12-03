@@ -4,7 +4,7 @@ import { openChatList, connect, navigate, send, settled, screenshot, state, fixt
 import { chatJourney } from './chat-journey';
 import { reliabilityJourney } from './chat-reliability';
 import { historyJourney } from './chat-history';
-import { attachmentJourney, fileCancelJourney, originalImageFiles } from './chat-attachments';
+import { attachmentJourney, fileCancelJourney, originalImageFiles, pastedOriginalImages } from './chat-attachments';
 import { imageEditorJourney } from './chat-image-editor';
 import { composerLayout, desktopComposer } from './chat-composer';
 import { projectPickerJourney } from './chat-project-picker';
@@ -44,6 +44,8 @@ test('preserves draft and attachments when file selection is canceled and retrie
   async ({ page }) => fileCancelJourney(page));
 test('sends animated GIF and transparent PNG files byte-for-byte over relay',
   async ({ page, request }, info) => originalImageFiles(page, request, info));
+test('pastes editable images and sends their original bytes without annotations over relay',
+  async ({ page, request }, info) => pastedOriginalImages(page, request, info));
 test('shows only task issues and connection health over relay', async ({ page, request }, info) => {
   await reliabilityJourney(page, request, info);
 });
