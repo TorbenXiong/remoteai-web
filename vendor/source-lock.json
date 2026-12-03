@@ -3,7 +3,7 @@
   "revision": "521b9293ed363bc6fd51a8e5a58c1c051ecfcebd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "91a18bfaaf933516b43fbc676ee369e9149fe1cf"
+    "revision": "736a028b2ab9c086b5723699a6c40ba204f2b0a9"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -925,7 +925,7 @@
     "shared/provider-market/i18n.ts": "99dda5e97e45baf4e6a78c6db8ecf6df1dae0d66356af9647cfe4264dd9413b2",
     "shared/file-preview/workspace/preview.module.less": "7e1845e8b5a8603e9993fd583ac1d3aca367d4f4632f3d211928ccdde55d1c4b",
     "shared/remote-chat/views/remoteFilePreview.css": "fabb7a21c444c886f938711c288702b314d08dcc3e4ca38bbb198229cf700080",
-    "shared/provider-market/ProviderBrowser.tsx": "a4f3ba622f7061365bc2cfa90797bef3aebecef2bebbe6d4c6c3dcedaa00e424",
+    "shared/provider-market/ProviderBrowser.tsx": "065993d84c528c7c42c2b1b136fea8d6399ce1aa9d0566320ee1b7a349c567a8",
     "shared/file-preview/workspace/ManagedBrowserSurface.tsx": "8dbbd460bd10614dd8e5d358c3fdc302f3ea5767200343c7cc7a54b088cebc36",
     "shared/remote-chat/views/ChatBinaryFilePreview.tsx": "d2ab709891613dc6a36e3971914bc7d16176a8c934b5a91163273d4a56f54b7c",
     "shared/remote-chat/filePreview.ts": "8d369c8a09c5a195afe36a072b33eba610baf26717f370c0a7911d6457314096",
@@ -1932,7 +1932,7 @@
     "shared/conversation/questions/useQuestionPager.ts": "a2b70feae63ac08308671ed8a0d9c5ec26e2328a0f18fa5be3c40d8d0a12b732",
     "shared/conversation/questions/QuestionPager.module.less": "1f8cb9fd156434c61e792031533380cb8577c6c38dc995f8bd99dbbd8e065e43",
     "shared/browser/data/vaultKeyStorage.ts": "30270d7a991b09c52c53806e477a29675098ebf98832840d18ea951d0c565b39",
-    "shared/browser/data/PasswordSuggestions.tsx": "6e8e8d28c56927c404e20c2ee054ea5d88c1b150c075cc37ab82171ef0ec9364",
+    "shared/browser/data/PasswordSuggestions.tsx": "4fd32dd4cf3ebc66fe4af0c0f687c8e676651c9bccf74e23ec0afd977071d59c",
     "shared/browser/data/browserVaultKeyStorage.ts": "63c69bb61b6b41f63b5ea44b231298be8f6ae86b4d9c7183ab8cf3717d4881c1",
     "shared/browser/data/passwordFocus.ts": "61f2804b7c6c8d88f34012877f359d3448bb182a59cdb33243fe25c30a20a58e",
     "shared/browser/data/usePasswordSuggestions.ts": "060f98e91c814ebebc644da2e44a1175b02955d2e6bcf38214b0b7fda7abb4d5",
@@ -2043,8 +2043,7 @@
     "shared/terminal/workspace/SshRemoveProfileDialog.tsx": "2fc187003df8ff907b077782268b7237c1dfbc8cfbcaa9fc046974aade250133",
     "shared/terminal/workspace/SshSessionMenu.tsx": "3e3f184adc60757de5edf9486d63a450a338ea6f3d90f9ab539cd42f4874f30d",
     "shared/terminal/SshProfileRow.tsx": "6ca273aa4c05809f3be15ec44694ab22051b12a67baba6aef92c5b4377355202",
-    "shared/browser/data/usePasswordPopupPlacement.ts": "3983d89f6dfd94a16516b58534bf14593e881e38c3d5b4ac3f197f61d5c280cd",
-    "shared/browser/data/passwordSuggestions.css": "822f5ae6c428390cf96ae774a457421c180b2e04c7cbe736c7ef64f1a3d1972f",
+    "shared/browser/data/usePasswordPopupPlacement.ts": "2540a4d0e4976382f688e771cbebf14fa5481dafe9af96bcab511963162f40ee",
     "shared/browser/zoom/nativeZoom.ts": "a80902a5081e81d1a3fec4155634f807cdfb6104626e28f6ca9ab294db47ac2e",
     "shared/browser/zoom/BrowserTabCanvas.tsx": "d7341b76f94c89fadb6e2d192e4259d27dbd9676dbd3b3956d927a2e114c4bd4",
     "shared/browser/zoom/zoomLevel.ts": "fda4e08ae1a29a1b1a163a15ed133ca238d2139d5c0aebfb8e30f799af2610f8",
@@ -2292,6 +2291,7 @@
     "shared/project-browser/workbook.ts": "ae5643bb7cc1a4b37007a9aea41f6198e91b583f5e4cb4dbb4b3b5fd8b860004",
     "shared/project-browser/workbookScrollbar.less": "091092c4525ffe6a2f0e9f2e155e8f51a68aaf9cdd2eb3f71d1dd079b5b34ef7",
     "shared/project-browser/WorkbookEditor.tsx": "7c9b1388a8901bb8778c155d624957ade1d79b7fcb31f94c8edea87588bc709a",
-    "shared/project-browser/workbook.css": "6972848fa02d2a2c72d8c317dcc6b14ec34a2f061a4cc43d1bf50a114c9d417f"
+    "shared/project-browser/workbook.css": "6972848fa02d2a2c72d8c317dcc6b14ec34a2f061a4cc43d1bf50a114c9d417f",
+    "shared/browser/data/passwordSuggestions.less": "e2d3260091bcc18ca58201efbcd9a4a190b17965b92fef876d4470487cb17ebc"
   }
 }
