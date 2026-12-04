@@ -53,7 +53,7 @@ for (const failure of [
     ...(failure.name === 'connection' ? [{ id: 'reasoning', type: 'reasoning', summary: [] }] : []),
   ], plan: [{ step: '检查项目修改', status: 'inProgress' }] } });
   await emit('error', { turnId, willRetry: true,
-    error: { message: failure.message, ...(failure.name === 'capacity' && { retryAtMs: Date.now() + 180_000 }) } });
+    error: { message: failure.message, eventId: 'attempt-1', occurredAtMs: Date.now(), retryAtMs: Date.now() + 180_000 } });
   await emit('item/started', { turnId, item: { id: 'reasoning', type: 'reasoning', summary: [] } });
   const notice = page.getByText(failure.notice, { exact: true });
   await expect(notice).toBeVisible();
@@ -77,7 +77,10 @@ for (const failure of [
   }
   await emit('item/completed', { turnId,
     item: { id: 'reasoning', type: 'reasoning', summary: ['连接恢复，继续检查。'] } });
-  await expect(notice).toHaveCount(0);
-  await expect(page.locator('.chat-detail-stack')).toHaveCount(0);
+  if (failure.name === 'connection') {
+    await expect(page.locator('.chat-detail-stack')).toContainText(failure.message);
+    await page.getByRole('button', { name: '关闭', exact: true }).click();
+    await expect(page.getByText('本次回复曾出现连接中断，现已恢复。', { exact: true })).toBeVisible();
+  } else await expect(notice).toBeVisible();
   await screenshot(page, info, `${info.project.name}-${failure.name}-recovered`);
 });
