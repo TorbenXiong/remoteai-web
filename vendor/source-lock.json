@@ -3,7 +3,7 @@
   "revision": "521b9293ed363bc6fd51a8e5a58c1c051ecfcebd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "495d9fb401c9f0845364d9d7c908fc64b3fbd3f9"
+    "revision": "1d20b7e8a34584021752bf5b2ba4348b70a84cc1"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -352,7 +352,7 @@
     "shared/remote-chat/diagnostics.ts": "0c5558b939ec378ff5d2d6943a46e89365c09e59a262df6b11c90789ea29521d",
     "shared/remote-desktop/nativeMedia.ts": "3da8916ffaa040a178b36837123ba76c2f4f6e2e8a2079144c73488c962e1ee7",
     "shared/port-mapping/socket.ts": "e759533a0a9073352022422d74539119e71acb49b0528ed2f40c29439675ec57",
-    "shared/browser/automation.ts": "db3e0d848ac04ba3e567e6997af8a9ef6ab276f45e678dc966c591bfda4b72a7",
+    "shared/browser/automation.ts": "0424b5b845af81732e755e76d1a0e092838a4fcd693ddf7549411e227d39b61b",
     "shared/remote-chat/views/HistoryContent.tsx": "bd88b4ad0d02972d5481ff3479d95388839529a0e855ecd4a498b28c0b866a4d",
     "shared/remote-chat/views/useMobileHistoryAnchor.ts": "da29a535e45f53dcfe57e1620139d38fc4444609f9caee1542b525b40dcdf258",
     "shared/chat/useCommittedCallback.ts": "3a7c27f5637c3b57ad801dcbe1835fb11c1b9e02abd942867467934ab6349e83",
@@ -1865,7 +1865,7 @@
     "shared/browser/searchEngine.ts": "e18ec650aa72f2343d87278970dde255001cf1f0197c1c5b9a6f45e8d97c6c51",
     "shared/browser/searchPreference.ts": "562280fbb72b19a6c4fec5ac4d0cc797bb30db675016b7d5cf19d571a32d50cc",
     "shared/browser/MobileBrowserToolbar.tsx": "297574bebde7ba1951d45a543a424d98a658bb3333c44d099fb74559aa17f082",
-    "shared/browser/BrowserPages.tsx": "bfaab510ee28c22f9f0e6e3cbeed912387d198968852d3a6119f488036a63861",
+    "shared/browser/BrowserPages.tsx": "2c719cb6a921d6b97f448b211b4f274fca119152f8f87fd2c073683dab1585a6",
     "shared/browser/BrowserEdgeGestures.tsx": "1577ede3c8eae8703d1c9bfebc103ae158ed8c90a432785aca6bfaa557f44748",
     "shared/browser/mobileBrowser.css": "ecf9245738487ba919b2cce46f33522c77caae7f95500f5791e1677956e5765e",
     "shared/browser/BrowserSiteModeSetting.tsx": "83bbe064d816a63907e6c7fb43e36972b0f86d7dd39a3c67252be3420b29ba4e",
@@ -2218,7 +2218,7 @@
     "shared/downloads/fileIcon.ts": "0b9533a4aa03fbe759bdb7d4ad27b489ba47bd102ec577eafddfc3a059464cc6",
     "shared/browser/extensions/optionsPage.ts": "e078b9844c0c7fa3357e843abfdf57067bdde2c58f8e01612854d18b688442b8",
     "shared/browser/extensions/useExtensionOptions.ts": "cf2aeefb31b1784b501bdd7747868e522635a9892b4176365d129d1eb30816aa",
-    "shared/browser/extensions/ExtensionOptionsSurface.tsx": "3187222f1c2af4bd34cdc3495ba745332fb3504b9d2fd14aec851beebfef0601",
+    "shared/browser/extensions/ExtensionOptionsSurface.tsx": "99fbca1ab4420f2e98a3b70e6439247a3821ef4835957b76b92197c600006dc7",
     "shared/browser/extensions/useExtensionActions.ts": "be033677aeaf1ac29af51d10ef242c03e9ce7cf93172bb9e138cb77d133475a3",
     "shared/browser/extensions/ExtensionPopup.tsx": "e3ad6eb262bf69e0be9732e508e3cb391a86f38f16bb438f0c00afc329f2067b",
     "shared/remote-chat/views/ChatWorkspaceTextPreview.tsx": "0f1d8dba95ad1e349a1e1b1300a5052223722981e4e289bdb667dfdf6f84d794",
