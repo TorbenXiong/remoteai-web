@@ -508,7 +508,7 @@ function AppShell() {
             deviceDesktop={page === 'devices' && desktopDeviceId
               ? { deviceId: desktopDeviceId, close: () => setDesktopDeviceId(undefined) } : undefined}
             acceptBrowserAnnotation={page === 'browser'}
-            acceptDownload={page === 'downloads' && !desktopLayout}
+            acceptDownload={(page === 'downloads' || page === 'files') && !desktopLayout}
             openAccounts={openAccounts}
             filesBack={page === 'files' ? () => dispatch(pageChanged('discover')) : undefined}
             active={page === 'chat' || page === 'ssh' || page === 'files'} tokenSummary={page === 'token-summary'}

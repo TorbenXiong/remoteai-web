@@ -2,6 +2,32 @@ import { expect, test } from '@playwright/test';
 import { computers, provideComputers } from './chat-device-fixture';
 import { connect, fixtureUrl, login, navigate, screenshot } from './chat-helpers';
 
+test('a folder long press survives touch release and offers the same actions as a right click', async ({ page, request }) => {
+  await request.post(fixtureUrl + '/test/reset');
+  await provideComputers(page, computers);
+  await login(page); await connect(page); await navigate(page, '发现');
+  await page.getByRole('button', { name: '文件浏览', exact: true }).click();
+  const files = page.locator('.mobile-files');
+  await files.locator('.files-entry').first().click();
+  const folder = files.locator('.files-entry').first();
+  await expect(folder.locator('.folder')).toBeVisible();
+  const directory = await files.locator('.files-path').textContent();
+  await folder.click({ button: 'right' });
+  const menu = files.getByRole('menu');
+  await expect(menu.getByRole('menuitem', { name: '下载为 ZIP' })).toBeVisible();
+  await expect(menu.getByRole('menuitem', { name: '在内置浏览器中打开' })).toHaveCount(0);
+  const commands = await menu.getByRole('menuitem').allTextContents();
+  await page.keyboard.press('Escape');
+  const bounds = (await folder.boundingBox())!;
+  const touch = await page.context().newCDPSession(page);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart',
+    touchPoints: [{ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }] });
+  await expect(menu).toBeVisible();
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(menu.getByRole('menuitem')).toHaveText(commands);
+  await expect(files.locator('.files-path')).toHaveText(directory!);
+});
+
 test('Discover keeps the volume and the end of a long folder path visible', async ({ page, request }) => {
   await request.post(fixtureUrl + '/test/reset');
   await provideComputers(page, computers);

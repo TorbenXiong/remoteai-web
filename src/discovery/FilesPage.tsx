@@ -1,17 +1,36 @@
 import { useEffect } from 'react';
-import { Check, ChevronDown, ChevronLeft, ChevronRight, File, FolderClosed, HardDrive,
+import { Check, ChevronDown, ChevronLeft, Ellipsis, Eye, File, FolderClosed, HardDrive,
   Monitor, RotateCw, Search, SlidersHorizontal } from 'lucide-react';
-import { getLocale, t, useLanguage } from '../../../../shared/localization/browserClient';
+import { displayError, displayText, getLocale, t, useLanguage } from '../../../../shared/localization/browserClient';
 import { ChatDevices } from '../../../../shared/remote-chat/views/ChatDevices';
-import { textKey } from '../../../../shared/project-explorer/model';
-import { fileCaption, fileDetails, fileOptionGroups, splitVolume, useMobileFiles,
-  type MobileFilesProps } from '../../../../shared/project-explorer/useMobileFiles';
+import { textKey, type ExplorerEntry } from '../../../../shared/project-explorer/model';
+import { fileCaption, fileDetails, fileOptionGroups, splitVolume, useMobileFiles }
+  from '../../../../shared/project-explorer/useMobileFiles';
+import type { DiscoveryFilesProps } from '../../../../shared/project-explorer/useMobileFileActions';
+import { useTreeGesture } from '../../../../shared/project-browser/useTreeGesture';
+import { FileEntryActions, useEntryActions } from './FileEntryActions';
 import type { RemoteDevice } from '../types';
 import './files.less';
 
-export function FilesPage(props: MobileFilesProps<RemoteDevice>) {
+function FileRow({ entry, root, open, menu }: {
+  entry: ExplorerEntry; root: boolean; open: () => void; menu: () => void;
+}) {
+  const gesture = useTreeGesture(menu);
+  const Icon = root ? HardDrive : entry.directory ? FolderClosed : File;
+  return <div className="files-row">
+    <button className="files-entry" {...gesture} onClick={open}>
+      <Icon className={root ? 'drive' : entry.directory ? 'folder' : 'file'} size={30} />
+      <span><strong>{entry.name}</strong>{!root && <small>{fileCaption(entry, getLocale(), t)}</small>}</span>
+    </button>
+    <button className="files-more" aria-haspopup="menu" aria-label={t('client.desktopGuiErrors.message',
+      { value1: t('client.projectBrowser.fileActions'), value2: entry.name })} onClick={menu}><Ellipsis size={18} /></button>
+  </div>;
+}
+
+export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
   useLanguage();
   const browser = useMobileFiles(props);
+  const actions = useEntryActions(browser, props);
   const locale = getLocale();
   const title = t('client.projectBrowser.browseFiles');
   const computer = t('client.settings.chooseAComputer');
@@ -21,18 +40,26 @@ export function FilesPage(props: MobileFilesProps<RemoteDevice>) {
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || browser.panel === 'devices') return;
-      event.preventDefault(); browser.back();
+      event.preventDefault();
+      if (actions.prompt) actions.cancel();
+      else if (actions.entry) actions.close();
+      else browser.back();
     };
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
-  }, [browser.back, browser.panel]);
+  }, [browser.back, browser.panel, actions]);
+  const selected = browser.file ?? (browser.directory ? { name: browser.directory,
+    path: browser.directory, directory: true } : undefined);
   return <section className="mobile-files" aria-label={title}>
     <header>
       <button className="files-computer" aria-label={computer} onClick={() => browser.setPanel('devices')}>
         <Monitor size={17} /><span>{props.device?.name || computer}</span><ChevronDown size={14} />
       </button>
       {browser.file && <h1>{t(textKey('details'))}</h1>}
-      <div className="files-tools">{!browser.file && <>
+      <div className="files-tools">
+        {browser.file && actions.canPreview(browser.file) && <button aria-label={t('client.filePreview.openInBuiltInBrowser')}
+          onClick={() => actions.preview(browser.file!)}><Eye size={20} /></button>}
+        {!browser.file && <>
         <button aria-label={t(textKey('search'))} onClick={browser.toggleSearch}>
           <Search size={21} /></button>
         <button aria-label={t(textKey('sort'))}
@@ -47,6 +74,8 @@ export function FilesPage(props: MobileFilesProps<RemoteDevice>) {
       </span>
       {!browser.file && <button disabled={!props.ready} aria-label={t(textKey('refresh'))} onClick={browser.refresh}>
         <RotateCw size={17} /></button>}
+      {selected && <button disabled={!props.ready} aria-haspopup="menu" aria-label={t('client.projectBrowser.fileActions')}
+        onClick={() => actions.showEntry(selected)}><Ellipsis size={18} /></button>}
     </div>
     {browser.file ? <dl className="files-details">{fileDetails(browser.file, locale, t).map(([label, value]) =>
       <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <>
@@ -55,18 +84,16 @@ export function FilesPage(props: MobileFilesProps<RemoteDevice>) {
         onChange={e => browser.setQuery(e.target.value)} />}
       <div key={browser.directory} className="files-scroll">
         {browser.status && <p className="files-status" role="status">{t(browser.status)}</p>}
-        {props.ready && <div className={'files-entries ' + browser.layout}>{browser.entries.map(entry => {
-          const root = !browser.directory;
-          const Icon = root ? HardDrive : entry.directory ? FolderClosed : File;
-          return <button key={entry.path} className="files-entry" onClick={() => browser.open(entry)}>
-            <Icon className={root ? 'drive' : entry.directory ? 'folder' : 'file'} size={30} />
-            <span><strong>{entry.name}</strong>{!root && <small>{fileCaption(entry, locale, t)}</small>}</span>
-            {entry.directory && browser.layout === 'list' && <ChevronRight size={17} className="files-chevron" />}
-          </button>;
-        })}</div>}
+        {props.ready && <div className={'files-entries ' + browser.layout}>{browser.entries.map(entry =>
+          <FileRow key={entry.path} entry={entry} root={!browser.directory} open={() => browser.open(entry)}
+            menu={() => actions.showEntry(entry)} />)}</div>}
         {browser.truncated && <p className="files-status">{t(textKey('truncated'))}</p>}
       </div>
     </>}
+    {!actions.entry && !actions.prompt && (actions.error || actions.message) && <p role="status" className="files-feedback">
+      {actions.error ? displayError(actions.error) : displayText(actions.message)}</p>}
+    {(actions.entry || actions.prompt) && <FileEntryActions key={actions.prompt?.action ?? 'menu'}
+      actions={actions} ready={props.ready} />}
     {browser.panel === 'options' && <div className="files-overlay">
       <button aria-label={t(textKey('cancel'))} className="files-scrim" onClick={browser.closePanel} />
       <div className="files-options" role="dialog" aria-label={t(textKey('sort'))}>

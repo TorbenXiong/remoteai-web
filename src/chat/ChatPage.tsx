@@ -131,6 +131,7 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   reportPetComputer?: ReportPetComputer; requestedThread?: PetThreadRequest;
 }) {
   const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), selected && Boolean(device));
+  const dispatch = useAppDispatch();
   useReportChatUnread({ deviceId: device?.deviceId ?? '', sidebar: chat.state.sidebar,
     report: props.reportChatUnread });
   const desktop = useDesktopLayout();
@@ -158,6 +159,7 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
     controller: chat.controller, enabled: selected || desktop, selected });
   return <TerminalWorkspaceProvider panel={terminal}>
     {props.filesBack && <FilesPage device={device} devices={props.devices} chooseDevice={props.chooseDevice}
+      client={chat.controller.guiTools.projectBrowser} onReferenced={() => dispatch(pageChanged('chat'))}
       ready={!!device?.online && chat.state.ready} load={chat.controller.loadProjectDirectories} onBack={props.filesBack} />}
     {!desktop && props.sshDiscovery && <SshPage client={chat.controller.guiTools.terminal} connected={chat.state.ready}
       deviceName={device?.name} devices={props.devices} chooseDevice={props.chooseDevice}
