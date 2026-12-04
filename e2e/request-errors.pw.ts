@@ -80,7 +80,11 @@ for (const failure of [
   if (failure.name === 'connection') {
     await expect(page.locator('.chat-detail-stack')).toContainText(failure.message);
     await page.getByRole('button', { name: '关闭', exact: true }).click();
-    await expect(page.getByText('本次回复曾出现连接中断，现已恢复。', { exact: true })).toBeVisible();
+    const recovered = page.getByText('本次回复曾出现连接中断，现已恢复。', { exact: true });
+    await expect(recovered).toBeVisible();
+    const resumed = page.getByText('连接恢复，继续检查。', { exact: true });
+    await expect(resumed).toBeVisible();
+    expect((await recovered.boundingBox())!.y).toBeLessThan((await resumed.boundingBox())!.y);
   } else await expect(notice).toBeVisible();
   await screenshot(page, info, `${info.project.name}-${failure.name}-recovered`);
 });
