@@ -1,9 +1,9 @@
 import { randomUUID } from '../../crypto/randomUUID';
-import { invoke } from '@tauri-apps/api/core';
 import { Window as NativeWindow } from '@tauri-apps/api/window';
 import { isDesktopApp } from '../../platform/localBackend';
 import { preparePopupDocument } from '../overlays/popupDocument';
-import { rememberClientOrigin, type ScreenPoint } from './geometry';
+import { rememberClientOrigin, type TabDrop } from './geometry';
+import { popupOrigin, positionBrowserPopup } from './placement';
 
 export interface BrowserPopup {
   id: string; view: Window; container: HTMLElement; nativeWindow?: NativeWindow; dispose: () => void;
@@ -22,30 +22,38 @@ function bindWindowDrag(view: Window, target: NativeWindow) {
   return () => view.removeEventListener('mousedown', down);
 }
 
-const position = (point: ScreenPoint) => ({ x: Math.round(point.x - 80), y: Math.round(point.y - 16) });
-
-export async function positionBrowserPopup(popup: BrowserPopup, point: ScreenPoint) {
-  const origin = position(point);
-  if (isDesktopApp) await invoke('browser_position_tab_window', { windowId: popup.id, position: origin });
-  else popup.view.moveTo(origin.x, origin.y);
-}
-
-export async function openBrowserPopup(point: ScreenPoint, title: string, source: Window): Promise<BrowserPopup> {
+export async function openBrowserPopup(drop: TabDrop, title: string, source?: BrowserPopup): Promise<BrowserPopup> {
   const id = randomUUID();
   const url = `about:blank#browser-tabs-${id}`;
   const width = Math.min(1050, Math.round(window.innerWidth * 0.85)), height = Math.min(760, window.innerHeight);
-  const { x, y } = position(point);
-  const opener = isDesktopApp ? window : source;
+  const { x, y } = popupOrigin(drop);
+  const opener = isDesktopApp ? window : source?.view ?? window;
   const view = opener.open(url, '_blank', `popup,width=${width},height=${height},left=${x},top=${y}`);
   if (!view) throw new Error('Browser window unavailable');
+  const label = `browser-tabs-${id}`;
+  let nativeWindow: NativeWindow | null = null;
+  let disposed = false;
+  const close = () => {
+    if (disposed) return;
+    disposed = true;
+    if (isDesktopApp) {
+      // WebView2's window.close() can release the renderer while leaving the Tauri window open.
+      const closing = nativeWindow?.close() ?? NativeWindow.getByLabel(label).then(target => target?.close());
+      void closing.catch(error => console.error('Browser window close failed', error));
+    } else if (!view.closed) {
+      view.close();
+    }
+  };
   try {
     const deadline = performance.now() + 8000;
     while (view.location.href !== url || view.document.readyState !== 'complete') {
       if (view.closed || performance.now() >= deadline) throw new Error('Browser window unavailable');
       await new Promise(resolve => setTimeout(resolve, 20));
     }
-    const nativeWindow = isDesktopApp ? await NativeWindow.getByLabel(`browser-tabs-${id}`) : null;
+    if (isDesktopApp) nativeWindow = await NativeWindow.getByLabel(label);
     if (isDesktopApp && !nativeWindow) throw new Error('Browser window unavailable');
+    // The window.open features can lose negative origins or constrain a new popup to the opener's screen.
+    if (nativeWindow) await positionBrowserPopup({ id, view, nativeWindow }, drop, source);
     const stopDrag = nativeWindow && bindWindowDrag(view, nativeWindow);
     const stopStyles = preparePopupDocument(view);
     view.document.title = title;
@@ -59,7 +67,7 @@ export async function openBrowserPopup(point: ScreenPoint, title: string, source
     view.document.body.append(container);
     return { id, view, container, nativeWindow: nativeWindow ?? undefined, dispose() {
       stopDrag?.(); stopStyles(); view.removeEventListener('pointermove', track, true);
-      if (!view.closed) view.close();
+      close();
     } };
-  } catch (error) { view.close(); throw error; }
+  } catch (error) { close(); throw error; }
 }
