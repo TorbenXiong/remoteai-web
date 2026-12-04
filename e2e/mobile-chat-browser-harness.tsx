@@ -6,6 +6,7 @@ import { BrowserPage } from '../../../shared/browser/BrowserPage';
 import { BookmarkProvider } from '../../../shared/browser/bookmarks/context';
 import { ChatDetailsWorkspace } from '../../../shared/remote-chat/views/ChatDetailsWorkspace';
 import { ChatFileContext } from '../../../shared/remote-chat/views/ChatFileLink';
+import { ChatImageContext } from '../../../shared/remote-chat/views/ChatImage';
 import { ChatMarkdown } from '../../../shared/remote-chat/views/ChatMarkdown';
 import { setLanguage } from '../../../shared/localization/browserLanguage';
 import { WebLocaleProvider } from '../src/i18n/WebLocaleProvider';
@@ -21,16 +22,29 @@ initializeTheme(); setLanguage('zh');
 const files: Record<string, string> = {
   'C:/fixture/页面预览.html': '<!doctype html><h1>聊天页面预览</h1><input aria-label="draft" value="保留页面状态">',
   'C:/fixture/说明文档.md': '# 中文预览标题\n\n聊天预览在独立标签中打开。\n\n[相关文件](代码预览.ts#L2)',
+  'C:/fixture/图文.md': '# 年度工作总结\n\n![同目录截图](./第01页%20截图.png)\n\n![上级目录截图](../图片/第02页.png)',
   'C:/fixture/代码预览.ts': 'const retained = true;\nconst newTab = true;\n',
   'C:/fixture/文件清单.ts': ['const files = [',
     ...Array.from({ length: 180 }, (_, i) => `  { id: ${i + 1}, path: "src/components/Document${i + 1}.tsx" },`),
     '];'].join('\n'),
 };
 const context = { threadId: 'fixture', ready: true,
-  load: async (_thread: string, path: string) => ({ path, text: files[path] }),
+  load: async (_thread: string, path: string) => ({
+    path: path.endsWith('图文.md') ? 'C:/fixture/报告/备注/图文.md' : path, text: files[path],
+  }),
   client: { open: async () => { throw new Error('Unavailable fixture file'); },
     read: async () => { throw new Error('Unavailable fixture file'); }, close: async () => {} },
 };
+const images = { threadId: 'fixture', ready: true, load: async (_thread: string, source: string) => {
+  const path = source.startsWith('file:') ? decodeURIComponent(new URL(source).pathname).slice(1) : source;
+  const screenshots = ['C:/fixture/报告/备注/第01页 截图.png', 'C:/fixture/报告/图片/第02页.png'];
+  const url = screenshots.includes(path) ? '/web/icon-192.png' : source;
+  if (!screenshots.includes(path) && url !== location.origin + '/preview-site/image.svg') {
+    throw new Error('Unknown fixture image: ' + path);
+  }
+  const response = await fetch(url);
+  return URL.createObjectURL(await response.blob());
+} };
 bindBrowserDownloads(context.client);
 function Fixture() {
   const [browser, setBrowser] = useState(false);
@@ -38,7 +52,7 @@ function Fixture() {
     <BrowserNavigationProvider onOpen={() => setBrowser(true)}>
       <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column' }}>
         <main className="chat-page" hidden={browser} style={{ flex: 1, minHeight: 0 }}>
-          <ChatFileContext.Provider value={context}>
+          <ChatFileContext.Provider value={context}><ChatImageContext.Provider value={images}>
             <ChatDetailsWorkspace selected="fixture" active={!browser} enabled={false}>
               <div className="chat-conversation" style={{ padding: 16 }}><ChatMarkdown text={
                 Object.keys(files).map(path =>
@@ -46,7 +60,7 @@ function Fixture() {
                 + `\n\n[下载文件.zip](C:/fixture/下载文件.zip)\n\n[网页链接](${location.origin}/preview-site/page)`
                 + `\n\n![图片菜单](${location.origin}/preview-site/image.svg)`} /></div>
             </ChatDetailsWorkspace>
-          </ChatFileContext.Provider>
+          </ChatImageContext.Provider></ChatFileContext.Provider>
         </main>
         <BrowserPage language="zh" active={browser} onClose={() => setBrowser(false)} />
         <nav style={{ display: 'flex', justifyContent: 'space-around', padding: 12 }}>

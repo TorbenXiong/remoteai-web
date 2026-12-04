@@ -1,5 +1,23 @@
 import { expect, test } from '@playwright/test';
 
+for (const enlarged of [false, true]) test(`Markdown images resolve from the loaded file ${enlarged}`, async ({
+  page,
+}, info) => {
+  await page.setViewportSize({ width: enlarged ? 360 : 390, height: 844 });
+  await page.addInitScript(enlarged => {
+    localStorage.setItem('codex-switch.web.theme.v1', enlarged ? 'dark' : 'light');
+    localStorage.setItem('codex-switch:global-font-size', enlarged ? '20' : '14');
+  }, enlarged);
+  await page.goto('e2e/mobile-chat-browser-harness.html');
+  await page.getByRole('button', { name: '图文.md', exact: true }).click();
+  for (const name of ['同目录截图', '上级目录截图']) {
+    const image = page.getByRole('img', { name, exact: true });
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.screenshot({ path: info.outputPath(`markdown-images-${enlarged ? 'dark-20px' : 'light-14px'}.png`) });
+});
+
 for (const enlarged of [false, true]) test(`mobile source preview fills the tab ${enlarged}`, async ({ page }, info) => {
   await page.setViewportSize({ width: enlarged ? 360 : 390, height: 844 });
   await page.addInitScript(enlarged => {
