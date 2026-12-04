@@ -3,7 +3,7 @@
   "revision": "521b9293ed363bc6fd51a8e5a58c1c051ecfcebd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "61689142bf678923b6dcc416d5b8ea5490fae01a"
+    "revision": "495d9fb401c9f0845364d9d7c908fc64b3fbd3f9"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -16,7 +16,7 @@
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "562561e6dbe121a21de52d3b328b49cd98c9660a"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.68/remoteai-i18n-0.1.68.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.69/remoteai-i18n-0.1.69.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -1216,8 +1216,8 @@
     "shared/remote-chat/views/VirtualCommandText.tsx": "ebd90c4ed9ddb38656bc28f2588436830ec5c8e2c486fd68c5493f826aad6e05",
     "shared/remote-chat/testing/gitRepositoriesFixture.ts": "e23506999c139dcfa08ac587171c95826c2efa35a95766f55cfd9eaed59465f2",
     "apps/desktop/e2e/ssh-mentions-harness.css": "e9547fc972b9e7baaad92f710a02f02ea50b89a6986c35c2b443bb00f19de5ac",
-    "shared/chat/imageEditorDrawing.ts": "70f6241d6804c9d499ca542a6aa51a6f7f0d68335503428516af886398f8e8bf",
-    "shared/chat/imageEditorDialogScript.ts": "c0b1e60bce60b1adbf5b67ecb527d58a2fa4d39ac773fef519e185c55c3ede9d",
+    "shared/chat/imageEditorDrawing.ts": "c71e5d8c724bc87bebd76cccaddf19c19524e705baba0e9a0e26f9cdd84bca2b",
+    "shared/chat/imageEditorDialogScript.ts": "80e6718d03dccc2c1220ddece373eee747f2b17ee6b6098a2452ee3c8a029882",
     "shared/chat/imageEditorViewport.ts": "8904882ba89d88055cee4d05773cca2816ae1428068cc00c9630d2591dcf1a8a",
     "shared/chat/workspaceDrawer.css": "260d1397d43fa426778f056f280b03ffd6cd849d25625fbec17d1902f59b10da",
     "shared/sheets/dragDismiss.ts": "2b2ab19c531377d64a47ab89a254e01a1b3f0d83a726aa744deb9cb12ecf797f",
@@ -2298,7 +2298,7 @@
     "shared/testing/imageEditorMosaicCursor.mts": "de86f26a7b768159bb7c72a4275e424d9d2ed3f5893e4f5e80d21981d5f4e50d",
     "shared/chat/imageEditorMosaicCursor.ts": "56c91feba37ea84244b686601104b82ae439a04f41833e8b8a835a7061319101",
     "shared/remote-chat/views/ChatDocumentPreviewActions.tsx": "7a5a1c5d6879065c00e9f4111792c5650fe479f6d2a65ac44d3e2f38feb85e0e",
-    "shared/testing/imageEditorColorPicker.mts": "1f8a0319a16083cf2b454ac91cad7475b5ff974f342c7c574a5317520cba28d1",
-    "shared/chat/imageEditorColorPicker.ts": "197c1dc8bad8c6569a82d091dab023ff7e8b87e66d5c67839d0d4413dcd6763b"
+    "shared/testing/imageEditorColorPicker.mts": "0dbfa4cddf19b9deef40380448a9fe15223727fe686190b44cf159571955646a",
+    "shared/chat/imageEditorColorPicker.ts": "77e8f13a971f8e3bddfb04140d5594b5beea2afacb81833df959202d895fa428"
   }
 }
