@@ -3,7 +3,7 @@
   "revision": "521b9293ed363bc6fd51a8e5a58c1c051ecfcebd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "6460686ef13f414b50db14f14507a5c20b3e409c"
+    "revision": "384f71cc4919c713767f3ff19df05c7b3dba18d1"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -677,7 +677,7 @@
     "shared/remote-chat/testing/gitFixture.ts": "c4d6f6b9f5d3312a8c7b20e54ceadceceb3609cbbe1e422cf58883e6a86de467",
     "apps/desktop/e2e/ssh-mentions-harness.tsx": "c7f3e623193cb7f1238d71d5cc93275ef8bf1a5267123a5febd36f86986b9251",
     "shared/chat/imageEditorAsset.ts": "0318b8050f3fdbcad85aa6e0c5fd5c5c94eda334d4d22d0511d2d0309481b568",
-    "shared/chat/imageEditorScript.ts": "a8109bdd05fac621fb8ac6a5482bf3de4ffa0248db910a6177ff2f4dbe6bb14d",
+    "shared/chat/imageEditorScript.ts": "6dafede5c94ce685ea38257e67c620d3f63249d61815962ca6fbe24fdc525443",
     "shared/chat/WorkspaceDrawerTab.tsx": "69c9e8509a5f386089cd5e59a7662d75c624f7c51bde48db90528112ca8d7643",
     "shared/layout/useSheetDrag.ts": "8ef7d71ee9be3f02b3ba6d5b813493bb1c114f71d10038ef77789d5f5081fd7c",
     "shared/realtime/reconnectBackoff.ts": "3dfbd223824809c2f146bfe8fa7be1a7252aa118967632d32cd5cc7eadf18187",
@@ -1218,7 +1218,7 @@
     "apps/desktop/e2e/ssh-mentions-harness.css": "e9547fc972b9e7baaad92f710a02f02ea50b89a6986c35c2b443bb00f19de5ac",
     "shared/chat/imageEditorDrawing.ts": "70f6241d6804c9d499ca542a6aa51a6f7f0d68335503428516af886398f8e8bf",
     "shared/chat/imageEditorDialogScript.ts": "a44894aef08991bc558e1b946b950e1247f18c009deda42e7835adddcbf11d11",
-    "shared/chat/imageEditorViewport.ts": "3672fb452b129c9ed5fd70cf271b838e0ab03d979c08e40161ccc6b065ece702",
+    "shared/chat/imageEditorViewport.ts": "8904882ba89d88055cee4d05773cca2816ae1428068cc00c9630d2591dcf1a8a",
     "shared/chat/workspaceDrawer.css": "260d1397d43fa426778f056f280b03ffd6cd849d25625fbec17d1902f59b10da",
     "shared/sheets/dragDismiss.ts": "2b2ab19c531377d64a47ab89a254e01a1b3f0d83a726aa744deb9cb12ecf797f",
     "shared/lounge/groupReceipts.ts": "c9f8f9d826b50b8442b2f1d01a833961bb0275a113c2bbd252bc527060292af6",
@@ -1568,8 +1568,8 @@
     "shared/chat/imageEditorControls.ts": "25fe3dcbf4bcdafef54355321d696ab4acaeb157d6a2a28a716f7c3fae4366be",
     "shared/chat/imageEditorIcons.ts": "cc75ea0cfb6762dea4c0afdf7e6448f1cc4373f7ebe3d6b2532b07eb48b2cd89",
     "shared/chat/imageEditorStyles.ts": "6de164165720dfbd19f57fa9a593209448adfcf30aca8b1ef73f96500605cbff",
-    "shared/chat/imageEditorDesktop.ts": "9578504237d298a757144c18a39df1cb044d58a48d1f9565479caedf5abc2f6e",
-    "shared/chat/imageEditorDesktopStyles.ts": "a307994c7742d9ff6006dba88b6794b55e16df2c64fd9ebd1805e6bdf82417b2",
+    "shared/chat/imageEditorDesktop.ts": "79573c16e33314b764f5291694990ff1f7924033bc57f284bcdfbccc19e2c563",
+    "shared/chat/imageEditorDesktopStyles.ts": "9072ed44148ac5ed917d90387cbef4246b1cd034874ad3fed2f53f559bb70447",
     "apps/desktop/src/pages/codexGui/UserMessageEditor.tsx": "2750c65b920d93de45749b7627bd95af29720bda4dfed7e879108479bfe692e4",
     "apps/desktop/src/pages/codexGui/MessageQuotes.tsx": "9392f617552b1a88c11b2c3e3e5cdf793b265687f7570ebb293b1778bf5d99cc",
     "apps/desktop/src/pages/codexGui/UserMessage.module.less": "41609092c173ade62293fb799e2c4503939bed6c1d6f394b895ea890fd6d0a79",
@@ -2294,6 +2294,8 @@
     "shared/project-browser/workbook.css": "6972848fa02d2a2c72d8c317dcc6b14ec34a2f061a4cc43d1bf50a114c9d417f",
     "shared/browser/data/passwordSuggestions.less": "e2d3260091bcc18ca58201efbcd9a4a190b17965b92fef876d4470487cb17ebc",
     "shared/file-preview/workspace/useManagedTabCommands.ts": "ab5a35dfd309df340a024d56da960736f580a7571cc52838b9ce84ba03c9380f",
-    "shared/browser/managed/tabCommands.ts": "b2315d43ba25e90c35844e5cf777a14f249fa19299856cc24579eac0c5fe012c"
+    "shared/browser/managed/tabCommands.ts": "b2315d43ba25e90c35844e5cf777a14f249fa19299856cc24579eac0c5fe012c",
+    "shared/testing/imageEditorMosaicCursor.mts": "de86f26a7b768159bb7c72a4275e424d9d2ed3f5893e4f5e80d21981d5f4e50d",
+    "shared/chat/imageEditorMosaicCursor.ts": "56c91feba37ea84244b686601104b82ae439a04f41833e8b8a835a7061319101"
   }
 }

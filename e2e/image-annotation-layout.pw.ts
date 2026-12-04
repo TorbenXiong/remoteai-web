@@ -1,6 +1,13 @@
 import { test } from '@playwright/test';
 import { verifyImageEditorLayout } from '../../../shared/testing/imageEditorLayout.mts';
 import { verifyImageEditorLine } from '../../../shared/testing/imageEditorLine.mts';
+import { verifyMosaicCursor } from '../../../shared/testing/imageEditorMosaicCursor.mts';
+
+test('desktop Web: mosaic cursor follows the painted brush at different sizes and zoom levels', async ({ page }, info) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('e2e/image-editor-harness.html?wide');
+  await verifyMosaicCursor(page, info, 'web-light-mosaic');
+});
 
 for (const mobile of [false, true]) {
   test.describe(mobile ? 'mobile Web' : 'desktop Web', () => {
