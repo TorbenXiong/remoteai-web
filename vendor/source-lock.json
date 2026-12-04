@@ -3,7 +3,7 @@
   "revision": "96d0878ef114f85da063601b91f6e16e4ff157dd",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "f34d07ec1fda49a5168a827a68c9702f3baf1603"
+    "revision": "bdc3de0a02f3b4a52efcec23ef33b1572a58522f"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -1478,7 +1478,7 @@
     "shared/task-review/views/TaskReviewDelivery.tsx": "ce10aae33c390fbbf06b0fb0672b71565feaf532d4cafb9f6b2b533ae3197076",
     "shared/task-review/views/review.css": "f0363bc1b50b36f9b91016f7dd185dd3efae27ffea059e5edc021592878ac145",
     "shared/remote-chat/views/ChatChangesPill.tsx": "494756cbf60235511e1e9a2f5ff2e7344f5d2a4969f3c8db899d5ff76084d4de",
-    "shared/remote-chat/views/turnRetry.css": "149ebe71945f6ac876a0b08a96ea3e722beb1640d372c9e5162f0b05c44176d6",
+    "shared/remote-chat/views/turnRetry.css": "16cc72f950e3a2da828b55af1f6d4cb4cf2c3e61c767fe92b777ea8c11bdfe9c",
     "shared/chat/toolResult.ts": "7c9c2a4fbfa543bd8bb2d7fb2a04d2db2a17919d31babe79ec6a1ef28d7a322b",
     "shared/quota.ts": "0f070ca0a99580b46dd799967ab8c73038bca88a7001d7ea8cd8765e23d8aa69",
     "shared/chat/quotaProgress.css": "1315d6ca26cf6355b99363ccd7882af8b05352c4435a928fd1b0e2941b48ebed",
