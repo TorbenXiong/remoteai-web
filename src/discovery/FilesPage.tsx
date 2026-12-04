@@ -31,7 +31,7 @@ export function FilesPage(props: MobileFilesProps<RemoteDevice>) {
       <button className="files-computer" aria-label={computer} onClick={() => browser.setPanel('devices')}>
         <Monitor size={17} /><span>{props.device?.name || computer}</span><ChevronDown size={14} />
       </button>
-      <h1>{browser.file ? t(textKey('details')) : title}</h1>
+      {browser.file && <h1>{t(textKey('details'))}</h1>}
       <div className="files-tools">{!browser.file && <>
         <button aria-label={t(textKey('search'))} onClick={browser.toggleSearch}>
           <Search size={21} /></button>

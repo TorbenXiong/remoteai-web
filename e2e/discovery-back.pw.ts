@@ -8,6 +8,7 @@ test('Discover keeps the volume and the end of a long folder path visible', asyn
   await login(page); await connect(page); await navigate(page, '发现');
   await page.getByRole('button', { name: '文件浏览', exact: true }).click();
   const files = page.locator('.mobile-files');
+  await expect(files.getByRole('heading', { name: '文件浏览' })).toHaveCount(0);
   const open = (name: string) => files.locator('.files-entry').filter({ hasText: name }).click();
   await files.getByRole('button', { name: '选择电脑' }).click();
   await page.getByRole('button', { name: /我的工作电脑.*在线/ }).click();
