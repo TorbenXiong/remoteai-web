@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { computers, provideComputers } from './chat-device-fixture';
-import { connect, fixtureUrl, login, navigate, openChatList, operationCount, screenshot, state } from './chat-helpers';
+import { computers, provideComputers, swipeUpList } from './chat-device-fixture';
+import { connect, fixtureUrl, login, navigate, openChatList, openChatSettings, operationCount,
+  screenshot, state } from './chat-helpers';
 
 const STORAGE_PREFIX = 'codex-switch.web.last-connected-device.v1';
 const COMPUTER = 'computer';
@@ -32,6 +33,53 @@ async function chooseComputer(page: Page) {
 test.beforeEach(async ({ request }) => {
   await request.post(`${fixtureUrl}/test/reset`);
 });
+
+for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) {
+  test(`mobile computer picker updates presence in place (${mode}, ${fontSize}px)`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'mobile');
+    await page.emulateMedia({ colorScheme: mode });
+    await page.addInitScript(size => localStorage.setItem('codex-switch:global-font-size', String(size)), fontSize);
+    const [spare, workstation, laptop] = computers();
+    let devices = [{ ...spare, name: '备用电脑' }, workstation, laptop,
+      ...['Studio', 'Desktop', 'Build-PC'].map(name => ({ ...workstation, name, deviceId: name }))]
+      .map((device, i) => ({ ...device, ipAddress: `192.0.2.${i + 1}` }));
+    const publish = await provideComputers(page, () => devices);
+    await login(page);
+    await connect(page);
+    await openChatSettings(page);
+    await page.getByRole('button', { name: '切换电脑', exact: true }).click();
+    const sheet = page.locator('.mobile-popup.chat-device-picker');
+    const names = sheet.locator('.computer-identity strong');
+    await expect(names).toHaveText([workstation.name, laptop.name, 'Studio', 'Desktop', 'Build-PC', '备用电脑']);
+    const viewport = sheet.locator('.adaptive-sheet-content');
+    expect(await viewport.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+    for (const [presence, channel] of [['online', 0], ['offline', 1]] as const) {
+      const status = sheet.locator(`[data-presence="${presence}"]`).first();
+      const dot = await status.evaluate(el => {
+        const style = getComputedStyle(el, '::before');
+        return { size: parseFloat(style.width), color: style.backgroundColor };
+      });
+      expect(dot.size).toBeGreaterThan(0);
+      await expect(status).toHaveCSS('color', dot.color);
+      const channels = dot.color.match(/\d+/g)!.map(Number);
+      expect(channels[channel]).toBeGreaterThan(channels[1 - channel]);
+    }
+    await screenshot(page, info, `mobile-web-${mode}-${fontSize}-fits`);
+    devices = [...devices.map(device => ({ ...device, online: device.deviceId !== LAPTOP })),
+      ...Array.from({ length: 18 }, (_, i) => ({ ...devices[1], name: `工作电脑 ${i + 1}`, deviceId: `pc-${i}` }))];
+    publish();
+    await expect(names.last()).toHaveText(laptop.name);
+    await expect(names.first()).toHaveText('备用电脑');
+    expect(await viewport.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    await expect(async () => {
+      await swipeUpList(viewport);
+      await expect(names.last()).toBeInViewport({ timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await screenshot(page, info, `mobile-web-${mode}-${fontSize}-last`);
+    await sheet.locator('.sheet-close').click();
+    await expect(sheet).toHaveCount(0);
+  });
+}
 
 test('account management follows the computer selected in chat', async ({ page }) => {
   await provideComputers(page, computers);

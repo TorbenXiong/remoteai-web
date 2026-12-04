@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import type { RemoteDevice } from '../src/types';
 
 const COMPUTER = 'computer';
@@ -22,4 +22,20 @@ export async function provideComputers(page: Page, devices: () => RemoteDevice[]
     socket.onMessage(() => publish());
   });
   return () => publish();
+}
+
+export async function swipeUpList(viewport: Locator) {
+  const page = viewport.page();
+  const box = (await viewport.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const start = box.y + box.height * 0.85;
+  const touch = await page.context().newCDPSession(page);
+  try {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y: start }] });
+    for (let step = 1; step <= 6; step++) {
+      const y = start - box.height * 0.1 * step;
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    }
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally { await touch.detach(); }
 }
