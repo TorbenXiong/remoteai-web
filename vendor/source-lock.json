@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "e542d0e8a5f665d827eb296d0562991d96f9efe7"
+    "revision": "2401bc7fa24a075ec676e3c94ce399d997ad2a4f"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "c99276ddc02827803243c3c3dd587c7c2da062bc"
+    "revision": "26730c09b8dd6971e8d7315408b12b569042df27"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.69/remoteai-i18n-0.1.69.tgz",
   "files": {
@@ -824,7 +824,7 @@
     "shared/token-usage/officialUsageChartData.ts": "67558dc854ca5897182c6c9ecf745ed9d570756fb4f413d0e15049b35ba9d6d2",
     "shared/token-usage/officialUsageChart.css": "27ecdac52c9add6eeacf9d096a02a97063d39d16b4b2df588c3a465f9a6cba94",
     "shared/conversation/requestError.ts": "4907c15cddc057041127f6b47929b8ae1ba73e1bbd9138e6584062d26956b723",
-    "shared/conversation/turnRequestErrors.ts": "3eb919e5e22e1ad86ecadbe3a6249eb93dc973ac59d34b9a2e9b5cec82937981",
+    "shared/conversation/turnRequestErrors.ts": "e149f6b06a195023f369d472a0a4618c13bc06ba62569a30cd2aeab84cfe4ddc",
     "shared/chat/titleSettings.ts": "bfc75b48f8c8c17a344759e76577091afb475443a8cf16df0034f13218e72058",
     "shared/remote-chat/packetCipher.ts": "4d01758d749f512a544880f39150dc142909e2b163dc5f7f9d18691c523ca45d",
     "shared/remote-chat/client/socket.ts": "926f30863b6a200a900038b4cbb15dffc852630c2dee43476c3cb776633bd5b2",
