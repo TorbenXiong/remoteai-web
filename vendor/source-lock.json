@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "46e050408903f6ec4cf5f28f41beb5af52ef5dc0",
+  "revision": "49768a87c2a467cf7a4ddec8aab1600d308c455c",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "0789bc44975bba3e4bff95a2dc3fd32107b255de"
+    "revision": "f5a623af167d7ca34995d28bd2c4472761b0c5eb"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "ac86c1310efb29b7757a44dd530fbf4205c539be"
+    "revision": "3cbbbaa13efe70858fe01c561aa08f080505273c"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.69/remoteai-i18n-0.1.69.tgz",
   "files": {
@@ -35,7 +35,7 @@
     "shared/remote-chat/views/ChatDetailsWorkspace.tsx": "323f193387deba4d2df31d9432104acb596a9550ad2254877c3a19879f04aa97",
     "shared/remote-chat/views/ChatMarkdown.tsx": "b6ab45ccba65a09ec25f4d7a12a959eb5edd19bb8dd4f15cdbb5c2bf39cb8af2",
     "shared/localization/browserLanguage.ts": "890f9fc9442e132ff333e4321070b6071269dafed72c85c1641a2da01caa566b",
-    "shared/remote-chat/views/chat.css": "f7a78ceb9a79d95266bd9210c152e933032dd247cb14822cc8ee4f29f521baa8",
+    "shared/remote-chat/views/chat.css": "a756b4e8cb5acdd33bd688fe8fa7f2314a92dcc92cbc6d8610f9554b2b8e19fe",
     "apps/desktop/e2e/project-browser-touch.ts": "3472c558a7d07b2d7a0cc85068365a4ad9d7358d8209dc6c109147a1e78d77ee",
     "shared/remote-chat/bulkCipher.ts": "1ec89656be8b7572ac9285da1f8e800e364a8e893ff1fbbb88f1404c44c0c78e",
     "shared/remote-chat/bulkProtocol.ts": "16a0b0e980eebbd34acebe8c4f99aa0b86d375cd0858c5023351b942e9b54a16",
@@ -44,7 +44,7 @@
     "shared/remote-chat/downloadManifest.ts": "1e7a19b877a7dde693edb2457a509fcd52c7af684c80d443913b67b702c19ba9",
     "shared/remote-chat/bulkControl.ts": "a51f7c663fbebe3a69a86a9a034b333d43b29f7fbe130c911543fdf2ca8ebdf9",
     "apps/desktop/e2e/changes-selection-harness.tsx": "54c698c35545250181ee4e09761b01364008ab85c3ed1e834d3267977b3281e5",
-    "shared/remote-chat/views/ChatProfileMenu.tsx": "f2c1a91e3c041376008e06cae6449c734fb161b58d74310128772cf49ed4227c",
+    "shared/remote-chat/views/ChatProfileMenu.tsx": "3ac812388826fe5078eaade2657713febf8a7732dd5b4c956b4e45d53448d572",
     "shared/remote-chat/views/ChatDesktopAccountPicker.tsx": "d0ad46f6e2016f08093c83452a4fbc776a81892053db3e4665658c365e8892e0",
     "shared/conversation/remote/RemoteAccountPicker.tsx": "dd3627d2d19a46928f000dbf519850aa9b27353d8a686dcdadd7318a9608a613",
     "shared/remote-chat/views/ChatSidebar.tsx": "8a5d1d187f14cc742d7ad8b309fe66ae20333c5ec3d0ad4152b3ec956d107648",

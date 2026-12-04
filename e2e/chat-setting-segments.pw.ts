@@ -90,6 +90,15 @@ test('bottom sheets follow handle drags, rebound and dismiss only the current sh
   await dragSheet(page, 120, { cancel: true });
   await expect(body).toHaveCSS('translate', '0px');
   await expect(settings).toBeVisible();
+  await page.getByRole('button', { name: '切换账户', exact: true }).click();
+  const accountSheet = page.locator('.mobile-popup').last();
+  await expect(accountSheet.getByRole('textbox', { name: '搜索账户' })).toBeVisible();
+  await expect(accountSheet.locator('.sheet-header')).toHaveCount(0);
+  await expect(accountSheet.getByRole('button', { name: 'preview@example.com' })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('account-picker.png'), animations: 'disabled' });
+  await dragSheet(page, 100);
+  await expect(page.getByRole('textbox', { name: '搜索账户' })).toHaveCount(0);
+  await expect(settings).toBeVisible();
   await page.getByRole('button', { name: '设置模型' }).click();
   await expect(page.getByRole('heading', { name: '选择模型', exact: true })).toBeVisible();
   const list = page.locator('.chat-setting-options');
