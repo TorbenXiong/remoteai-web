@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "f157924c6507fc76ae8d0275fb0f31e3faa7ce7b",
+  "revision": "46e050408903f6ec4cf5f28f41beb5af52ef5dc0",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "f270aebbbdf586003f6c2e2cbf4f40460491d1b1"
+    "revision": "0789bc44975bba3e4bff95a2dc3fd32107b255de"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "d383600ef32344b5ea61371474905054f5569649"
+    "revision": "ac86c1310efb29b7757a44dd530fbf4205c539be"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.69/remoteai-i18n-0.1.69.tgz",
   "files": {
@@ -242,7 +242,7 @@
     "shared/terminal/useSshDiscovery.ts": "e5a5c312fb95d34a19480f4f7b4875a09ad5fa8e6d5b7cac6ffdaa6a681b9d23",
     "shared/terminal/SshQuickConnectDialog.tsx": "27ba2b1e4dfd5069ae5907d1af809d3e8fb7c2b34999e690c24ecec4b34f4ae3",
     "shared/terminal/SshConnectionDialog.tsx": "4d0c6a3fe000395e0fdc263d0b2d576f5fff7456b35975a078a85336efee8327",
-    "shared/remote-chat/views/ChatDevices.tsx": "fb9c037442ca155aa69d2342feba6fbaeefaeea29435f8ab3337f322d896add6",
+    "shared/remote-chat/views/ChatDevices.tsx": "44c65ee898a043967d64435c1b173df7bd11aa7d6b626582959d293811c792e2",
     "shared/remote-chat/projectFiles.ts": "0cd63f4bef4a576a0111fd0c62fa098c50d744271e7d4c7d1f8dc8b4c1166157",
     "shared/downloads/downloadFeedback.ts": "da8883d818c088fd1176029d752f6fef412288c2463b17c027f083eeb77df926",
     "shared/remote-chat/downloadConnection.ts": "45b0462d9e4e1de74e957b99de30954eaba8503a0f40f962773a0a1d083038d4",
@@ -2306,6 +2306,6 @@
     "apps/desktop/scripts/workspaceI18nAlias.ts": "f1a739ea3a576597210eb3e94f352bad7a8ff78fae1ad91af93ca45ffafcd672",
     "shared/conversation/useReviewFiles.ts": "43c6c6ae24809a6b7ba770c0a1d974461840d245d4c1c18dc42ff115e0e6fa4a",
     "shared/conversation/useSavedReviewRows.ts": "d888a3917dfb26dcf62a63f8c5d5776e8411a1c657683b256f7934b4f2746c71",
-    "shared/remote-chat/views/mobileChatDevices.less": "4f8f179f12ef005dcf850666c49a394947e6c8c5b35a15fdb766f71093e29e20"
+    "shared/remote-chat/views/mobileChatDevices.less": "886bbd58a001e68a8915a29cfe3af572700b7a5a9b27b91253e6c0925354ecb2"
   }
 }

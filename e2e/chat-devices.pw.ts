@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { computers, provideComputers, swipeUpList } from './chat-device-fixture';
+import { dragSheet } from './sheet-drag';
 import { connect, fixtureUrl, login, navigate, openChatList, openChatSettings, operationCount,
   screenshot, state } from './chat-helpers';
 
@@ -49,6 +50,8 @@ for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) 
     await openChatSettings(page);
     await page.getByRole('button', { name: '切换电脑', exact: true }).click();
     const sheet = page.locator('.mobile-popup.chat-device-picker');
+    await expect(sheet.getByRole('group', { name: '选择电脑' })).toBeVisible();
+    await expect(sheet.locator('.sheet-header, .sheet-close')).toHaveCount(0);
     const names = sheet.locator('.computer-identity strong');
     await expect(names).toHaveText([workstation.name, laptop.name, 'Studio', 'Desktop', 'Build-PC', '备用电脑']);
     const viewport = sheet.locator('.adaptive-sheet-content');
@@ -76,7 +79,11 @@ for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) 
       await expect(names.last()).toBeInViewport({ timeout: 500 });
     }).toPass({ timeout: 10_000 });
     await screenshot(page, info, `mobile-web-${mode}-${fontSize}-last`);
-    await sheet.locator('.sheet-close').click();
+    await dragSheet(page, 180);
+    await expect(sheet).toHaveCount(0);
+    await page.getByRole('button', { name: '切换电脑', exact: true }).click();
+    await expect(sheet).toBeVisible();
+    await page.touchscreen.tap(16, 32);
     await expect(sheet).toHaveCount(0);
   });
 }
