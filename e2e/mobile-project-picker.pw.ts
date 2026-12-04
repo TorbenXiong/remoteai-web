@@ -1,5 +1,94 @@
 import { expect, test, type Page } from '@playwright/test';
 
+const longProject = '仓储管理系统-移动客户端-长项目名称单行显示验证';
+const longBranch = 'feature/warehouse-mobile-client-with-a-very-long-branch-name';
+
+test('retains the branch control when rotating a phone to landscape', async ({ page }) => {
+  await page.goto('e2e/mobile-project-picker-harness.html?thread=idle');
+  const trigger = page.getByRole('button', { name: '切换分支 · main' });
+  await expect(trigger).toBeVisible();
+  await page.setViewportSize({ width: 820, height: 390 });
+  await trigger.click();
+  await page.getByRole('button', { name: 'release', exact: true }).click();
+  await expect(page.getByRole('button', { name: '切换分支 · release' })).toBeVisible();
+});
+
+test('existing conversation keeps its branch on a refused checkout and can retry when idle', async ({ page }) => {
+  await page.goto('e2e/mobile-project-picker-harness.html?thread=running');
+  const trigger = page.getByRole('button', { name: '切换分支 · main' });
+  await expect(trigger).toBeDisabled();
+  await page.goto('e2e/mobile-project-picker-harness.html?thread=idle');
+  await trigger.click();
+  await page.evaluate(() => {
+    (window as unknown as { projectPickerFixture: { failCheckout: boolean } }).projectPickerFixture.failCheckout = true;
+  });
+  const release = page.getByRole('button', { name: 'release', exact: true });
+  await release.click();
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(trigger).toHaveText('main');
+  await release.click();
+  await expect(page.getByRole('button', { name: '切换分支 · release' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: '聊天消息' })).toHaveValue('保留这条尚未发送的消息');
+});
+
+for (const width of [320, 390]) {
+  for (const dark of [false, true]) {
+    const font = width === 320 ? 20 : 14;
+    const mode = dark ? 'dark' : 'light';
+    test(`single-line branch and project share space at ${width}px in ${mode}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`e2e/mobile-project-picker-harness.html?font=${font}${dark ? '&dark' : ''}`);
+      const project = page.getByRole('button', { name: '选择项目', exact: true });
+      const branch = page.locator('.chat-project-branch');
+      const sheet = page.locator('.chat-project-branch-sheet');
+      const screenshot = (state: string) => page.screenshot({
+        path: `../../.codex-tmp/project-branch/web-${mode}-${width}-${state}.png`, animations: 'disabled',
+      });
+      await expect(branch).toHaveText('main');
+      await branch.click();
+      const viewport = sheet.locator('.adaptive-sheet-content');
+      expect(await viewport.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
+      await screenshot('short-list');
+      await sheet.getByRole('button', { name: longBranch, exact: true }).click();
+      if (width === 390) expect((await branch.boundingBox())!.width).toBeGreaterThan((await project.boundingBox())!.width);
+      await screenshot('long-branch');
+      await project.click();
+      await page.locator('.chat-project-options').getByRole('button', { name: new RegExp(longProject) }).click();
+      await expect(project).toHaveText(longProject);
+      await expect(branch).toHaveText(longBranch);
+      const left = (await project.boundingBox())!, right = (await branch.boundingBox())!;
+      expect(Math.abs(left.width - right.width)).toBeLessThanOrEqual(1);
+      expect(left.y).toBe(right.y);
+      expect(left.x + left.width).toBeLessThan(right.x);
+      for (const label of [project.locator('span'), branch.locator('span')]) {
+        await expect(label).toHaveCSS('text-overflow', 'ellipsis');
+        await expect(label).toHaveCSS('white-space', 'nowrap');
+        expect(await label.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+      }
+      await screenshot('both-long');
+      await branch.click();
+      await expect(sheet.getByRole('button', { name: longBranch, exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(sheet.getByRole('button', { name: /worktree/ })).toBeDisabled();
+      await screenshot('list');
+      await viewport.hover();
+      await page.mouse.wheel(0, 2000);
+      const last = sheet.getByRole('button', { name: 'topic/change-20', exact: true });
+      await expect(last).toBeInViewport();
+      await last.click();
+      await expect(branch).toHaveText('topic/change-20');
+      await branch.click();
+      await sheet.getByRole('button', { name: 'main', exact: true }).click();
+      await expect(branch).toHaveText('main');
+      expect((await project.boundingBox())!.width).toBeGreaterThan((await branch.boundingBox())!.width);
+      await screenshot('switched');
+      await project.click();
+      await page.locator('.chat-project-options').getByRole('button', { name: /^Projects/ }).click();
+      await expect(branch).toHaveCount(0);
+      await expect(page.getByRole('textbox', { name: '聊天消息' })).toHaveValue('保留这条尚未发送的消息');
+    });
+  }
+}
+
 async function open(page: Page, parameters = '') {
   await page.goto(`e2e/mobile-project-picker-harness.html${parameters}`);
   await page.getByRole('button', { name: '选择项目', exact: true }).click();

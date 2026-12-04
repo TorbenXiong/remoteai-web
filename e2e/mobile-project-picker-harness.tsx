@@ -18,6 +18,11 @@ setThemeMode(dark ? 'dark' : 'light');
 setLanguage((params.get('language') ?? 'zh') as AppLanguage<'native'>);
 saveGlobalFontSize(Number(params.get('font') ?? 14));
 const { controller, fixture } = createMobileProjectPickerFixture();
+if (params.has('thread')) {
+  const state = controller.snapshot();
+  Object.assign(state, { selected: { ...state.threads[0], turns: [],
+    status: { type: params.get('thread') === 'running' ? 'active' : 'idle' } }, draftProject: null });
+}
 Object.assign(window, { projectPickerFixture: fixture });
 
 function Harness() {
