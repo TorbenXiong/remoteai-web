@@ -17,6 +17,7 @@ async function fixture(t) {
   write('src/screen.ts', 'export const value = 1;');
   write('vendor/shared/example.ts', 'export const shared = true;');
   write('node_modules/@remoteai/i18n/src/index.ts', 'export {};');
+  write('node_modules/@remoteai/i18n/js/index.js', 'export {};');
   write('node_modules/@remoteai/i18n/package.json', '{"name":"@remoteai/i18n"}');
   write('scripts/playwright.startup-update.config.ts', 'export default {};');
   write('scripts/vite.config.ts', 'export default { root: ".." };');
@@ -28,6 +29,7 @@ async function fixture(t) {
 test('standalone preparation reconstructs host paths and uses the Web repository version', async t => {
   const f = await fixture(t);
   f.prepareWorkspace();
+  assert.equal(fs.readFileSync(path.join(f.workspace, 'packages/i18n/js/index.js'), 'utf8'), 'export {};');
   assert.equal(fs.readFileSync(path.join(f.application, 'src/screen.ts'), 'utf8'), 'export const value = 1;');
   assert.equal(fs.readFileSync(path.join(f.workspace, 'shared/example.ts'), 'utf8'), 'export const shared = true;');
   assert.equal(JSON.parse(fs.readFileSync(path.join(f.workspace, 'package.json'), 'utf8')).version, '9.8.7');

@@ -36,9 +36,10 @@ export function prepareWorkspace() {
   const metadata = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   fs.writeFileSync(path.join(workspace, 'package.json'),
     JSON.stringify({ private: true, type: 'module', version: metadata.version }));
-  // Node fixtures use the package's source JSON; application code uses its public exports.
+  // Desktop test fixtures resolve public JS exports and source catalogs from this package location.
   const language = path.join(root, 'node_modules/@remoteai/i18n');
   fs.cpSync(path.join(language, 'src'), path.join(workspace, 'packages/i18n/src'), { recursive: true });
+  fs.cpSync(path.join(language, 'js'), path.join(workspace, 'packages/i18n/js'), { recursive: true });
   fs.copyFileSync(path.join(language, 'package.json'), path.join(workspace, 'packages/i18n/package.json'));
   return { workspace, application };
 }
