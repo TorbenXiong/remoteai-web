@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "ffd3d7595a976d8608e7da29fe85bd9ff09b9cb9"
+    "revision": "df3b20cd6efd97196b54e93d86b30dc34064ef65"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "ee8ccbf42e45117295275a00a5eaa647c66d88fb"
+    "revision": "8ff7e8939b8db9a227cb66027339e9e7327ad254"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.69/remoteai-i18n-0.1.69.tgz",
   "files": {
@@ -185,7 +185,7 @@
     "shared/realtime/deviceStatusConnection.ts": "a56e4ec79fc1441aa7d8c38c5af6a384e21bd5efa3a69d99bbcd26e57c92b549",
     "shared/totp/TotpSyncSwitch.tsx": "6fa39ad826906051fa6aca4095f3822be55f7e95d9530f0dd23246e9fd5f2e4a",
     "shared/downloads/DownloadCountIcon.tsx": "4d81eecdb5fc97c698c938ec276edd6864e5e910d0dd1b62f83c9c3018964b84",
-    "shared/navigation/discovery.ts": "cbf3e50096ee169da0c708f5d414e1b50773204ac63ae72aa18b1f81c8ac8ad8",
+    "shared/navigation/discovery.ts": "abf15b66946caf2f574d57f25f4b5388727387edc72bc3ca97ba8b522473a7d0",
     "shared/lounge/LoungePage.tsx": "e65111b10bb6bc6cc4945e9fabcdad9247b88b46ebf10c5d9e2a4c9b9259274e",
     "shared/lounge/LoungeIcon.tsx": "a75f87b127909ff73f027f7f426007256697636c7a7d677d9a287cf8a50b8331",
     "shared/lounge/LoungeAvatar.tsx": "9fd1efd47cd846360f73f27977a971d245e34071e53977d1157f0944d36c6c26",
@@ -2309,6 +2309,7 @@
     "shared/remote-chat/views/mobileChatDevices.less": "886bbd58a001e68a8915a29cfe3af572700b7a5a9b27b91253e6c0925354ecb2",
     "shared/remote-chat/views/ChatProjectBranch.tsx": "474f483c352d67c38d837d5593722c47cd464743a073086ff89abb03b0b7e798",
     "shared/remote-chat/client/useProjectBranch.ts": "5b9873ceb21f244d69940e3652d4dcf07008cdbde6c87635227e8cc85f45f4ad",
-    "shared/remote-chat/views/projectBranch.less": "ab94ebc1ef6ba5a0cd89c35ca129a76701946cd49ccf49b11230ff577adecc25"
+    "shared/remote-chat/views/projectBranch.less": "ab94ebc1ef6ba5a0cd89c35ca129a76701946cd49ccf49b11230ff577adecc25",
+    "shared/project-explorer/useMobileFiles.ts": "3d126dd16ce0fd8bb826c4791640051d8112b263688362b6fcbbadc35697d3c1"
   }
 }

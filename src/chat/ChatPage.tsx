@@ -8,6 +8,7 @@ import { ConnectedChat } from '../../../../shared/remote-chat/views/ConnectedCha
 import { useSshHosts, type ReportSshHost } from '../../../../shared/terminal/workspace/useSshHosts';
 import { remoteTerminalApi } from '../../../../shared/remote-chat/terminalApi';
 import { ChatTokenSummary } from './ChatTokenSummary';
+import { FilesPage } from '../discovery/FilesPage';
 import { SshPage } from '../discovery/SshPage';
 import { RetainedView } from '../../../../shared/RetainedView';
 import { ChatTools } from './ChatTools';
@@ -41,6 +42,7 @@ interface Props {
   reportChatUnread?: ReportChatUnread;
   session: AuthSession; devices: RemoteDevice[]; active: boolean; openAccounts?: () => void;
   tokenSummary: boolean; closeTokenSummary: () => void;
+  filesBack?: () => void;
   sshDiscovery?: boolean; closeSshDiscovery?: () => void;
   deviceDesktop?: { deviceId: string; close: () => void };
   acceptDownload?: boolean;
@@ -49,7 +51,7 @@ interface Props {
 }
 
 export function ChatPage({ session, devices, active, openAccounts, deviceDesktop,
-  tokenSummary, closeTokenSummary, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
+  tokenSummary, closeTokenSummary, filesBack, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
   const dispatch = useAppDispatch();
@@ -114,6 +116,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
           acceptBrowserAnnotation={acceptBrowserAnnotation && selected}
           acceptDownload={acceptDownload && selected}
           tokenSummary={tokenSummary && selected} closeTokenSummary={closeTokenSummary}
+          filesBack={selected ? filesBack : undefined}
           sshDiscovery={sshDiscovery && selected} closeSshDiscovery={closeSshDiscovery}
           openAccounts={openAccounts}
           active={active && selected} chooseDevice={chooseDevice} deviceRefresh={deviceRefresh} />
@@ -154,15 +157,17 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   useDownloadConnection({ session, deviceId: device?.deviceId ?? '', deviceName: device?.name ?? '',
     controller: chat.controller, enabled: selected || desktop, selected });
   return <TerminalWorkspaceProvider panel={terminal}>
+    {props.filesBack && <FilesPage device={device} devices={props.devices} chooseDevice={props.chooseDevice}
+      ready={!!device?.online && chat.state.ready} load={chat.controller.loadProjectDirectories} onBack={props.filesBack} />}
     {!desktop && props.sshDiscovery && <SshPage client={chat.controller.guiTools.terminal} connected={chat.state.ready}
       deviceName={device?.name} devices={props.devices} chooseDevice={props.chooseDevice}
       onBack={props.closeSshDiscovery!} />}
     {props.tokenSummary && <ChatTokenSummary read={chat.controller.readTokenSummary} ready={chat.state.ready}
       scope={JSON.stringify([session.baseUrl, session.email, device?.deviceId ?? ''])}
       deviceName={device?.name} onClose={props.closeTokenSummary} />}
-    <div hidden={props.sshDiscovery} style={{ display: props.sshDiscovery ? 'none' : 'contents' }}>
+    <div hidden={!!props.filesBack || props.sshDiscovery} style={{ display: props.filesBack || props.sshDiscovery ? 'none' : 'contents' }}>
     <ConnectedChat {...props} requestedThread={requestedThread}
-    renderHistory={selected} active={props.active && !props.sshDiscovery}
+    renderHistory={selected} active={props.active && !props.sshDiscovery && !props.filesBack}
     chat={chat} device={device} email={session.email}
     cliVersion={installer.version}
     onWorkspaceChange={setWorkspaceCwd}

@@ -390,7 +390,7 @@ function AppShell() {
   ];
 
   const pageDescriptions: Record<Exclude<AppPage,
-    'chat' | 'downloads' | 'lounge' | 'browser' | 'token-summary' | 'ssh' | 'remote-desktop'>, string> = {
+    'chat' | 'downloads' | 'lounge' | 'browser' | 'token-summary' | 'files' | 'ssh' | 'remote-desktop'>, string> = {
     accounts: t("client.app.welcomeBackYourAccountsAtAGlance"),
     discover: t('client.discovery.title'),
     devices: t("client.app.viewAndControlYourDesktopDevices"), totp: t("client.app.manageAndSyncYour2faCodes"), settings: t("client.app.managePreferencesAndAccountSecurity"),
@@ -403,7 +403,7 @@ function AppShell() {
     'remote-desktop': null,
     lounge: <LoungePage controller={lounge.controller} mobile={!desktopLayout}
       onBack={() => dispatch(pageChanged('discover'))} />,
-    discover: discoveryPage, 'token-summary': discoveryPage, ssh: null,
+    discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null,
     downloads: session && <><WebSyncDownloads session={session} devices={devices} />
       <DownloadManagerPage owner={downloadOwner(session)} fromBrowser={downloadsBack.current === 'browser'}
         onReference={() => { dispatch(pageChanged('chat')); downloadsBack.current = 'discover'; }} onBack={() => {
@@ -415,7 +415,7 @@ function AppShell() {
   };
   const pageTitle = page === 'devices' ? t('client.app.devices')
     : page === 'totp' ? t('client.discovery.twoFactor') : navItems.find(item => item.key === page)?.label;
-  const shellClass = ['app-shell', (page === 'chat' || page === 'ssh') && 'chat-active',
+  const shellClass = ['app-shell', (page === 'chat' || page === 'ssh' || page === 'files') && 'chat-active',
     page === 'remote-desktop' && 'remote-desktop-active',
     page === 'lounge' && 'lounge-active', page === 'browser' && 'browser-active',
     (page === 'discover' || page === 'token-summary') && 'discovery-active',
@@ -489,7 +489,7 @@ function AppShell() {
     </aside>
     <div className="content-shell">
       {page !== 'chat' && page !== 'downloads' && page !== 'lounge' && page !== 'browser'
-        && page !== 'token-summary' && page !== 'ssh' && page !== 'remote-desktop'
+        && page !== 'token-summary' && page !== 'files' && page !== 'ssh' && page !== 'remote-desktop'
         && <header className="desktop-topbar"><div>
         <span>{pageTitle}</span><strong>{pageDescriptions[page]}</strong></div>
         <div>{page === 'totp' && <TotpSyncSwitch enabled={totpManager.cloudSyncEnabled}
@@ -510,13 +510,14 @@ function AppShell() {
             acceptBrowserAnnotation={page === 'browser'}
             acceptDownload={page === 'downloads' && !desktopLayout}
             openAccounts={openAccounts}
-            active={page === 'chat' || page === 'ssh'} tokenSummary={page === 'token-summary'}
+            filesBack={page === 'files' ? () => dispatch(pageChanged('discover')) : undefined}
+            active={page === 'chat' || page === 'ssh' || page === 'files'} tokenSummary={page === 'token-summary'}
             sshDiscovery={page === 'ssh'} closeSshDiscovery={() => dispatch(pageChanged('discover'))}
             closeTokenSummary={() => dispatch(pageChanged('discover'))} />,
           accounts: otherPages.accounts, discover: discoveryPage, settings: otherPages.settings,
         }}>
         {isDiscoveryPage(page)
-          && !['downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser'].includes(page)
+          && !['files', 'downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser'].includes(page)
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>

@@ -1,4 +1,4 @@
-import { BarChart3, ChevronLeft, ChevronRight, Coffee, Download, Globe, Server, ShieldCheck, Terminal } from 'lucide-react';
+import { BarChart3, ChevronLeft, ChevronRight, Coffee, Download, FolderOpen, Globe, Server, ShieldCheck, Terminal } from 'lucide-react';
 import { discoveryEntries, type DiscoveryPage as DiscoveryDestination } from '../../../../shared/navigation/discovery';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { DownloadCountIcon } from '../../../../shared/downloads/DownloadCountIcon';
@@ -7,7 +7,7 @@ import { useDesktopLayout } from '../../../../shared/layout/useDesktopLayout';
 import './styles.css';
 
 const entryIcons = {
-  lounge: Coffee, browser: Globe, devices: Server, ssh: Terminal, totp: ShieldCheck,
+  files: FolderOpen, lounge: Coffee, browser: Globe, devices: Server, ssh: Terminal, totp: ShieldCheck,
   downloads: Download, 'token-summary': BarChart3,
 };
 
@@ -22,6 +22,7 @@ export function DiscoveryPage({ owner, loungeUnread = 0, onOpen }: {
     <header className="discovery-header"><h1 id="discovery-title">{t('client.discovery.title')}</h1></header>
     <div className="discovery-list">
       {discoveryEntries.filter(entry => entry.page !== 'port-mappings')
+        .filter(entry => entry.page !== 'files' || !desktop)
         .filter(entry => entry.page !== 'browser' || desktop).map(entry => {
         const Icon = entryIcons[entry.page];
         return <button key={entry.page} type="button" className={`discovery-row discovery-${entry.page}`}
