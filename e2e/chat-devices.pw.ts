@@ -53,7 +53,7 @@ for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) 
     await expect(names).toHaveText([workstation.name, laptop.name, 'Studio', 'Desktop', 'Build-PC', '备用电脑']);
     const viewport = sheet.locator('.adaptive-sheet-content');
     expect(await viewport.evaluate(el => el.scrollHeight <= el.clientHeight)).toBe(true);
-    for (const [presence, channel] of [['online', 0], ['offline', 1]] as const) {
+    for (const [presence, channel] of [['online', 1], ['offline', 0]] as const) {
       const status = sheet.locator(`[data-presence="${presence}"]`).first();
       const dot = await status.evaluate(el => {
         const style = getComputedStyle(el, '::before');
