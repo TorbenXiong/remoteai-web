@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "841958e7ccdfb626db88498800a8b701039e9872"
+    "revision": "69c17a4548a3713625e6e4c13fc6016c7ea5cdeb"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2239,7 +2239,7 @@
     "shared/companionPet/activity.ts": "25dfe4a859569449e411be20ed7c9cce4aa1afa653bd5531ba8a9329630fbb31",
     "shared/companionPet/PetPortrait.tsx": "49c6be90c8157516dc21c9874d23e77a4f6b4ac948d2d225860c55446deceb1b",
     "shared/companionPet/PetStatusBubble.tsx": "18bd0cc8384fda578f6109c9b1dc5973aad398b8d50255e93915a56214cf926a",
-    "shared/companionPet/PetUsageView.tsx": "9b5191a2726bb7ef10f13488e2d26e27298f741a15f99da5768bd55b2ce5421a",
+    "shared/companionPet/PetUsageView.tsx": "77b3d9e25c767fd6008d23b862e84ced77e9838242c37a9644448d1f32751105",
     "shared/companionPet/usePetUsage.ts": "b2afd1f0dea102541e9f9fbdf367aadbdf76035800285613dfe21e018ca94b3f",
     "shared/companionPet/PetMenu.tsx": "5f903553dee96f75eac646b3b494df4f167786ac404cfc640dcfe7f25b8eacbf",
     "shared/companionPet/usePetPosition.ts": "0677ccc3c6a196c4f56c3c63309dd7d2471e78a5b0d7e396166ff9fc839354f7",
@@ -2257,7 +2257,7 @@
     "shared/companionPet/useSkinImage.ts": "f2ccdf1b930b51082efaa2d2375d77da46e675410bcabc4aa1c2c54b7f98ea8d",
     "shared/companionPet/petPortrait.css": "727092064bccbaeb10db5641523a9e45d658b435add62ca96c2c8e6afd2b7e24",
     "shared/companionPet/petStatusBubble.css": "f8bdab7f446bd95f21603df92be795dd83cebc5f4c8825f2472646b5b0a98f3c",
-    "shared/companionPet/petUsageView.css": "038033d5e3b8d670764d611957605a04b170df0b64537407ef6fcc5697cd3fe6",
+    "shared/companionPet/petUsageView.css": "d056eae7f17880e1b7427296a791a46940c345ababf2108ee9f4e59c8a2e732d",
     "shared/companionPet/PetDisplaySettings.tsx": "dcd1fe6b9a4e0ff8c9bd194423959454ab93d6eb4eb8ead69305540c2828c439",
     "shared/companionPet/skinStorage.ts": "ac1fbed13e7ba1d20f5fa4eb01d934bde28cc1b6fffa9c76dd245676977770c6",
     "apps/desktop/src/api/quotaDisplay.ts": "80a9fc529f8316c094c414a81efe11c0d2827f2436fbdc56b49bccd4375a5f3a",
