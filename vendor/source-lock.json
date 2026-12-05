@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "627305026b3de67957ceca6a4653d968907a5a33"
+    "revision": "841958e7ccdfb626db88498800a8b701039e9872"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2228,7 +2228,7 @@
     "shared/browser/extensions/usePopupSize.ts": "b90bdd183e22ed7fa167172e3d7ac228bb36cb65f3ba46e1152bcef877722f7f",
     "shared/lounge/groupReads.less": "7a913f55a5c4fb11014fd8dc9358d2ca4b3660a162b3bcaffd1769a1aea2dff4",
     "shared/companionPet/usage.ts": "25068963b4af7815464b6c841476cac018d30cbdbd6df359b0383f581cb699e3",
-    "shared/companionPet/preferences.ts": "60778bede7dffce4eb63486012390d1bdd3c606bd772479b771aa8d4813310d4",
+    "shared/companionPet/preferences.ts": "dde9a9651347973b9553f62ed00f6de769c5c90abe69c7be74a0639e39279ce9",
     "shared/companionPet/CompanionPet.tsx": "240999ec1189fc0b041fdfe81a0c51982264793b7ad827dc1729df1e6071462e",
     "shared/companionPet/taskItems.ts": "cbf0ba71c58a0771246a0ccfabac554e9971f1590dd527be570d4245aaa969f6",
     "shared/companionPet/reply.ts": "026885fc2e15bc5eac81a40526259bf54a917a90965c63c76a6b8642dc54ee64",
@@ -2237,7 +2237,7 @@
     "shared/companionPet/CompanionPetSettings.tsx": "de7644c0648c18a825fdd6bf1537e2163cb3bfb6883c4eb60c2aa9bebf39a253",
     "shared/remote-chat/client/petUsage.ts": "b4f1905084e54077a89ac2a4e2060f1e661c1bb5f983b162401bb9c7e407335b",
     "shared/companionPet/activity.ts": "25dfe4a859569449e411be20ed7c9cce4aa1afa653bd5531ba8a9329630fbb31",
-    "shared/companionPet/PetPortrait.tsx": "5436e70c8a5347ab2537d1d786a71dc91c618ef10a3883553934d1b1de0719a2",
+    "shared/companionPet/PetPortrait.tsx": "49c6be90c8157516dc21c9874d23e77a4f6b4ac948d2d225860c55446deceb1b",
     "shared/companionPet/PetStatusBubble.tsx": "18bd0cc8384fda578f6109c9b1dc5973aad398b8d50255e93915a56214cf926a",
     "shared/companionPet/PetUsageView.tsx": "9b5191a2726bb7ef10f13488e2d26e27298f741a15f99da5768bd55b2ce5421a",
     "shared/companionPet/usePetUsage.ts": "b2afd1f0dea102541e9f9fbdf367aadbdf76035800285613dfe21e018ca94b3f",
@@ -2245,7 +2245,7 @@
     "shared/companionPet/usePetPosition.ts": "0677ccc3c6a196c4f56c3c63309dd7d2471e78a5b0d7e396166ff9fc839354f7",
     "shared/companionPet/companionPet.css": "0e3f085aed9761b1e8b9c075bde56d8a99ab681890760acc9e0bf577b1096632",
     "shared/companionPet/petDisplaySettings.css": "b7f96c1090f1ca3c89c37e00a2e7cadf483deacbcde385364ada1c2b4c8df03e",
-    "shared/companionPet/SkinSettings.tsx": "b6d0b844642778446f31c622b4604ef2702cb5c3ac9f48bec68a600bb7b9c45e",
+    "shared/companionPet/SkinSettings.tsx": "f8f0ecd0d800bf902d9da448af2268fc8d3ad37f6ef65257a80a2948f1a7ca3b",
     "apps/desktop/src/taskPet/replySource.ts": "c3468b377287e14dcf5eb3260db578f8e98c41f29a488b01d06c7579609ff564",
     "apps/desktop/src/taskPet/usageSource.ts": "bb4be5c87f995fb9ded65a93af43b5ba11d4624f2397b932931ef59a54c0c693",
     "apps/desktop/src/pages/codexGui/completedTurnSuggestion.ts": "82231391276777f2115e6ca3ae4c658278f1f02567e23c6251103d9243dcc854",
@@ -2312,6 +2312,9 @@
     "shared/remote-chat/views/projectBranch.less": "ab94ebc1ef6ba5a0cd89c35ca129a76701946cd49ccf49b11230ff577adecc25",
     "shared/project-explorer/useMobileFiles.ts": "ad66eef9c3f91cbe3f7d6bf7949e86c80f7981dd9f989bef939004fb314e763e",
     "shared/project-explorer/useMobileFileActions.ts": "81fa46a1896c6f9d321f01b35a92ba9d08a9e27c5729f0b1a7bf9e2857bb51e2",
-    "shared/project-explorer/useMobileFilePreview.ts": "8aa9773f0925f2c75dfc681c3ae09e8c758f301094d030e6cf86151891e158dd"
+    "shared/project-explorer/useMobileFilePreview.ts": "8aa9773f0925f2c75dfc681c3ae09e8c758f301094d030e6cf86151891e158dd",
+    "shared/companionPet/assets/claude/claude.webp": "b63242836a6ed9c9af89861da2f6ebbef4df382c048ff1fcdb4b4060b57ad81d",
+    "shared/companionPet/assets/claude/LICENSE.txt": "1925ba0f9669222018d3c136403e7d2731d14163aaf6158b9e2ad5d538bb0073",
+    "shared/companionPet/assets/claude/pet.json": "23552651418f9509d769186b3547c451e2849c38b4bd26cc96b749577e530ffa"
   }
 }
