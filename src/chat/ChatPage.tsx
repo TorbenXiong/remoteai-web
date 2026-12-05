@@ -158,9 +158,12 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   useDownloadConnection({ session, deviceId: device?.deviceId ?? '', deviceName: device?.name ?? '',
     controller: chat.controller, enabled: selected || desktop, selected });
   return <TerminalWorkspaceProvider panel={terminal}>
-    {props.filesBack && <FilesPage device={device} devices={props.devices} chooseDevice={props.chooseDevice}
-      client={chat.controller.guiTools.projectBrowser} onReferenced={() => dispatch(pageChanged('chat'))}
-      ready={!!device?.online && chat.state.ready} load={chat.controller.loadProjectDirectories} onBack={props.filesBack} />}
+    <RetainedView active={!!props.filesBack}>
+      <FilesPage device={device} devices={props.devices} chooseDevice={props.chooseDevice}
+        client={chat.controller.guiTools.projectBrowser} onReferenced={() => dispatch(pageChanged('chat'))}
+        ready={!!device?.online && chat.state.ready} load={chat.controller.loadProjectDirectories}
+        onBack={() => props.filesBack?.()} />
+    </RetainedView>
     {!desktop && props.sshDiscovery && <SshPage client={chat.controller.guiTools.terminal} connected={chat.state.ready}
       deviceName={device?.name} devices={props.devices} chooseDevice={props.chooseDevice}
       onBack={props.closeSshDiscovery!} />}

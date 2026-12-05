@@ -1,16 +1,19 @@
 import { useEffect } from 'react';
-import { Check, ChevronDown, ChevronLeft, Ellipsis, Eye, File, FolderClosed, HardDrive,
-  Monitor, RotateCw, Search, SlidersHorizontal } from 'lucide-react';
+import { useViewActive } from '../../../../shared/RetainedView';
+import { Check, ChevronDown, ChevronLeft, Ellipsis, Eye, File, FileText, Film, FolderClosed, HardDrive,
+  House, Image, Monitor, RotateCw, Search, SlidersHorizontal } from 'lucide-react';
 import { displayError, displayText, getLocale, t, useLanguage } from '../../../../shared/localization/browserClient';
 import { ChatDevices } from '../../../../shared/remote-chat/views/ChatDevices';
 import { textKey, type ExplorerEntry } from '../../../../shared/project-explorer/model';
-import { fileCaption, fileDetails, fileOptionGroups, splitVolume, useMobileFiles }
+import { fileCaption, fileDetails, fileOptionGroups, mobileFileShortcuts, splitVolume, useMobileFiles }
   from '../../../../shared/project-explorer/useMobileFiles';
 import type { DiscoveryFilesProps } from '../../../../shared/project-explorer/useMobileFileActions';
 import { useTreeGesture } from '../../../../shared/project-browser/useTreeGesture';
 import { FileEntryActions, useEntryActions } from './FileEntryActions';
 import type { RemoteDevice } from '../types';
 import './files.less';
+
+const shortcutIcons = { home: House, desktop: Monitor, documents: FileText, pictures: Image, videos: Film };
 
 function FileRow({ entry, root, open, menu }: {
   entry: ExplorerEntry; root: boolean; open: () => void; menu: () => void;
@@ -29,6 +32,7 @@ function FileRow({ entry, root, open, menu }: {
 
 export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
   useLanguage();
+  const active = useViewActive();
   const browser = useMobileFiles(props);
   const actions = useEntryActions(browser, props);
   const locale = getLocale();
@@ -38,6 +42,7 @@ export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
     : browser.directory ? t(textKey('up')) : t('client.discovery.back');
   const [volume, tail] = splitVolume(browser.directory);
   useEffect(() => {
+    if (!active) return;
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || browser.panel === 'devices') return;
       event.preventDefault();
@@ -47,10 +52,10 @@ export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
     };
     document.addEventListener('keydown', escape);
     return () => document.removeEventListener('keydown', escape);
-  }, [browser.back, browser.panel, actions]);
+  }, [active, browser.back, browser.panel, actions]);
   const selected = browser.file ?? (browser.directory ? { name: browser.directory,
     path: browser.directory, directory: true } : undefined);
-  return <section className="mobile-files" aria-label={title}>
+  return <section className="mobile-files" hidden={!active} aria-label={title}>
     <header>
       <button className="files-computer" aria-label={computer} onClick={() => browser.setPanel('devices')}>
         <Monitor size={17} /><span>{props.device?.name || computer}</span><ChevronDown size={14} />
@@ -67,6 +72,13 @@ export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
           <SlidersHorizontal size={20} /></button>
       </>}</div>
     </header>
+    <div className="files-shortcuts">
+      {mobileFileShortcuts.map(({ key, label }) => {
+        const Icon = shortcutIcons[key];
+        return <button key={key} type="button" aria-label={t(label)} disabled={!props.ready || !browser.shortcuts?.[key]}
+          onClick={() => browser.openShortcut(key)}><Icon size={21} aria-hidden="true" /></button>;
+      })}
+    </div>
     <div className="files-location">
       <button aria-label={backLabel} onClick={browser.back}><ChevronLeft size={21} /></button>
       <span className="files-path" aria-label={browser.directory || t(textKey('computer'))} title={browser.directory}>
@@ -104,7 +116,7 @@ export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
         })}</div>)}
       </div>
     </div>}
-    {browser.panel === 'devices' && <ChatDevices devices={props.devices} onClose={browser.closePanel}
+    {active && browser.panel === 'devices' && <ChatDevices devices={props.devices} onClose={browser.closePanel}
       choose={id => { browser.closePanel(); props.chooseDevice(id); }} />}
   </section>;
 }

@@ -1,6 +1,7 @@
 @import "../../../../shared/chat/threadScrollbar.less";
 
 .mobile-files {
+  &[hidden] { display: none; }
   --files-muted: var(--app-muted, #68746f);
   position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0;
   height: 100%; color: var(--app-ink, #202623); background: var(--app-surface, white);
@@ -15,7 +16,9 @@
     min-height: 44px; padding: 0; font-size: 14px; }
   .files-computer span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .files-tools { grid-column: 3; display: flex; justify-content: end; }
-  .files-tools button, .files-location button { display: grid; place-items: center; padding: 0; width: 40px;
+  .files-shortcuts { display: flex; justify-content: space-between; padding-inline: 4px; }
+  .files-tools button, .files-location button, .files-shortcuts button { display: grid; place-items: center;
+    padding: 0; width: 40px;
     min-height: 44px; flex-shrink: 0; }
   .files-location { display: flex; align-items: center; padding-inline: 4px; gap: 2px;
     background: var(--app-canvas, #f4f5f4); color: var(--files-muted); }

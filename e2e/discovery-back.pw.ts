@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { computers, provideComputers } from './chat-device-fixture';
 import { connect, fixtureUrl, login, navigate, screenshot } from './chat-helpers';
+import { demoFileShortcuts } from '../../desktop/e2e/demo-project-directories';
 
 test('a folder long press survives touch release and offers the same actions as a right click', async ({ page, request }) => {
   await request.post(fixtureUrl + '/test/reset');
   await provideComputers(page, computers);
   await login(page); await connect(page); await navigate(page, '发现');
   await page.getByRole('button', { name: '文件浏览', exact: true }).click();
-  const files = page.locator('.mobile-files');
+  const files = page.getByRole('region', { name: '文件浏览' });
   await files.locator('.files-entry').first().click();
   const folder = files.locator('.files-entry').first();
   await expect(folder.locator('.folder')).toBeVisible();
@@ -33,7 +34,7 @@ test('Discover keeps the volume and the end of a long folder path visible', asyn
   await provideComputers(page, computers);
   await login(page); await connect(page); await navigate(page, '发现');
   await page.getByRole('button', { name: '文件浏览', exact: true }).click();
-  const files = page.locator('.mobile-files');
+  const files = page.getByRole('region', { name: '文件浏览' });
   await expect(files.getByRole('heading', { name: '文件浏览' })).toHaveCount(0);
   const open = (name: string) => files.locator('.files-entry').filter({ hasText: name }).click();
   await files.getByRole('button', { name: '选择电脑' }).click();
@@ -59,6 +60,81 @@ test('Discover keeps the volume and the end of a long folder path visible', asyn
 });
 
 for (const mode of ['light', 'dark'] as const) {
+  test(`mobile file shortcuts open host folders in ${mode} mode`, async ({ page, request }, info) => {
+    await request.post(`${fixtureUrl}/test/reset`);
+    await provideComputers(page, computers);
+    await login(page); await connect(page);
+    await page.evaluate(theme => window.dispatchEvent(new StorageEvent('storage', {
+      key: 'codex-switch.web.theme.v1', newValue: theme,
+    })), mode);
+    await navigate(page, '发现');
+    await page.getByRole('button', { name: '文件浏览', exact: true }).click();
+    const files = page.getByRole('region', { name: '文件浏览' });
+    const row = files.locator('.files-shortcuts');
+    const buttons = row.getByRole('button');
+    const labels = ['主目录', '桌面', '文档', '图片', '视频'];
+    await expect(buttons).toHaveText(['', '', '', '', '']);
+    await expect(row).toHaveCSS('justify-content', 'space-between');
+    await expect(buttons.last()).toBeEnabled();
+    await screenshot(page, info, `web-${mode}-shortcut-row`);
+    for (const [index, path] of Object.values(demoFileShortcuts).entries()) {
+      await expect(buttons.nth(index)).toHaveAccessibleName(labels[index]);
+      await buttons.nth(index).click();
+      await expect(files.locator('.files-path')).toHaveText(path);
+      await expect(files.locator('.files-status')).toHaveText('此文件夹为空');
+    }
+    await screenshot(page, info, `web-${mode}-videos-folder`);
+    await buttons.last().click();
+    await files.getByRole('button', { name: '向上一级' }).click();
+    await expect(files.locator('.files-path')).toHaveText(demoFileShortcuts.pictures);
+    await navigate(page, '发现');
+    await page.getByRole('button', { name: '文件浏览', exact: true }).click();
+    await expect(files.locator('.files-path')).toHaveText(demoFileShortcuts.pictures);
+    await files.getByRole('button', { name: '选择电脑' }).click();
+    await page.getByRole('button', { name: '另一台电脑 在线' }).click();
+    await expect(row.getByRole('button', { name: '文档' })).toBeEnabled();
+    await expect(row.getByRole('button', { name: '图片' })).toBeDisabled();
+    await expect(row.getByRole('button', { name: '视频' })).toBeDisabled();
+  });
+
+  test(`mobile files keep the folder and search across tab changes in ${mode} mode`, async ({ page, request }, info) => {
+    await request.post(`${fixtureUrl}/test/reset`);
+    await provideComputers(page, computers);
+    await login(page); await connect(page);
+    await page.evaluate(theme => window.dispatchEvent(new StorageEvent('storage', {
+      key: 'codex-switch.web.theme.v1', newValue: theme,
+    })), mode);
+    await navigate(page, '发现');
+    const entry = page.getByRole('button', { name: '文件浏览', exact: true });
+    const files = page.getByRole('region', { name: '文件浏览' });
+    await entry.click();
+    const open = (name: string) => files.locator('.files-entry').filter({ hasText: name }).click();
+    await open('F:'); await open('projects');
+    await files.getByRole('button', { name: '排序' }).click();
+    await files.getByRole('button', { name: '平铺', exact: true }).click();
+    await files.getByRole('button', { name: '在当前文件夹中搜索' }).click();
+    await files.getByRole('searchbox').fill('用于验证');
+
+    for (const tab of ['设置', '发现']) {
+      await navigate(page, tab);
+      await expect(files).toBeHidden();
+      // Escape on another page must leave the retained search alone.
+      await page.keyboard.press('Escape');
+      if (tab !== '发现') await navigate(page, '发现');
+      await expect(entry).toBeVisible();
+      if (tab === '发现') await screenshot(page, info, `web-${mode}-discover-list`);
+      await entry.click();
+      await expect(files.locator('.files-path')).toHaveText('F:/projects');
+      await expect(files.getByRole('searchbox')).toHaveValue('用于验证');
+      await expect(files.locator('.tiles .files-entry')).toHaveCount(1);
+    }
+    await screenshot(page, info, `web-${mode}-restored-files`);
+    await page.keyboard.press('Escape');
+    await expect(files.getByRole('searchbox')).toBeHidden();
+    await files.getByRole('button', { name: '向上一级' }).click();
+    await expect(files.locator('.files-path')).toHaveText('F:/');
+  });
+
   test(`mobile Discover entries return and reopen in ${mode} mode`, async ({ page, request }, info) => {
     await request.post(`${fixtureUrl}/test/reset`);
     await page.route('**/sync/ssh-profiles**', route => route.fulfill({ json: [] }));
