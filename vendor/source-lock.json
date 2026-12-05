@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "69c17a4548a3713625e6e4c13fc6016c7ea5cdeb"
+    "revision": "312fdea48b7f18d288b382f1395d0e3e9923ab5e"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2257,7 +2257,7 @@
     "shared/companionPet/useSkinImage.ts": "f2ccdf1b930b51082efaa2d2375d77da46e675410bcabc4aa1c2c54b7f98ea8d",
     "shared/companionPet/petPortrait.css": "727092064bccbaeb10db5641523a9e45d658b435add62ca96c2c8e6afd2b7e24",
     "shared/companionPet/petStatusBubble.css": "f8bdab7f446bd95f21603df92be795dd83cebc5f4c8825f2472646b5b0a98f3c",
-    "shared/companionPet/petUsageView.css": "d056eae7f17880e1b7427296a791a46940c345ababf2108ee9f4e59c8a2e732d",
+    "shared/companionPet/petUsageView.css": "6b995b4a67ee64e9e575b4afa8f1af9881fa39afe35eaac5bbc78aeae0d44881",
     "shared/companionPet/PetDisplaySettings.tsx": "dcd1fe6b9a4e0ff8c9bd194423959454ab93d6eb4eb8ead69305540c2828c439",
     "shared/companionPet/skinStorage.ts": "ac1fbed13e7ba1d20f5fa4eb01d934bde28cc1b6fffa9c76dd245676977770c6",
     "apps/desktop/src/api/quotaDisplay.ts": "80a9fc529f8316c094c414a81efe11c0d2827f2436fbdc56b49bccd4375a5f3a",
