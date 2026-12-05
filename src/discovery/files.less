@@ -1,6 +1,7 @@
 @import "../../../../shared/chat/threadScrollbar.less";
 
 .mobile-files {
+  &[hidden] { display: none; }
   --files-muted: var(--app-muted, #68746f);
   position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0;
   height: 100%; color: var(--app-ink, #202623); background: var(--app-surface, white);

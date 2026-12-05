@@ -7,7 +7,7 @@ test('a folder long press survives touch release and offers the same actions as 
   await provideComputers(page, computers);
   await login(page); await connect(page); await navigate(page, '发现');
   await page.getByRole('button', { name: '文件浏览', exact: true }).click();
-  const files = page.locator('.mobile-files');
+  const files = page.getByRole('region', { name: '文件浏览' });
   await files.locator('.files-entry').first().click();
   const folder = files.locator('.files-entry').first();
   await expect(folder.locator('.folder')).toBeVisible();
@@ -33,7 +33,7 @@ test('Discover keeps the volume and the end of a long folder path visible', asyn
   await provideComputers(page, computers);
   await login(page); await connect(page); await navigate(page, '发现');
   await page.getByRole('button', { name: '文件浏览', exact: true }).click();
-  const files = page.locator('.mobile-files');
+  const files = page.getByRole('region', { name: '文件浏览' });
   await expect(files.getByRole('heading', { name: '文件浏览' })).toHaveCount(0);
   const open = (name: string) => files.locator('.files-entry').filter({ hasText: name }).click();
   await files.getByRole('button', { name: '选择电脑' }).click();
@@ -59,6 +59,44 @@ test('Discover keeps the volume and the end of a long folder path visible', asyn
 });
 
 for (const mode of ['light', 'dark'] as const) {
+  test(`mobile files keep the folder and search across tab changes in ${mode} mode`, async ({ page, request }, info) => {
+    await request.post(`${fixtureUrl}/test/reset`);
+    await provideComputers(page, computers);
+    await login(page); await connect(page);
+    await page.evaluate(theme => window.dispatchEvent(new StorageEvent('storage', {
+      key: 'codex-switch.web.theme.v1', newValue: theme,
+    })), mode);
+    await navigate(page, '发现');
+    const entry = page.getByRole('button', { name: '文件浏览', exact: true });
+    const files = page.getByRole('region', { name: '文件浏览' });
+    await entry.click();
+    const open = (name: string) => files.locator('.files-entry').filter({ hasText: name }).click();
+    await open('F:'); await open('projects');
+    await files.getByRole('button', { name: '排序' }).click();
+    await files.getByRole('button', { name: '平铺', exact: true }).click();
+    await files.getByRole('button', { name: '在当前文件夹中搜索' }).click();
+    await files.getByRole('searchbox').fill('用于验证');
+
+    for (const tab of ['设置', '发现']) {
+      await navigate(page, tab);
+      await expect(files).toBeHidden();
+      // Escape on another page must leave the retained search alone.
+      await page.keyboard.press('Escape');
+      if (tab !== '发现') await navigate(page, '发现');
+      await expect(entry).toBeVisible();
+      if (tab === '发现') await screenshot(page, info, `web-${mode}-discover-list`);
+      await entry.click();
+      await expect(files.locator('.files-path')).toHaveText('F:/projects');
+      await expect(files.getByRole('searchbox')).toHaveValue('用于验证');
+      await expect(files.locator('.tiles .files-entry')).toHaveCount(1);
+    }
+    await screenshot(page, info, `web-${mode}-restored-files`);
+    await page.keyboard.press('Escape');
+    await expect(files.getByRole('searchbox')).toBeHidden();
+    await files.getByRole('button', { name: '向上一级' }).click();
+    await expect(files.locator('.files-path')).toHaveText('F:/');
+  });
+
   test(`mobile Discover entries return and reopen in ${mode} mode`, async ({ page, request }, info) => {
     await request.post(`${fixtureUrl}/test/reset`);
     await page.route('**/sync/ssh-profiles**', route => route.fulfill({ json: [] }));
