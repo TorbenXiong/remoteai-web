@@ -2,8 +2,8 @@
   "repository": "https://github.com/piperhex/remoteai",
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
-    "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "2401bc7fa24a075ec676e3c94ce399d997ad2a4f"
+    "repository": "https://github.com/TorbenXiong/remoteai-shared",
+    "revision": "97cb01450baf4e382764a3ef4552cc0707095c79"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2239,7 +2239,7 @@
     "shared/companionPet/activity.ts": "25dfe4a859569449e411be20ed7c9cce4aa1afa653bd5531ba8a9329630fbb31",
     "shared/companionPet/PetPortrait.tsx": "5436e70c8a5347ab2537d1d786a71dc91c618ef10a3883553934d1b1de0719a2",
     "shared/companionPet/PetStatusBubble.tsx": "18bd0cc8384fda578f6109c9b1dc5973aad398b8d50255e93915a56214cf926a",
-    "shared/companionPet/PetUsageView.tsx": "55de2b94f4fad3b369a604c7a943dd8ef40658447f7f07585c162f3057df9950",
+    "shared/companionPet/PetUsageView.tsx": "23138138b5edc204bcfb9de6a0f34a705ac829e1541f9275b0acb4a7998279b5",
     "shared/companionPet/usePetUsage.ts": "b2afd1f0dea102541e9f9fbdf367aadbdf76035800285613dfe21e018ca94b3f",
     "shared/companionPet/PetMenu.tsx": "5f903553dee96f75eac646b3b494df4f167786ac404cfc640dcfe7f25b8eacbf",
     "shared/companionPet/usePetPosition.ts": "0677ccc3c6a196c4f56c3c63309dd7d2471e78a5b0d7e396166ff9fc839354f7",
@@ -2257,7 +2257,7 @@
     "shared/companionPet/useSkinImage.ts": "f2ccdf1b930b51082efaa2d2375d77da46e675410bcabc4aa1c2c54b7f98ea8d",
     "shared/companionPet/petPortrait.css": "727092064bccbaeb10db5641523a9e45d658b435add62ca96c2c8e6afd2b7e24",
     "shared/companionPet/petStatusBubble.css": "f8bdab7f446bd95f21603df92be795dd83cebc5f4c8825f2472646b5b0a98f3c",
-    "shared/companionPet/petUsageView.css": "72f3e7a61655b1dd93bf28a015b58efe307e2756c192a279fec2546d3e6788db",
+    "shared/companionPet/petUsageView.css": "37fd10cef35c533eef2a05eebf7661e87afc3df6c594c364ad6907d0f33c5e22",
     "shared/companionPet/PetDisplaySettings.tsx": "dcd1fe6b9a4e0ff8c9bd194423959454ab93d6eb4eb8ead69305540c2828c439",
     "shared/companionPet/skinStorage.ts": "ac1fbed13e7ba1d20f5fa4eb01d934bde28cc1b6fffa9c76dd245676977770c6",
     "apps/desktop/src/api/quotaDisplay.ts": "80a9fc529f8316c094c414a81efe11c0d2827f2436fbdc56b49bccd4375a5f3a",
