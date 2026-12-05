@@ -3,7 +3,7 @@
   "revision": "1c1113ff4b895131d8de7bddb804b9f4bb723648",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "312fdea48b7f18d288b382f1395d0e3e9923ab5e"
+    "revision": "219817e7d4875a6f95689ac6e0c6699398e30fc6"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2313,8 +2313,8 @@
     "shared/project-explorer/useMobileFiles.ts": "ad66eef9c3f91cbe3f7d6bf7949e86c80f7981dd9f989bef939004fb314e763e",
     "shared/project-explorer/useMobileFileActions.ts": "81fa46a1896c6f9d321f01b35a92ba9d08a9e27c5729f0b1a7bf9e2857bb51e2",
     "shared/project-explorer/useMobileFilePreview.ts": "8aa9773f0925f2c75dfc681c3ae09e8c758f301094d030e6cf86151891e158dd",
-    "shared/companionPet/assets/claude/claude.webp": "b63242836a6ed9c9af89861da2f6ebbef4df382c048ff1fcdb4b4060b57ad81d",
-    "shared/companionPet/assets/claude/LICENSE.txt": "1925ba0f9669222018d3c136403e7d2731d14163aaf6158b9e2ad5d538bb0073",
+    "shared/companionPet/assets/claude/claude.webp": "eeedd1e2f9cd7e9d2f996508c360d680b76e48856c05ade9d7b3ff1386e80f16",
+    "shared/companionPet/assets/claude/LICENSE.txt": "4fb9165d73810289569a03dbd4be4b26998f3a707e787d9e0434d344cb681f74",
     "shared/companionPet/assets/claude/pet.json": "23552651418f9509d769186b3547c451e2849c38b4bd26cc96b749577e530ffa"
   }
 }
