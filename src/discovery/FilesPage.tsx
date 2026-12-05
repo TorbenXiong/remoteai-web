@@ -1,17 +1,19 @@
 import { useEffect } from 'react';
 import { useViewActive } from '../../../../shared/RetainedView';
-import { Check, ChevronDown, ChevronLeft, Ellipsis, Eye, File, FolderClosed, HardDrive,
-  Monitor, RotateCw, Search, SlidersHorizontal } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, Ellipsis, Eye, File, FileText, Film, FolderClosed, HardDrive,
+  House, Image, Monitor, RotateCw, Search, SlidersHorizontal } from 'lucide-react';
 import { displayError, displayText, getLocale, t, useLanguage } from '../../../../shared/localization/browserClient';
 import { ChatDevices } from '../../../../shared/remote-chat/views/ChatDevices';
 import { textKey, type ExplorerEntry } from '../../../../shared/project-explorer/model';
-import { fileCaption, fileDetails, fileOptionGroups, splitVolume, useMobileFiles }
+import { fileCaption, fileDetails, fileOptionGroups, mobileFileShortcuts, splitVolume, useMobileFiles }
   from '../../../../shared/project-explorer/useMobileFiles';
 import type { DiscoveryFilesProps } from '../../../../shared/project-explorer/useMobileFileActions';
 import { useTreeGesture } from '../../../../shared/project-browser/useTreeGesture';
 import { FileEntryActions, useEntryActions } from './FileEntryActions';
 import type { RemoteDevice } from '../types';
 import './files.less';
+
+const shortcutIcons = { home: House, desktop: Monitor, documents: FileText, pictures: Image, videos: Film };
 
 function FileRow({ entry, root, open, menu }: {
   entry: ExplorerEntry; root: boolean; open: () => void; menu: () => void;
@@ -70,6 +72,13 @@ export function FilesPage(props: DiscoveryFilesProps<RemoteDevice>) {
           <SlidersHorizontal size={20} /></button>
       </>}</div>
     </header>
+    <div className="files-shortcuts">
+      {mobileFileShortcuts.map(({ key, label }) => {
+        const Icon = shortcutIcons[key];
+        return <button key={key} type="button" aria-label={t(label)} disabled={!props.ready || !browser.shortcuts?.[key]}
+          onClick={() => browser.openShortcut(key)}><Icon size={21} aria-hidden="true" /></button>;
+      })}
+    </div>
     <div className="files-location">
       <button aria-label={backLabel} onClick={browser.back}><ChevronLeft size={21} /></button>
       <span className="files-path" aria-label={browser.directory || t(textKey('computer'))} title={browser.directory}>
