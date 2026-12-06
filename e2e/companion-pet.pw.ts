@@ -231,6 +231,8 @@ test('pet usage follows the selected computer, refreshes independently and stops
   await expect.poll(fontSize).toBeCloseTo(defaultSize * 24 / 14);
   await expectDeviceName(page, '我的工作电脑');
   expect(await details.evaluate(panel => panel.scrollHeight - panel.clientHeight)).toBeLessThanOrEqual(1);
+  expect(await tray.locator('.companion-pet-usage-metric strong').evaluateAll(nodes =>
+    nodes.every(node => node.scrollWidth <= node.clientWidth))).toBe(true);
   await screenshot(page, info, 'web-desktop-pet-usage-details-large');
   await page.evaluate(() => {
     localStorage.removeItem('codex-switch:global-font-size');
