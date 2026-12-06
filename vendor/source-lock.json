@@ -1,20 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "08b602b24c8c37a6f77aea3c8f4269c4ac984c12",
+  "revision": "7f8b2b96ba8d8f168dc3535ea93ae7e2e5ad73c7",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "1e42d3ba78116d3e075d96aa88d227ea89122281"
-  },
-  "retainedTestSources": {
-    "repository": "https://github.com/piperhex/remoteai",
-    "revision": "9ff9eade052bb4120da5b9d1f16b4ce021a17983",
-    "paths": [
-      "apps/desktop/e2e/"
-    ]
+    "revision": "16f2da404235dc3de7b4d9cae897404f1b13d8a7"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "ee6e2653d6cbd554e1520252e7d0e9804cc6d9ca"
+    "revision": "93d4ec54943b876e9305d7db1a099388045ca52f"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.70/remoteai-i18n-0.1.70.tgz",
   "files": {
@@ -97,7 +90,7 @@
     "shared/testing/SyncDownloadHarness.tsx": "d3058dd530a1ea628d572d6e3ae43ebb4a81d6849618ca94d1a60674cde8337a",
     "apps/desktop/e2e/deferred-tool-details-harness.tsx": "e194e9ed359720797d770632613e7fd1ac54405903cdeea4be81cc593554f476",
     "apps/desktop/e2e/remote-dictation-harness.html": "eb6b69d76a31929e21217b41500815e2c6e281806f4d93cd6a16bc96c2fa720e",
-    "apps/desktop/e2e/diff-cache-harness.tsx": "595da911fc80480a6486dd76f070129386f7b92fd7457c83f5d2987a8f518255",
+    "apps/desktop/e2e/diff-cache-harness.tsx": "7c4238a9bc224f410849c4b652a7bb6710945acd158e7a5623a168b02f528e6e",
     "shared/terminal/sshProfiles.ts": "d51e7b61af87973de7ddada79d6bc2e5e7ee1fc004b690ae6088b303973bd3ee",
     "shared/terminal/sshCredentials.ts": "0237763e11563418bbbbc1a2f06165c47cba99adbc235739e853309711f12ee0",
     "shared/downloads/manager.ts": "716e3863b66ae3db124518867c989101daa64ec08d6732b7addd69095ec174ca",
@@ -358,7 +351,7 @@
     "shared/chat/useCommittedCallback.ts": "3a7c27f5637c3b57ad801dcbe1835fb11c1b9e02abd942867467934ab6349e83",
     "shared/remote-chat/client/messageProps.ts": "87c52cd3799c92dcb6833c9f958050cda8771fdde007fb482ecfc1743ece83dd",
     "shared/chat/useConversationEntries.ts": "7dda02766e75d2113797c4216d119c7ae457c654b3a048435c42f29cff29e7dd",
-    "shared/chat/turnPresentation.ts": "0861db2d7ce7dc60e67528b70e58bee8cb624e10cd613bb78df4ab4a9a598a34",
+    "shared/chat/turnPresentation.ts": "3c66177d4f28db759e1261db69f396bc487c87abed30c0bedfa6215bb1b1ff7e",
     "shared/chat/activityTimeline.ts": "abddf5fffc66aa0e4ec700a8f233575d3556719f48b69e08d222efd9a198f507",
     "shared/chat/timelineSpacing.ts": "2fcf7bdbe6c83ab547ab7a3453523b2fde2be96fd122aa3d75d97f515ec0acb3",
     "shared/remote-chat/views/ChatActivity.tsx": "aa8594e7ba0d0823201f9423f8969de5b873d8de13cfd249fb68725480e8bb76",
@@ -368,7 +361,7 @@
     "shared/remote-chat/views/useHistoryScroll.ts": "51822a9eade258402eabfdb8a3a8c21e005e982a7e87f90518f428740a8fe241",
     "shared/remote-chat/views/ChatMessage.tsx": "82fd0995f88fe700f034b87e90f2f25ca496247b82cdb952bdee9111ff96d3c6",
     "shared/remote-chat/views/ChatTurnDetails.tsx": "c2ab95b7271d8eb79ea93dbf64f3a016c2a309a0f1b0d1b7b262014de8195a42",
-    "shared/remote-chat/views/ChatTurnSummary.tsx": "be4460bcd2cf995c3dd78000a7aea3a3d5f2e353a39a1dd7c3e1bd76f604e8cf",
+    "shared/remote-chat/views/ChatTurnSummary.tsx": "93142ef7de79780b1a22ca24292c7ef2ac15438b5736f43552e9cf839ddc90a3",
     "shared/remote-chat/views/useHistoryDrawers.tsx": "fbfdc6340d6599d512c95696bf69e161eac6e4a2171ef8763601123764840948",
     "shared/remote-chat/views/ChatTurnTiming.tsx": "a771234e736933ae2c3f7441ff4dfa18e50527044b92ab0de79b3d4c6814b88d",
     "shared/remote-chat/views/ChatSelectionQuote.tsx": "43d23260e22428e912c3dc77c0fe958f2cb8a10a5d0282d01295677af389c572",
@@ -501,7 +494,7 @@
     "apps/desktop/src/remoteChat/operations.ts": "1939625fc28be9c0aeea15470b9544e06d0cc3ff570eb3fdee13bd2579edd9a0",
     "apps/desktop/e2e/remote-dictation-harness.tsx": "ca6aced55c9ea5efc10a8b00af4f4e5d3d92a0487b2a783569c6c847b26d7a60",
     "apps/desktop/src/pages/codexGui/DiffView.tsx": "bd684ca24e30ba01dbb3d60782120a3d7110150dc4b0c0da1e7fbf19cfee9814",
-    "apps/desktop/src/pages/codexGui/RunningChangesSummary.tsx": "a873a1ef9e96dd8d3163a4b37cd200b54c2cb6942de3fdd28107d1acac7e707c",
+    "apps/desktop/src/pages/codexGui/RunningChangesSummary.tsx": "44ae6034c53f620695f8166d074063b786486ea01ae20b62f8fc0e42cc2b2c86",
     "shared/terminal/sshX11.ts": "9dd083aaa305c748d26594a6cc501c2e03e64bc7b8edf35d4db6496ebbb3e028",
     "shared/terminal/sshConnectionValues.ts": "27044e01ef67c9c749e6359ed4f0302b551ef63a8423039dac282ae80a4fab81",
     "shared/downloads/openDownload.ts": "644ae86729513f161b373d6d39eca9552c1831092e4f89050bda39c1b0f72458",
@@ -999,7 +992,7 @@
     "shared/chat/SentMessageAttachments.tsx": "71e40017d2af3b000aa001c0cfd42014194c70ac78679e04d8a7c84921a75df9",
     "shared/remote-chat/views/ChatDiff.tsx": "04d98d3edc9a76aa5ed2ada373564314125ed26af6c7fe1de8430ee6659040e9",
     "shared/task-review/views/TaskReviewPanel.tsx": "65b003b7bd36dbd08da63fe076af4af7717707eeadf642f4874f4cb71face3fa",
-    "shared/remote-chat/views/ChatTurnFiles.tsx": "c7f4b71fccbd640bcf8adc785b0e534e25e09034cd93bc39d8f697c4f7fc520f",
+    "shared/remote-chat/views/ChatTurnFiles.tsx": "dd76705b12613914b04fd14c377c9b6611627722f719424cca8b7a97bc10e008",
     "shared/remote-chat/views/ChatRetryButton.tsx": "125a34764aa58ded6e11ee1a5f4aca009d02f888f32f8d6741e337b5ba01bb85",
     "shared/chat/imageGallerySources.ts": "f22b2bae0f876381ad61f87caab9bec420211cbb23b08d9aa49f5ad1529d25a2",
     "shared/remote-chat/client/useProcessingSeconds.ts": "6be5e52d4fdd802bfa00a04ca0ba1ec847366bf0f9099332781c37a3129d94bf",
@@ -1472,7 +1465,7 @@
     "shared/remote-chat/views/messageReferences.css": "61f02bc6fb2e51dcb6f67c99a83724f2bb731b38155b036de707ddaa25ee9179",
     "shared/chat/messageAttachments.css": "86a96352bae313e6dbe76c09b029d72dbaaa0f65a7111d7fde3295f9cb385997",
     "shared/chat/AttachmentDetails.tsx": "478aaf7aabbeafd83cec1cd8d192e24f637f22d15ea2147cab0ae2f90bbbcf0a",
-    "shared/remote-chat/views/ChatFilesSummary.tsx": "85e02296ba6487c6da4648be39803061efa38b458156b219b9f6016327dcd0c0",
+    "shared/remote-chat/views/ChatFilesSummary.tsx": "3cddeb35a66cdc4290a85874078fb84e0d8f175ad9a4f45e713918c22ca84681",
     "shared/remote-chat/useTaskReview.ts": "6281b761e76ae27a2f01371e13888b748c5a45e4a850a1d970026dbcf5ea3f5f",
     "shared/task-review/views/TaskReviewChecks.tsx": "3beb7103656cf5fa8e165709d874c7f17ec74e2ab9ebe0f0d8089a944bef783e",
     "shared/task-review/views/TaskReviewDelivery.tsx": "ce10aae33c390fbbf06b0fb0672b71565feaf532d4cafb9f6b2b533ae3197076",
@@ -2304,7 +2297,7 @@
     "shared/browser/tabWindows/useTabWindowOrigins.ts": "21672f878699a97e3d6ce8573ccacc2950e3e1de1300f82453717bc76ffc1d34",
     "shared/conversation/useRetrySeconds.ts": "6e39fd546e186251910cafcec3298b04245178646ab446bbd40994a9d8fb1cb2",
     "apps/desktop/scripts/workspaceI18nAlias.ts": "f1a739ea3a576597210eb3e94f352bad7a8ff78fae1ad91af93ca45ffafcd672",
-    "shared/conversation/useReviewFiles.ts": "43c6c6ae24809a6b7ba770c0a1d974461840d245d4c1c18dc42ff115e0e6fa4a",
+    "shared/conversation/useReviewFiles.ts": "d548648488c1d2f9d76efb0a913628668de39d0651861de189c1409af452b091",
     "shared/conversation/useSavedReviewRows.ts": "d888a3917dfb26dcf62a63f8c5d5776e8411a1c657683b256f7934b4f2746c71",
     "shared/remote-chat/views/mobileChatDevices.less": "886bbd58a001e68a8915a29cfe3af572700b7a5a9b27b91253e6c0925354ecb2",
     "shared/remote-chat/views/ChatProjectBranch.tsx": "474f483c352d67c38d837d5593722c47cd464743a073086ff89abb03b0b7e798",
@@ -2321,6 +2314,7 @@
     "shared/companionPet/assets/claude/LICENSE.txt": "4fb9165d73810289569a03dbd4be4b26998f3a707e787d9e0434d344cb681f74",
     "shared/companionPet/assets/claude/pet.json": "23552651418f9509d769186b3547c451e2849c38b4bd26cc96b749577e530ffa",
     "shared/conversation/RequestErrorGroup.tsx": "7167a8ee958b1cb09a3b9cc61ae139b5793b5edd986c317e3ecc8020b639c8d5",
-    "shared/conversation/visibleTurnGroups.ts": "99dc53e390e43f9dd0c8dab4a22ea01a994183ccadac6be723713ee38a34d04b"
+    "shared/conversation/visibleTurnGroups.ts": "99dc53e390e43f9dd0c8dab4a22ea01a994183ccadac6be723713ee38a34d04b",
+    "shared/chat/reviewFiles.ts": "0fea26e23b1d08de2cc01f1fc5fc0703774c479b20e001050229cebfc4f54898"
   }
 }
