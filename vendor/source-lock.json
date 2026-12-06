@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "ca18f5362c98ec5cbeeace5e85624d652ab41124",
+  "revision": "7391a41f04042f72d59f9a38db9e979084068626",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "9aad7ea04c1d0bd2501d661df4a36fe0faec08d7"
+    "revision": "2966a57c6948fd5e9a5daac54f567383a666aedc"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "836e51694fbfde6bbf3838d03b070b85e9e4bb09"
+    "revision": "0977416bdd23ad8402208bb9c3e462bdb6201097"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.70/remoteai-i18n-0.1.70.tgz",
   "files": {
@@ -1838,7 +1838,7 @@
     "shared/browser/browserPage.css": "4bf914a8723da1543a1963e58c051daad547f5eb0979110e41d3bae406288cf5",
     "shared/browser/bookmarks/channel.ts": "d86a18bbebc35d1786ed119d05f835a4f109ef867b474069b9fe1622588ce39b",
     "shared/browser/bookmarks/store.ts": "c9501be61d70ff74e07d2f89a79c25fa807cb1bead8a307b208ff6643202403e",
-    "shared/browser/bookmarks/useBrowserBookmarks.tsx": "08889218b4bfc551da007a8192f378a1b163a775e0626bc18e3203cc9132c794",
+    "shared/browser/bookmarks/useBrowserBookmarks.tsx": "94048bdbce19c4294a4fef7d6520585bb89dc2194cb6b0c2d4837c871c8889df",
     "shared/browser/bookmarks/model.ts": "1edefc05a39f73cbddd690ceefc469895e4e9456f2141264a8d8ea97d9dae0d8",
     "shared/browser/bookmarks/BookmarkBar.tsx": "9cc4af307c95ebb84b8758e5a5dbd73fac66924a0aaf1b9c115770489c26af3d",
     "shared/browser/bookmarks/BookmarkEditor.tsx": "32ac60ae4f767561d84b06cdf97b2391055c1ed0ceb16d5bcac3141be895c0d0",
