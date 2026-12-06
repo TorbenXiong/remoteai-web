@@ -17,9 +17,29 @@ test('keeps reply errors inside the conversation and out of a new chat', async (
       { id: 'scoped-question', type: 'userMessage', text: '检查连接。' },
     ] },
   } } });
+  await request.post(`${fixtureUrl}/test/chat-event`, { data: { method: 'error', params: {
+    threadId, turnId, willRetry: true, error: { message: 'HTTP 503', eventId: 'earlier-attempt',
+      occurredAtMs: new Date(2026, 10, 1, 22, 28, 16).getTime() },
+  } } });
   const failure = { method: 'error', params: { threadId, turnId, error, willRetry: false } };
   await request.post(`${fixtureUrl}/test/chat-event`, { data: failure });
   await expect(page.locator('.chat-turn-error')).toContainText('本次回复遇到问题，已中断。');
+  await request.post(`${fixtureUrl}/test/chat-event`, { data: { method: 'turn/completed',
+    params: { threadId, turn: { id: turnId, status: 'failed', error, items: [] } } } });
+  const group = page.locator('[data-error-group]');
+  const toggle = group.getByRole('button', { name: '×2' });
+  const retry = group.getByRole('button', { name: '重试', exact: true });
+  await expect(retry).toBeEnabled();
+  await expect(group.locator('[data-request-error]')).toHaveCount(1);
+  await screenshot(page, info, `web-${info.project.name}-collapsed`);
+  await toggle.click();
+  await expect(group.locator('[data-request-error]')).toHaveCount(2);
+  await expect(retry).toHaveCount(1);
+  await screenshot(page, info, `web-${info.project.name}-expanded`);
+  await group.locator('[data-request-error="earlier-attempt"]').getByRole('button', { name: '查看报错详情' }).click();
+  await expect(page.locator('.chat-detail-stack')).toContainText('HTTP 503');
+  await page.getByRole('button', { name: '关闭', exact: true }).click();
+  await toggle.click();
   await expect(page.locator('.chat-error')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText(error.message);
   await screenshot(page, info, `${info.project.name}-error-inside-conversation`);
