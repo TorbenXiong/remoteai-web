@@ -30,6 +30,7 @@ import { RemoteGuiProject } from '../../../../shared/conversation/remote/RemoteG
 import './desktopTools.css';
 import { ConversationSync } from './ConversationSync';
 import { useCompanionPetEnabled } from '../../../../shared/companionPet/preferences';
+import { useBrowserPetShortcut } from '../../../../shared/companionPet/browserShortcut';
 import type { PetComputer } from './WebCompanionPet';
 
 const DesktopSshPage = lazy(() => import('../discovery/DesktopSshPage'));
@@ -71,6 +72,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
   const scope = JSON.stringify([session.baseUrl, session.email]);
   const desktop = useDesktopLayout();
   const petEnabled = useCompanionPetEnabled();
+  useBrowserPetShortcut(desktop && !hideCompanionPet && !deviceDesktop);
   const showPet = petEnabled && desktop && !hideCompanionPet && !deviceDesktop;
   const [petComputers, setPetComputers] = useState<PetComputer[]>([]);
   const [petThread, setPetThread] = useState<PetThreadRequest>();

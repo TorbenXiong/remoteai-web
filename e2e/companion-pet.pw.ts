@@ -40,6 +40,41 @@ async function loadedBuiltinSprite(page: Page) {
   });
 }
 
+test('pet menu and keyboard shortcut share the desktop web visibility setting', async ({ page, request }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  await request.post(fixtureUrl + '/test/reset');
+  await provideComputers(page, computers);
+  await login(page);
+  await connect(page);
+  const settings = await petSettings(page);
+  const enabled = settings.getByRole('switch', { name: '显示宠物' });
+  await settings.getByRole('button', { name: '未设置' }).click();
+  await page.keyboard.press('Control+Alt+KeyP');
+  await expect(settings.getByRole('button', { name: 'Ctrl + Alt + P' })).toBeVisible();
+  await expect(enabled).not.toBeChecked();
+  await screenshot(page, info, 'web-pet-shortcut');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Control+Alt+KeyP');
+  const portrait = page.locator(dock);
+  await expect(portrait).toBeVisible();
+  await portrait.click({ button: 'right' });
+  const hide = page.getByRole('menuitem', { name: '隐藏', exact: true });
+  await expect(hide).toBeVisible();
+  await screenshot(page, info, 'web-pet-hide-menu');
+  await hide.click();
+  await expect(portrait).toHaveCount(0);
+  await page.reload();
+  await petSettings(page);
+  await expect(enabled).not.toBeChecked();
+  await page.keyboard.press('Control+Alt+KeyP');
+  await expect(enabled).toBeChecked();
+  await page.keyboard.press('Control+Alt+KeyP');
+  await expect(enabled).not.toBeChecked();
+  await settings.getByRole('button', { name: /清\s*除/ }).click();
+  await page.keyboard.press('Control+Alt+KeyP');
+  await expect(enabled).not.toBeChecked();
+});
+
 async function verifyCompanionVisibility(page: Page) {
   const pet = page.locator('.companion-pet-trigger');
   await page.locator('.desktop-sidebar nav').getByRole('button', { name: '远程桌面', exact: true }).click();
@@ -215,6 +250,7 @@ test('pet usage follows the selected computer, refreshes independently and stops
   await expect(pin).toBeChecked();
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(pin).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: '隐藏', exact: true })).toBeVisible();
   await screenshot(page, info, 'web-desktop-touch-menu');
   await pin.click();
   await expect(tray).toHaveCount(0);
