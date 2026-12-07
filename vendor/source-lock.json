@@ -3,7 +3,7 @@
   "revision": "7f8b2b96ba8d8f168dc3535ea93ae7e2e5ad73c7",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "16f2da404235dc3de7b4d9cae897404f1b13d8a7"
+    "revision": "8e59326adb9a6e0e92d9601d494f144543741da0"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1133,7 +1133,7 @@
     "shared/chat/imageEditorHtml.ts": "5bcbaeb974736e6f9eff553b229d8d7260294e46f1189c740239d3207994b02a",
     "shared/chat/imageEditor.css": "f033e82e5d79de642f2d02cab884ece8b99ef96d28c30a71ff91c4f07df11f14",
     "apps/desktop/src/pages/codexGui/UserMessage.tsx": "e0472cf8b806363a408701a94d75171ce07ca6172a8d4554ce8aa1b84e648764",
-    "shared/project-explorer/ProjectExplorer.tsx": "6014eaad9ef7463c13bd4fcd8bea3a8b93d674dc03f75ba9a755d12f7b0777e3",
+    "shared/project-explorer/ProjectExplorer.tsx": "99f6c0a292aadd9cd04563c516ef52ab227cd89420804d12bf1f8639e0b9d9ff",
     "shared/remote-chat/views/MobileProjectPicker.tsx": "039cbc5d68426408d642168d98bfb97758df9b17fb7f37c37454f87fac0f859e",
     "shared/conversation/ProjectFolderPicker.tsx": "17e63d2b56c818e9e7225a9d12c1519b59fbb065ff9770e94f940863e6fc25c1",
     "shared/chat/viewportObserver.ts": "8aff23813cbb171e1e761e60658e10bec8b81b540fb9184b6566a5b66b180239",
