@@ -3,7 +3,7 @@
   "revision": "52e1e50914dda36afc2a9f4abb60406f04c04bb9",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "917e710994049ac6781a191b2b25ae3ae07c926a"
+    "revision": "c21ba446de894cb97371d8eb753d98247cb57639"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -188,7 +188,7 @@
     "shared/legal/AgreementConsent.tsx": "7f81c1bafb923942ae9ec23b70c7ad19fb6d79e10628887f91099e983c3f3e72",
     "shared/legal/useAgreementConsent.ts": "27e80e0c8b705249e25bc04a3c0a9280b7ab44cbf01f566d46769f9fe65eefd1",
     "shared/navigation/PageSwipeContext.ts": "7c84446bb0864d68c94d559cad8dfd686299b9a888a9827e385161130c7fca83",
-    "shared/remote-chat/views/ConnectedChat.tsx": "cfaa6528a4250cd2e6f9626a1249bc9b92687b8d4693026e0c550afba6513a8b",
+    "shared/remote-chat/views/ConnectedChat.tsx": "7485c6735ebc42686c28f51e8e25ea0e493cfc7ccce9ddc846444100d062c58c",
     "shared/downloads/useDownloadConnection.ts": "ebed873bdb88001a04fd2a9fb61c9b60043130c129050130481cbab1bd0608fc",
     "shared/remote-chat/useRetainedChatDevices.ts": "cf9b84e565a3208e3b6746651c9f1a7b64ae1733976b47fa7b569f63aa2e0cf1",
     "shared/remote-chat/ComputerSearchBar.tsx": "b10e8f111c7974063ba49b5b406760aa5c2b98f124d5822a9210d268620e9801",
@@ -329,7 +329,7 @@
     "shared/conversation/ProxyAccountPicker.module.less": "b10511aacde6ecec5ff044c8ea137a392253a594e13b8d13b9e268d7e14aef02",
     "shared/chat/ResizableThreadSidebar.tsx": "f9e15791a8b0ecd580a8d8184ed5422b504fa3a248b7a088d281237c4f6055ec",
     "shared/remote-chat/views/useDrawerMotion.ts": "00b8e0d87d3223d8340f58eb8f5c7faa3e67c3a71a1ec7b6910f88995ffafd79",
-    "shared/remote-chat/views/chat-sidebar.less": "e0059a4ca7e7ea4bee5158bc4f7760b47cf4af7757acf757029ae690933844af",
+    "shared/remote-chat/views/chat-sidebar.less": "8c7318763b92760a17eff0aeb328acfc088875edb1b6f940d8e5dd21b848bfe4",
     "shared/terminal/types.ts": "42b9b9a15d14892fe255c84ba1b72878ebf7f6ec068199eec12d4f7015fb1491",
     "shared/terminal/ssh.ts": "5150ecd97087bd1e959d9680f18da0b5875831e048cbbf61c6909ddfcf63d432",
     "shared/project-browser/protocol.ts": "ba18b24ba7a314f8e64809d56193d32e9ebd9ae8b7b3d12526f80438e59fd707",
@@ -2325,6 +2325,7 @@
     "shared/browser/references/keyboard.d.ts": "e2f25d3ddce6049f96fd079ace0c0a2cea1346c396ec81882c7985131ff5d7e6",
     "shared/browser/managed/BrowserFrameMenu.tsx": "fcb57bbadc86fc7f48d74342a6f3eaf8f5c8eac78bc7031e72c8157bd0cf5a09",
     "shared/browser/BrowserCloseShortcut.tsx": "087c3a0cb19429334a7f15096bab88a17de57ca1b05b7ff0950e57b5c6998fdb",
-    "shared/browser/references/frameLayout.ts": "ea528c7635ba9171728ccdf08a13ec5a35f2e2f9f6f3400301c0e16365e38c21"
+    "shared/browser/references/frameLayout.ts": "ea528c7635ba9171728ccdf08a13ec5a35f2e2f9f6f3400301c0e16365e38c21",
+    "shared/conversation/FocusModeButton.tsx": "f242ac327cc1c0b997bf12ad4a3d0c782ccae776c771cf90dba39904611f1a6d"
   }
 }
