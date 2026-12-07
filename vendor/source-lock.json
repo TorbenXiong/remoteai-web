@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "afa0d70f2d650962c0933491166f4e3730e033d2",
+  "revision": "70bc6bdfd5419b0daf4cae69da31ea4069b51ff6",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "82d4f0610eeb925b4f08a7b203c8a4f87d88ba1e"
+    "revision": "b77be6a8f1309973bca9c210e39faa9099705b91"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,9 +14,9 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "f8978123622000a476c50e1479ee500c59a5a19e"
+    "revision": "3b326fa0eeb9776fe0ee7b08bb1bac86a5d4cfc8"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.76/remoteai-i18n-0.1.76.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.77/remoteai-i18n-0.1.77.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -2334,7 +2334,7 @@
     "shared/browser/references/frameLayout.ts": "ea528c7635ba9171728ccdf08a13ec5a35f2e2f9f6f3400301c0e16365e38c21",
     "shared/conversation/FocusModeButton.tsx": "f242ac327cc1c0b997bf12ad4a3d0c782ccae776c771cf90dba39904611f1a6d",
     "shared/browser/incognitoTabs.ts": "d01ad30cfc04f75f9df644c595e0890930b4487bf8c62341cea14fed2b80dce4",
-    "shared/browser/BrowserAgentSetting.tsx": "7e976eb83ce4c07a730eed3a4b81d3d09d57585b81cb4c2786c68c662d45acfe",
+    "shared/browser/BrowserAgentSetting.tsx": "d3e091b57c8a1fdb77bccbc4666decde08e5ae3c032b437e46f6c67f8f3ec546",
     "shared/browser/IncognitoMenu.tsx": "41e27f4a6cfd5c597c85b75d47c4489f5161e541fc882a71e9c9723d710f0427",
     "shared/browser/IncognitoIcon.tsx": "142059562ea2c6c424835da2107d2615bc995a4737bb21e0d636b76f19618721"
   }
