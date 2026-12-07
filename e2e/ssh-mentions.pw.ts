@@ -35,6 +35,6 @@ for (const appearance of [{ width: 1280, large: false, dark: false },
 test('desktop reference hints are translated in every released language', async ({ page }) => {
   for (const lang of ['en', 'ru', 'ja']) {
     await page.goto(`e2e/ssh-mentions-harness.html?lang=${lang}`);
-    await expect(page.getByRole('textbox')).toHaveAttribute('placeholder', /^%.*#.*SSH/);
+    await expect(page.getByRole('textbox')).toHaveAttribute('placeholder', /^%.*#@.*#.*SSH/);
   }
 });

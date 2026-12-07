@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "e87883390327078f6f6e833cfe153135f6b44ed2",
+  "revision": "abb62f1f8c6dc464f839aa457a8a0b53fddda1a6",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "ea09beadea5099621f4b6ab1a75efffc6f1ede5c"
+    "revision": "e25ece51ddbaa929f1d07cd94aa2638ac152e586"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -16,7 +16,7 @@
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "0e3622d844908effe30b2a7d95411960d2149bc0"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.74/remoteai-i18n-0.1.74.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.75/remoteai-i18n-0.1.75.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -76,7 +76,7 @@
     "apps/desktop/e2e/chat-surface-theme-checks.ts": "8fa5ab94adadc0e9c5a4df51fc4d2f9ae7fade2a8b4c0ec6b0bc1384aa57070d",
     "apps/desktop/e2e/model-availability-checks.ts": "956bfd145bb507265082a29d2c4340bea988b07436b258241d9d8a4ecb2a0414",
     "apps/desktop/e2e/project-reference-harness.tsx": "f5f16dc5413cdd2f6dfbcbb68c485c725237d7420846f1862840b8526a96cd69",
-    "shared/remote-chat/views/ChatComposer.tsx": "41fdf77c9cebcc877d8ff99cb63d63d31b7ba9bd03a2d61d8d731fe2f8b95abc",
+    "shared/remote-chat/views/ChatComposer.tsx": "bd875be9865a0ef352484604c6bd7bfca303dbe99535e94fa417afab56565333",
     "shared/remote-chat/views/composerProps.ts": "08c3c36c856d90bb4f5a510ada6fd8ceffca0134102f213e7fae990812087c19",
     "shared/remote-chat/client/types.ts": "54c84706ca85205e6c99d7841af414994680a86118aa9977ac748b1a2d943652",
     "shared/remote-chat/client/promptSuggestion.ts": "966b8023f9522f8e6edc05fe3a6e1be51e55cff1d0db54eeeabd78d82d24d818",
