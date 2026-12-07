@@ -9,6 +9,14 @@ for (const appearance of [{ width: 1280, large: false, dark: false },
     await page.setViewportSize({ width: appearance.width, height: 900 });
     await page.goto(`e2e/computer-mentions-harness.html?${appearance.large ? 'large&' : ''}${appearance.dark ? 'dark' : ''}`);
     const editor = page.getByRole('textbox', { name: '聊天消息', exact: true });
+    if (appearance.width >= 861) {
+      await expect(editor).toHaveAttribute('placeholder', /#@ 引用其他电脑/);
+      await page.locator('.chat-composer').screenshot({
+        path: `../../.codex-tmp/computer-mentions/${label}-placeholder.png`,
+      });
+    } else {
+      await expect(editor).toHaveAttribute('placeholder', '% 引用文件，@ 引用对话…');
+    }
     const prefix = appearance.large ? '＃＠' : '#@';
     await editor.fill(prefix);
     const popup = page.getByRole('menu', { name: '选择电脑', exact: true });

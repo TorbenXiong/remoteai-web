@@ -209,8 +209,9 @@ for (const dark of [false, true]) test(`mobile browser retains pages and opens b
   await expect(popup.getByRole('button', { name: /^关\s*闭$/ })).toHaveCount(0);
   const menuButtons = popup.getByRole('button');
   await expect(menuButtons.nth(0)).toHaveAccessibleName('刷新');
-  await expect(menuButtons.nth(1)).toHaveAccessibleName('标注并引用');
-  await expect(menuButtons.nth(2)).toHaveAccessibleName('添加书签');
+  await expect(menuButtons.nth(1)).toHaveAccessibleName('引用');
+  await expect(menuButtons.nth(2)).toHaveAccessibleName('标注并引用');
+  await expect(menuButtons.nth(3)).toHaveAccessibleName('添加书签');
   await page.screenshot({ path: info.outputPath(`web-mobile-${dark ? 'dark-20px' : 'light-14px'}-refresh-menu.png`),
     animations: 'disabled' });
   await popup.getByRole('button', { name: '全屏展示', exact: true }).click();

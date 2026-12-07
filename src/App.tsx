@@ -306,6 +306,7 @@ const MOBILE_NAVIGATION_ICON_SIZE = 23;
 function AppShell() {
   const language = useLanguage();
   const [menuVisible, setMenuVisible] = usePanelVisibility('main-menu');
+  const [chatFocused, setChatFocused] = useState(false);
   const dispatch = useAppDispatch();
   const { session } = useAppSelector((state) => state.auth);
   const lounge = useWebLounge(session);
@@ -419,7 +420,7 @@ function AppShell() {
     page === 'remote-desktop' && 'remote-desktop-active',
     page === 'lounge' && 'lounge-active', page === 'browser' && 'browser-active',
     (page === 'discover' || page === 'token-summary') && 'discovery-active',
-    !menuVisible && 'main-menu-collapsed'].filter(Boolean).join(' ');
+    !menuVisible && 'main-menu-collapsed', page === 'chat' && chatFocused && 'chat-focused'].filter(Boolean).join(' ');
   const MenuToggleIcon = menuVisible ? PanelLeftClose : PanelLeftOpen;
   const menuToggle = <button type="button" className="main-menu-toggle"
     aria-label={menuVisible ? t("client.app.collapseMainMenu") : t("client.app.expandMainMenu")}
@@ -503,6 +504,7 @@ function AppShell() {
       <main className="main-content">
         <PrimaryPagePager page={page} onChange={changePrimaryPage} pages={{
           chat: session && <ChatPage key={session.baseUrl + session.email} session={session} devices={devices}
+            focusMode={{ focused: chatFocused, onToggleFocus: () => setChatFocused(value => !value) }}
             reportChatUnread={unreadBadge.reportChatUnread}
             hideCompanionPet={page === 'remote-desktop'}
             deviceDesktop={page === 'devices' && desktopDeviceId

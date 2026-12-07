@@ -1,8 +1,10 @@
+import { IncognitoIcon } from '../IncognitoIcon';
+import { uiText } from '../../localization/uiText';
 import { randomUUID } from '../../crypto/randomUUID';
 import { useState, type ReactNode } from 'react';
 import { Button, Modal, Popover, Switch, theme } from 'antd';
 import { isTauri } from '@tauri-apps/api/core';
-import { BookMarked, PencilLine, Check, ChevronRight, Cloud, PanelTop, RotateCw, Settings, Star } from 'lucide-react';
+import { BookMarked, Link, PencilLine, Check, ChevronRight, Cloud, PanelTop, RotateCw, Settings, Star } from 'lucide-react';
 import type { BrowserTab } from '../../provider-market/browserState';
 import type { MarketText } from '../../provider-market/i18n';
 import { bookmarkUrl, pageBookmark, type Bookmark } from './model';
@@ -21,7 +23,9 @@ import './bookmarks.css';
 
 export function useBrowserBookmarks(options: {
   owner?: Document;
+  newIncognitoTab?: () => void;
   tab?: BrowserTab; t: MarketText; navigate: (url: string) => void; newTab: (url: string) => void;
+  reference?: () => void;
   annotation?: { enabled: boolean; open: () => void };
   reload?: () => void; newFolderLabel: string; openManager: () => void;
   settingsContent?: (dismiss: () => void) => ReactNode;
@@ -77,9 +81,15 @@ export function useBrowserBookmarks(options: {
         {options.reload && <BrowserSettingsAction icon={RotateCw} disabled={!tab?.url} onClick={() => {
           setSettings(false); options.reload?.();
         }}>{t('market.browserReload')}</BrowserSettingsAction>}
+        {options.reload && options.annotation && <BrowserSettingsAction icon={Link} disabled={!options.reference} onClick={() => {
+          setSettings(false); options.reference?.();
+        }}>{uiText('client.chat.quote')}</BrowserSettingsAction>}
         {options.annotation && <BrowserSettingsAction icon={PencilLine} disabled={!options.annotation.enabled}
           onClick={() => { setSettings(false); options.annotation?.open(); }}>
           {t('market.browserAnnotateAndReference')}</BrowserSettingsAction>}
+        {options.newIncognitoTab && <BrowserSettingsAction icon={IncognitoIcon} onClick={() => {
+          setSettings(false); options.newIncognitoTab?.();
+        }}>{t('market.browserNewIncognitoTab')}</BrowserSettingsAction>}
         <BrowserSettingsAction disabled={!current.available || current.saved} pressed={current.saved}
           icon={current.saved ? Check : Star} onClick={current.add}>
           {t('market.bookmarkAdd')}</BrowserSettingsAction>

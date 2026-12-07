@@ -131,7 +131,7 @@ test('desktop companion loads on demand and opens the task on its own computer',
   expect(license.ok()).toBe(true);
   expect(await license.text()).toContain('Copyright (c) 2026 GPT Pet contributors');
   const appearance = dialog.getByRole('radiogroup', { name: '外观' });
-  await expect(appearance.getByRole('radio', { name: '龙娘', exact: true })).toBeChecked();
+  await expect(appearance.getByRole('radio', { name: '白龙娘', exact: true })).toBeChecked();
   await appearance.getByText('鲸鱼娘', { exact: true }).click();
   const whale = page.locator('[data-builtin="whale"]');
   await expect(whale).toHaveCSS('background-image', /deepseek-whale.*\.webp/);
@@ -140,14 +140,14 @@ test('desktop companion loads on demand and opens the task on its own computer',
   const notice = await (await request.get(new URL(whaleLicense!, page.url()).href)).text();
   expect(notice).toContain('Copyright (c) 2026 Ricardo');
   expect(notice).toContain('Copyright (c) 2026 keleus');
-  await appearance.getByText('Claude', { exact: true }).click();
+  await appearance.getByText('大小姐', { exact: true }).click();
   const claude = page.locator('[data-builtin="claude"]');
   await expect(claude).toHaveCSS('background-size', '800% 900%');
   expect(new URL(await loadedBuiltinSprite(page)).pathname).toMatch(/claude.*\.webp$/);
   const attribution = await claude.getAttribute('data-license');
   expect(await (await request.get(new URL(attribution!, page.url()).href)).text()).toContain('CC BY-SA 4.0');
   await screenshot(page, info, 'web-desktop-claude-settings');
-  await appearance.getByText('龙娘', { exact: true }).click();
+  await appearance.getByText('白龙娘', { exact: true }).click();
   await expect(page.locator(builtinSprite)).toHaveCSS('background-image', /gpt-dragon.*\.webp/);
   await expect(dialog.getByRole('radio', { name: '150%', exact: true })).toBeChecked();
   await petSize(page, 150);

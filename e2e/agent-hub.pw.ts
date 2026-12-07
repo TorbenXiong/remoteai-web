@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { connect, login } from './chat-helpers';
@@ -18,7 +18,7 @@ test('Agent Hub Web prompts to choose a GUI account even with cached models', as
 });
 
 for (const large of [false, true]) {
-  test(`Agent Hub Web navigation ${large ? 'dark enlarged narrow' : 'light default'}`, async ({ page }) => {
+  test(`Agent Hub Web navigation ${large ? 'dark enlarged narrow' : 'light default'}`, async ({ page }, info) => {
     await page.setViewportSize({ width: large ? 1024 : 1440, height: 900 });
     await page.route('https://fonts.googleapis.com/**', route => route.abort());
     await page.route('https://fonts.gstatic.com/**', route => route.abort());
@@ -49,5 +49,45 @@ for (const large of [false, true]) {
     await expect(input).toBeFocused();
     await page.screenshot({ path: resolve(evidence, `${prefix}-activation.png`),
       animations: 'disabled' });
+
+    await checkChatFocusMode(page, info, !large);
   });
+}
+
+async function checkChatFocusMode(page: Page, info: TestInfo, iconMenu: boolean) {
+  const menu = page.locator('.desktop-sidebar');
+  if (iconMenu) await menu.locator('.main-menu-toggle').click();
+  const originalWidth = (await menu.boundingBox())!.width;
+  const heading = page.locator('.chat-sidebar-heading');
+  const enter = heading.getByRole('button', { name: '进入专注模式' });
+  const exit = page.getByRole('button', { name: '退出专注模式' });
+  const enterBox = (await enter.boundingBox())!;
+  const addBox = (await heading.getByRole('button', { name: '新聊天' }).boundingBox())!;
+  expect(enterBox.x + enterBox.width).toBeLessThanOrEqual(addBox.x);
+  expect(enterBox.y + enterBox.height / 2).toBeCloseTo(addBox.y + addBox.height / 2, 0);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: info.outputPath('menu-visible.png'), animations: 'disabled' });
+  await enter.click();
+  await expect(menu).toBeHidden();
+  await expect(exit).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.content-shell')).toHaveCSS('margin-left', '0px');
+  expect((await page.locator('.chat-sidebar').boundingBox())!.x).toBe(0);
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: info.outputPath('menu-hidden.png'), animations: 'disabled' });
+  await exit.click();
+  await expect(menu).toBeVisible();
+  expect((await menu.boundingBox())!.width).toBe(originalWidth);
+  await enter.click();
+  await page.getByRole('button', { name: '收起聊天列表', exact: true }).click();
+  await expect(page.locator('.chat-sidebar')).toBeHidden();
+  await expect(page.locator('.chat-header').getByRole('button', { name: '退出专注模式' })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: info.outputPath('menu-and-chat-list-hidden.png'), animations: 'disabled' });
+  await exit.press('Enter');
+  await expect(menu).toBeVisible();
+  expect((await menu.boundingBox())!.width).toBe(originalWidth);
+  await expect(page.getByRole('textbox', { name: '聊天消息' })).toHaveValue('保留草稿 Focus draft');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.mobile-tabbar')).toBeVisible();
+  await expect(page.getByRole('button', { name: /专注模式/ })).toHaveCount(0);
 }

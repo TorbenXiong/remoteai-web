@@ -5,6 +5,7 @@ import { useAppDispatch } from '../hooks';
 import { accountDeviceSelected, pageChanged } from '../store';
 import type { AuthSession, RemoteDevice } from '../types';
 import { ConnectedChat } from '../../../../shared/remote-chat/views/ConnectedChat';
+import type { GuiFocusMode } from '../../../../shared/conversation/FocusModeButton';
 import { useSshHosts, type ReportSshHost } from '../../../../shared/terminal/workspace/useSshHosts';
 import { remoteTerminalApi } from '../../../../shared/remote-chat/terminalApi';
 import { ChatTokenSummary } from './ChatTokenSummary';
@@ -40,6 +41,7 @@ interface PetThreadRequest { deviceId: string; threadId: string; requestId: stri
 type ReportPetComputer = (deviceId: string, computer?: PetComputer) => void;
 
 interface Props {
+  focusMode: GuiFocusMode;
   reportChatUnread?: ReportChatUnread;
   session: AuthSession; devices: RemoteDevice[]; active: boolean; openAccounts?: () => void;
   tokenSummary: boolean; closeTokenSummary: () => void;
@@ -51,7 +53,7 @@ interface Props {
   acceptBrowserAnnotation?: boolean;
 }
 
-export function ChatPage({ session, devices, active, openAccounts, deviceDesktop,
+export function ChatPage({ session, devices, active, openAccounts, deviceDesktop, focusMode,
   tokenSummary, closeTokenSummary, filesBack, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
@@ -111,6 +113,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
       return <div className="chat-device-session" hidden={!selected || (desktop && sshDiscovery)}
         key={JSON.stringify([scope, chatDevice?.deviceId])}>
         <WebChat session={session} device={chatDevice} devices={devices} selected={selected} reportHost={hosts.report}
+          focusMode={focusMode}
           reportChatUnread={reportChatUnread}
           reportPetComputer={showPet ? reportPetComputer : undefined}
           requestedThread={selected && petThread?.deviceId === chatDevice?.deviceId ? petThread : undefined}
