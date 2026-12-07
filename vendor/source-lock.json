@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "abb62f1f8c6dc464f839aa457a8a0b53fddda1a6",
+  "revision": "afa0d70f2d650962c0933491166f4e3730e033d2",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "e25ece51ddbaa929f1d07cd94aa2638ac152e586"
+    "revision": "82d4f0610eeb925b4f08a7b203c8a4f87d88ba1e"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,9 +14,9 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "0e3622d844908effe30b2a7d95411960d2149bc0"
+    "revision": "f8978123622000a476c50e1479ee500c59a5a19e"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.75/remoteai-i18n-0.1.75.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.76/remoteai-i18n-0.1.76.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -352,7 +352,7 @@
     "shared/remote-chat/diagnostics.ts": "0c5558b939ec378ff5d2d6943a46e89365c09e59a262df6b11c90789ea29521d",
     "shared/remote-desktop/nativeMedia.ts": "3da8916ffaa040a178b36837123ba76c2f4f6e2e8a2079144c73488c962e1ee7",
     "shared/port-mapping/socket.ts": "e759533a0a9073352022422d74539119e71acb49b0528ed2f40c29439675ec57",
-    "shared/browser/automation.ts": "6b7787458ac528c40938bc4321f812ebcc129ab49c8489e4d080b3eba081d6d1",
+    "shared/browser/automation.ts": "e0933e94df59a30e4b850916d54c0d36e8cf31e22736061ac20c33406f80e68f",
     "shared/remote-chat/views/HistoryContent.tsx": "bd88b4ad0d02972d5481ff3479d95388839529a0e855ecd4a498b28c0b866a4d",
     "shared/remote-chat/views/useMobileHistoryAnchor.ts": "da29a535e45f53dcfe57e1620139d38fc4444609f9caee1542b525b40dcdf258",
     "shared/chat/useCommittedCallback.ts": "3a7c27f5637c3b57ad801dcbe1835fb11c1b9e02abd942867467934ab6349e83",
@@ -2334,7 +2334,7 @@
     "shared/browser/references/frameLayout.ts": "ea528c7635ba9171728ccdf08a13ec5a35f2e2f9f6f3400301c0e16365e38c21",
     "shared/conversation/FocusModeButton.tsx": "f242ac327cc1c0b997bf12ad4a3d0c782ccae776c771cf90dba39904611f1a6d",
     "shared/browser/incognitoTabs.ts": "d01ad30cfc04f75f9df644c595e0890930b4487bf8c62341cea14fed2b80dce4",
-    "shared/browser/BrowserAgentSetting.tsx": "2148ce7b9d1505eb8b3b0225d453d6d078c7d2b708c9c185427393503a2abb81",
+    "shared/browser/BrowserAgentSetting.tsx": "7e976eb83ce4c07a730eed3a4b81d3d09d57585b81cb4c2786c68c662d45acfe",
     "shared/browser/IncognitoMenu.tsx": "41e27f4a6cfd5c597c85b75d47c4489f5161e541fc882a71e9c9723d710f0427",
     "shared/browser/IncognitoIcon.tsx": "142059562ea2c6c424835da2107d2615bc995a4737bb21e0d636b76f19618721"
   }
