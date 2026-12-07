@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "7ad1b6e3f3c832fee1cc3e0fb6cffaedefa5f72a",
+  "revision": "a06bf9bceb14e32f8a1436c751768b88a2240141",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "e9263ea99b339cf5094faa1d003cb02b9db4e0b6"
+    "revision": "8724ad95a69b6d857c596a886f6531215d1bfbce"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2229,7 +2229,7 @@
     "shared/lounge/groupReads.less": "7a913f55a5c4fb11014fd8dc9358d2ca4b3660a162b3bcaffd1769a1aea2dff4",
     "shared/companionPet/usage.ts": "25068963b4af7815464b6c841476cac018d30cbdbd6df359b0383f581cb699e3",
     "shared/companionPet/preferences.ts": "873e5b7bc75ae9b4862661967e8309eea3ce372784f183c0f2f2ff20bfe79c95",
-    "shared/companionPet/CompanionPet.tsx": "2a88c0ca234d6a062e2e451b38711cb4c8b65630d368a5c6154b8cdb959be503",
+    "shared/companionPet/CompanionPet.tsx": "058d3e5122011c158d953f65dba37f2df9e84b7ba76e7c40dbece6336ec79c74",
     "shared/companionPet/taskItems.ts": "cbf0ba71c58a0771246a0ccfabac554e9971f1590dd527be570d4245aaa969f6",
     "shared/companionPet/reply.ts": "026885fc2e15bc5eac81a40526259bf54a917a90965c63c76a6b8642dc54ee64",
     "shared/companionPet/usePetReply.ts": "774ff004f5c9b8634d27909d70ec3f594a15f0ce10511f417490a765ea6c0dbe",
@@ -2241,7 +2241,7 @@
     "shared/companionPet/PetStatusBubble.tsx": "18bd0cc8384fda578f6109c9b1dc5973aad398b8d50255e93915a56214cf926a",
     "shared/companionPet/PetUsageView.tsx": "77b3d9e25c767fd6008d23b862e84ced77e9838242c37a9644448d1f32751105",
     "shared/companionPet/usePetUsage.ts": "b2afd1f0dea102541e9f9fbdf367aadbdf76035800285613dfe21e018ca94b3f",
-    "shared/companionPet/PetMenu.tsx": "1439e1082b673bdd62818ac62f8b744a8768fc614277d76ee03991430444d78a",
+    "shared/companionPet/PetMenu.tsx": "1b185411fa12a7cc11b78bf7b9c4cd48677310f85cf37b835a112e00d1da6a35",
     "shared/companionPet/usePetPosition.ts": "0677ccc3c6a196c4f56c3c63309dd7d2471e78a5b0d7e396166ff9fc839354f7",
     "shared/companionPet/companionPet.css": "0e3f085aed9761b1e8b9c075bde56d8a99ab681890760acc9e0bf577b1096632",
     "shared/companionPet/petDisplaySettings.css": "fe89a5eb933b1861c48af0b37afceef0755c44b022f8063d6f33bbfaeb76c8c6",

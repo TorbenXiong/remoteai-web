@@ -58,10 +58,11 @@ test('pet menu and keyboard shortcut share the desktop web visibility setting', 
   const portrait = page.locator(dock);
   await expect(portrait).toBeVisible();
   await portrait.click({ button: 'right' });
-  const hide = page.getByRole('menuitem', { name: '隐藏', exact: true });
-  await expect(hide).toBeVisible();
-  await screenshot(page, info, 'web-pet-hide-menu');
-  await hide.click();
+  const showPet = page.getByRole('menuitemcheckbox', { name: '显示宠物', exact: true });
+  await expect(showPet).toBeChecked();
+  await loadedBuiltinSprite(page);
+  await screenshot(page, info, 'web-pet-visibility-menu');
+  await showPet.click();
   await expect(portrait).toHaveCount(0);
   await page.reload();
   await petSettings(page);
@@ -250,7 +251,7 @@ test('pet usage follows the selected computer, refreshes independently and stops
   await expect(pin).toBeChecked();
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(pin).toBeVisible();
-  await expect(page.getByRole('menuitem', { name: '隐藏', exact: true })).toBeVisible();
+  await expect(page.getByRole('menuitemcheckbox', { name: '显示宠物', exact: true })).toBeChecked();
   await screenshot(page, info, 'web-desktop-touch-menu');
   await pin.click();
   await expect(tray).toHaveCount(0);
