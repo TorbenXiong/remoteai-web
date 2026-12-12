@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "e881a2e5acf41274853203ff9005d33fe644bc08",
+  "revision": "b73d08b7acd9788ad5181da6d0f05f271ad3d950",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "5c1e529ac537ed7fbf8e95c04201fd7fbdc4cead"
+    "revision": "ae7be6a3dfde94ccaeaf1b782ac240d08ea0adc7"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "53f8dc3c5283943e0ea7a173baa34266b55d75af"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.104/remoteai-i18n-0.1.104.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.105/remoteai-i18n-0.1.105.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -2455,6 +2455,6 @@
     "shared/mind-map/editorSession.ts": "967cd21a6671b61cf3c6deba443e5bb8698cdec6b3f675c74c820cccb3a6883a",
     "shared/mind-map/voice.ts": "b6bd1adc29a867939e07a478787a23a6c81a9e12843933ad5372fdcc27ae7700",
     "shared/mind-map/workbook.ts": "e1b64242fda94f90939b37802b5caa5e12263e718d1841d255f0bd8ff2a60a6e",
-    "shared/mind-map/sheetOptions.ts": "5b2cdbec4ad25ee1dc4aa8bb1ae39ecd253f2862fcb84ee51aa7e18527d5fc33"
+    "shared/mind-map/sheetOptions.ts": "1d8819759b62f0b8dc75496969ce73ea5149d0cea1f6b7b416f72950a765c1b3"
   }
 }
