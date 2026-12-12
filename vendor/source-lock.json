@@ -1,22 +1,15 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "e992afa99c7750b1a23ec4924ffac61e75b0d8e5",
+  "revision": "cfdba8489b815edcf3edff76c2f4efcae78f19d2",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "9eff0ce608d1da9fe2d3017fe5e2f345463fb333"
-  },
-  "retainedTestSources": {
-    "repository": "https://github.com/piperhex/remoteai",
-    "revision": "ef713212d9e67a65a1724738b30c2ddb92ad8cbf",
-    "paths": [
-      "apps/desktop/e2e/"
-    ]
+    "revision": "16916dcae378b9687518dac903bee6432b8d822a"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "f929902fc9927e373592e916212255ca78d37967"
+    "revision": "04603d3acc92d412b759747ae64eb3bee296409c"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.102/remoteai-i18n-0.1.102.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.103/remoteai-i18n-0.1.103.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -61,7 +54,7 @@
     "shared/chat/runningTurn.ts": "f09e1ab643fe4c599251bfa6ddcca219c7c82ea6438f6584b92bcb577c9544dd",
     "apps/desktop/e2e/git-drawer-checks.ts": "1714e4fa662376954a3c86088c7a6af36cd669a4ee208338884437628bf9b344",
     "shared/remote-chat/sidebar.ts": "bec3bee3090e4b0fad2aa952f13e793f12e54d7179c59df79aa8dd36008f8efb",
-    "shared/remote-chat/composer.ts": "88dcbadc3c31d810968e78d4353f7471ed0103cdfd710918dff728b1849da5ec",
+    "shared/remote-chat/composer.ts": "4304ea75b602d13d73c7325fbdc59db1c72bf861d5877740a320ff936eeaa818",
     "shared/chat/markdownFixture.json": "55a17f424fefdac500905b3ada651fa94ad0f668f859983261ccc98d08ef87b8",
     "shared/chat/lineBreakFixture.json": "390828eac12b27093426ac3766b54991995c5e23f0852e5a0aa37fbed15fb174",
     "shared/chat/listAlignmentFixture.json": "cbe2fc46b93e27d045f18f16144ec489f1d6ffa1789495d6680ed182a754231b",

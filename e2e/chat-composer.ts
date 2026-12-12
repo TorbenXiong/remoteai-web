@@ -14,7 +14,7 @@ export async function mobileModelWidth(page: Page, request: APIRequestContext, i
     await request.post(`${fixtureUrl}/test/composer`, { data: {
       models: [{ ...persistentAstra, displayName }], model: persistentAstra.model, effort: 'ultra',
     } });
-    await expect(label).toHaveText(`${displayName} · Ultra`);
+    await expect(label).toHaveText(`${displayName} · 超高`);
   };
   await showModel(persistentAstra.displayName);
   expect(await clipped()).toBe(false);
@@ -34,7 +34,7 @@ export async function mobileModelWidth(page: Page, request: APIRequestContext, i
   await screenshot(page, info, 'model-wide');
   await page.setViewportSize({ width: 320, height: 640 });
   expect(await clipped()).toBe(true);
-  await expect(button).toHaveAccessibleName(/Research .*GPT-6\.3-Astra · Ultra/);
+  await expect(button).toHaveAccessibleName(/Research .*GPT-6\.3-Astra · 超高/);
   await expect(page.locator('.chat-composer-submit')).toBeInViewport({ ratio: 1 });
   await screenshot(page, info, 'model-narrow');
   await button.tap();

@@ -226,7 +226,7 @@ test('keeps speed controls in settings and syncs speed while responding', async 
   await expect(speed).toHaveCount(0);
   if (desktop) await page.getByRole('button', { name: /^模型与推理强度：/ }).click();
   else await openChatSettings(page);
-  for (const [mode, label] of [['fast', '快速模式'], ['ultrafast', 'Ultrafast 模式'], ['normal', '普通模式']] as const) {
+  for (const [mode, label] of [['fast', '快速模式'], ['ultrafast', '超快模式'], ['normal', '普通模式']] as const) {
     if (desktop) await speed.click();
     else await chooseSetting(page, '速度模式', label);
     await expect.poll(async () => (await state(request)).composer.settings.speed, { timeout: 15_000 }).toBe(mode);
@@ -242,7 +242,7 @@ test('keeps speed controls in settings and syncs speed while responding', async 
   }
   await request.post(fixtureUrl + '/test/composer', { data: { speed: 'ultrafast' } });
   if (desktop) await expect(speed).toHaveAttribute('data-speed', 'ultrafast');
-  else await expect(page.getByRole('radio', { name: 'Ultrafast 模式', exact: true })).toBeChecked();
+  else await expect(page.getByRole('radio', { name: '超快模式', exact: true })).toBeChecked();
   if (desktop) await page.getByRole('button', { name: /^模型与推理强度：/ }).click();
   else await closeChatSettings(page);
   await expect(speed).toHaveCount(0);

@@ -36,7 +36,7 @@ test('Astra keeps persistent last with an accessible name and a compact phone sy
   await touchDrag(page, group.getByRole('radio', { name: '极高' }), persistent);
   await page.screenshot({ path: info.outputPath('astra-persistent.png'), animations: 'disabled' });
   await persistent.press('ArrowLeft');
-  await expect(group.getByRole('radio', { name: 'Ultra' })).toBeChecked();
+  await expect(group.getByRole('radio', { name: '超高' })).toBeChecked();
   await page.keyboard.press('End');
   await expect(persistent).toBeChecked();
   if (info.project.name === 'mobile') {
@@ -59,7 +59,7 @@ test('compact settings support touch dragging, cancellation, clicking and keyboa
   await page.screenshot({ path: info.outputPath('settings-initial.png'), animations: 'disabled' });
   const effort = page.getByRole('radiogroup', { name: '推理强度' });
   const low = effort.getByRole('radio', { name: '低', exact: true });
-  const ultra = effort.getByRole('radio', { name: 'Ultra', exact: true });
+  const ultra = effort.getByRole('radio', { name: '超高', exact: true });
   await expect(page.getByRole('radiogroup')).toHaveCount(3);
   await expect(page.getByText('推理强度', { exact: true })).toHaveCount(0);
   await low.click();
@@ -73,8 +73,10 @@ test('compact settings support touch dragging, cancellation, clicking and keyboa
   await page.keyboard.press('End');
   await expect(ultra).toBeChecked();
   const speed = page.getByRole('radiogroup', { name: '速度模式' });
-  await touchDrag(page, speed.getByRole('radio', { name: '普通模式', exact: true }),
-    speed.getByRole('radio', { name: 'Ultrafast 模式', exact: true }));
+  const ultrafast = speed.getByRole('radio', { name: '超快模式', exact: true });
+  await expect(ultra).toHaveText('超高');
+  await expect(ultrafast).toHaveText(info.project.name === 'mobile' ? '超快' : '超快模式');
+  await touchDrag(page, speed.getByRole('radio', { name: '普通模式', exact: true }), ultrafast);
   const access = page.getByRole('radiogroup', { name: '访问权限' });
   await touchDrag(page, access.getByRole('radio', { name: '完全访问' }), access.getByRole('radio', { name: '请求批准' }));
   await page.screenshot({ path: info.outputPath('compact-settings.png'), animations: 'disabled' });
