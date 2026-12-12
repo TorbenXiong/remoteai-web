@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "77ad3a148456cb5df2aebd3f3a0a6f0e048825bb",
+  "revision": "3831400641c931eec0cd734a8f0685bfede77fd9",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "cd6dff2842b3d063221f58af32cc38eb1f210905"
+    "revision": "c2c67446d82c3353378c1337c3dade4721417071"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -14,7 +14,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "fd8cab88018e13fdd98539dc41ffab5da3f721ab"
+    "revision": "f234befb65a663f1764eda8dfe758047716e9a05"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.99/remoteai-i18n-0.1.99.tgz",
   "files": {
@@ -2017,7 +2017,7 @@
     "shared/remote-chat/history.worker.ts": "27339bbc3e9624b80139ff55c18671e704f15ee1027b3f896f9ebc0ab3f913f8",
     "shared/remote-chat/historyImages.ts": "ae489915758fd0ad0c7038048274993dd657ab4971d59ec2a89d7cec332af263",
     "shared/browser/downloads/context.ts": "fd87adcd890d08ec3037d60e470698dc16c1206ec104be7173d8457e91fabb66",
-    "shared/browser/downloads/websiteDownloads.ts": "93f66b33cf7c6120d69a77239a10b323846a31f851a781323d4314ab34026c56",
+    "shared/browser/downloads/websiteDownloads.ts": "071525b5ad2f3746567e6127797bad04b75f003f453ae1a4324d3f08927aa3f5",
     "shared/browser/downloads/frameDownloads.ts": "38280c24a29dcbf43928c1ecbd68efaff2684cb32049e4c7c594969201bf1c37",
     "shared/chat/DownloadedFileContext.tsx": "3bd3cab8a0cbebb578bf3f88d11d8d7a7af4a64cedd1db3841695aa66ac1a157",
     "shared/downloads/previewCompletedDownload.ts": "fa35b5a91f9403c689bebdbd0f25542f8fd5f4e0bc5f7a0c1a04fd6d0c14126a",
@@ -2348,7 +2348,7 @@
     "shared/navigation/DiscoveryCard.module.less": "3da7d4b84337033a03bfd5ae3273104fffdc67a0be42af6effa54948b5950673",
     "shared/terminal/workspace/SshX11SetupButton.tsx": "7fce575352dd10f0d8cb0c9b3bc3ae189124f95eb250481e2bd22e615109f032",
     "shared/accounts/ChatGptMenu.tsx": "0b5a60b299612748a5dd3a626b0196c54865b7cbd8dff6422475b4d18c9f340f",
-    "shared/downloads/chatGptInstaller.ts": "c3b27127ccc028407fe686245731a979383c00762b7bd96ce716fb2a6774c688",
+    "shared/downloads/chatGptInstaller.ts": "26ba66015574e7702ad26238cb1975d1b7486f80d16ecb295470b6f9b0b52602",
     "shared/downloads/InstallerReadyPrompt.tsx": "25b68d6abec3c72ad2c82be6eac10806967bbb18de6ae4ed262cbaaf137c5b02",
     "shared/downloads/installerPrompts.ts": "73949bc11b6e5f7376cf51957e4ef2268ea29716fb1c534bef36395bc0a3582a",
     "shared/remote-chat/views/DesktopSidebarControls.tsx": "490114c954b5a3c5e6dcfae59f2a2fb824ee6918e7397d3ff73efadc97a0d392",
