@@ -6,7 +6,7 @@ import { reliabilityJourney } from './chat-reliability';
 import { historyJourney } from './chat-history';
 import { attachmentJourney, fileCancelJourney, originalImageFiles, pastedOriginalImages } from './chat-attachments';
 import { imageEditorJourney } from './chat-image-editor';
-import { composerLayout, desktopComposer } from './chat-composer';
+import { composerLayout, desktopComposer, mobileModelWidth } from './chat-composer';
 import { projectPickerJourney } from './chat-project-picker';
 import { clipboardJourney } from './chat-clipboard';
 import { backgroundJourney } from './chat-background';
@@ -40,6 +40,10 @@ test.beforeEach(async ({ page, request }, info) => {
 
 
 test('keeps composer icons below single and multiline drafts', async ({ page }, info) => composerLayout(page, info));
+test('only clips a mobile model label when the action row runs out of space', async ({ page, request }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Phone composer layout');
+  await mobileModelWidth(page, request, info);
+});
 test('preserves draft and attachments when file selection is canceled and retried',
   async ({ page }) => fileCancelJourney(page));
 test('sends animated GIF and transparent PNG files byte-for-byte over relay',

@@ -1,6 +1,47 @@
 import { expect, type APIRequestContext, type Page, type TestInfo } from '@playwright/test';
+import { persistentAstra } from '../../../shared/remote-chat/testing/settingsFixture';
 import { connect, operationCount, screenshot, state, fixtureUrl } from './chat-helpers';
 import { closeChatSettings } from './chat-settings';
+
+export async function mobileModelWidth(page: Page, request: APIRequestContext, info: TestInfo) {
+  await connect(page);
+  await expect(page.getByRole('status').filter({ hasText: /P2P|Relay/ })).toBeVisible();
+  await page.getByRole('textbox', { name: '聊天消息' }).fill('继续检查');
+  const button = page.locator('.chat-model');
+  const label = button.locator('span').first();
+  const clipped = () => label.evaluate(node => node.scrollWidth > node.clientWidth);
+  const showModel = async (displayName: string) => {
+    await request.post(`${fixtureUrl}/test/composer`, { data: {
+      models: [{ ...persistentAstra, displayName }], model: persistentAstra.model, effort: 'ultra',
+    } });
+    await expect(label).toHaveText(`${displayName} · Ultra`);
+  };
+  await showModel(persistentAstra.displayName);
+  expect(await clipped()).toBe(false);
+  await screenshot(page, info, 'model-ultra');
+  const fontSize = () => label.evaluate(node => parseFloat(getComputedStyle(node).fontSize));
+  const initialSize = await fontSize();
+  await page.evaluate(() => {
+    localStorage.setItem('codex-switch:global-font-size', '18');
+    window.dispatchEvent(new Event('codex-switch:gui-appearance-changed'));
+  });
+  await expect.poll(fontSize).toBeGreaterThan(initialSize);
+  expect(await clipped()).toBe(false);
+  await screenshot(page, info, 'model-ultra-large');
+  await page.setViewportSize({ width: 480, height: 844 });
+  await showModel('Research / GPT-6.3-Astra');
+  expect(await clipped()).toBe(false);
+  await screenshot(page, info, 'model-wide');
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await clipped()).toBe(true);
+  await expect(button).toHaveAccessibleName(/Research .*GPT-6\.3-Astra · Ultra/);
+  await expect(page.locator('.chat-composer-submit')).toBeInViewport({ ratio: 1 });
+  await screenshot(page, info, 'model-narrow');
+  await button.tap();
+  await expect(page.getByRole('button', { name: '设置模型' })).toBeVisible();
+  await closeChatSettings(page);
+  await expect(button).toBeVisible();
+}
 
 export async function composerLayout(page: Page, info: TestInfo) {
   await connect(page);
