@@ -1,0 +1,22 @@
+@media (max-width: 860px) {
+  /* The keyboard and queue resize the message pane independently of the browser window. */
+  .chat-messages:has(.chat-message-content > .chat-empty) {
+    container: chat-welcome / size;
+    padding-block: 0;
+  }
+  .chat-message-content.is-empty:has(> .chat-empty) { padding-bottom: 0; }
+  .chat-message-content.is-empty > .chat-empty { flex: 1 0 auto; min-height: 0; }
+
+  /* Allow a two-line hint, plus a second title line and a third hint line on narrow screens.
+     The 28px icon and two 12px gaps are independent of the application font scale. */
+  @container chat-welcome (height < calc(52px + 5em)) or ((width < 15em) and (height < calc(52px + 8.5em))) {
+    .chat-empty .chat-empty-glyph { display: none; }
+    .chat-message-content.is-empty > .chat-empty { gap: 6px; }
+  }
+  @container chat-welcome (height < calc(6px + 4.8em)) or ((width < 15em) and (height < calc(6px + 8.5em))) {
+    .chat-empty > p { display: none; }
+  }
+  @container chat-welcome (height < 2em) or ((width < 15em) and (height < 4em)) {
+    .chat-empty > h2 { display: none; }
+  }
+}

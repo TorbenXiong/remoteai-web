@@ -1,5 +1,6 @@
 @import url("./chat/mobileSettings.css");
 @import url("./chat/mobileSidebar.css");
+@import url("./chat/mobileWelcome.css");
 @import url("./browser/downloadPreview.css");
 
 :root {

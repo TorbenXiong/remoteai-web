@@ -40,6 +40,37 @@ test.beforeEach(async ({ page, request }, info) => {
 
 
 test('keeps composer icons below single and multiline drafts', async ({ page }, info) => composerLayout(page, info));
+test('keeps the mobile new chat welcome readable as the keyboard resizes the message pane', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Phone welcome layout');
+  await connect(page);
+  await expect(page.getByText('欢迎回来', { exact: true })).toBeHidden();
+  const messages = page.locator('.chat-messages:visible');
+  const welcome = messages.locator('.chat-empty');
+  const input = page.getByRole('textbox', { name: '聊天消息' });
+  await input.focus();
+  const viewport = page.viewportSize()!;
+  const surroundingHeight = viewport.height - (await messages.boundingBox())!.height;
+  for (const [height, parts] of [[124, 3], [93, 2], [48, 1], [20, 0], [300, 3]] as const) {
+    await page.setViewportSize({ width: viewport.width, height: Math.round(surroundingHeight + height) });
+    const visible = welcome.locator('> :visible');
+    await expect(visible).toHaveCount(parts);
+    if (parts) await expect(welcome.locator('h2')).toBeInViewport({ ratio: 1 });
+    if (parts >= 2) await expect(welcome.locator('p')).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => messages.evaluate(node => node.scrollHeight - node.clientHeight)).toBe(0);
+    await expect(input).toBeFocused();
+  }
+  await page.setViewportSize({ width: 320, height: viewport.height });
+  await page.evaluate(() => {
+    localStorage.setItem('codex-switch:global-font-size', '24');
+    window.dispatchEvent(new Event('codex-switch:gui-appearance-changed'));
+  });
+  await expect.poll(() => welcome.locator('p').evaluate(node => node.clientHeight)).toBeGreaterThan(50);
+  const enlargedHeight = viewport.height - (await messages.boundingBox())!.height;
+  await page.setViewportSize({ width: 320, height: Math.round(enlargedHeight + 110) });
+  await expect(welcome.locator('h2')).toBeInViewport({ ratio: 1 });
+  await expect.poll(() => messages.evaluate(node => node.scrollHeight - node.clientHeight)).toBe(0);
+});
+
 test('only clips a mobile model label when the action row runs out of space', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'mobile', 'Phone composer layout');
   await mobileModelWidth(page, request, info);
