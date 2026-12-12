@@ -3,11 +3,11 @@
   "revision": "e881a2e5acf41274853203ff9005d33fe644bc08",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "815fd97b57f5ce612babd806355359284eedfada"
+    "revision": "5c1e529ac537ed7fbf8e95c04201fd7fbdc4cead"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "04603d3acc92d412b759747ae64eb3bee296409c"
+    "revision": "53f8dc3c5283943e0ea7a173baa34266b55d75af"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.104/remoteai-i18n-0.1.104.tgz",
   "files": {
@@ -2437,7 +2437,7 @@
     "shared/mind-map/useBrowserMap.ts": "7d05f62bbfc4df56ed08024baed84a8abaecdafb7fbe6abf871e5a1c9a875b06",
     "shared/mind-map/model.ts": "66b500d62bd772cf0c595f6b2651bd4f9c0ad151f7a28da5a54f9a1b01375310",
     "shared/mind-map/controller.ts": "ec9ee8ee04a061f5e802513c2a0e735631f265707fa986c4dd315104667ed729",
-    "shared/mind-map/bridge.ts": "5fcfce907f4b8babe53eab9321a332a39e4aa7ec08f5d1fbdc2fdf64331317d2",
+    "shared/mind-map/bridge.ts": "9ad654b3035b143b84d35977caf9053c2c39236e7e7946e0785c13a348a3246f",
     "shared/mind-map/browserAssets.ts": "e44296e61d17027ed56acbd295f27cbf4249c47d22685eb4f972198aa3312961",
     "shared/mind-map/transfer.ts": "0a9729490cf229f889a3362ad65d28067d694956bdc11d4b5d36e0879ec0869c",
     "shared/mailbox/MailRecipientField.tsx": "274d3dfb0f0c950dde5d7fab3805d7f44b3a7f9e8103bd91db36b857b4d45508",
