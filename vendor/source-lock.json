@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "b73d08b7acd9788ad5181da6d0f05f271ad3d950",
+  "revision": "d7bd897172aaf271f8a9fe4a1a323ba7026edd71",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "ae7be6a3dfde94ccaeaf1b782ac240d08ea0adc7"
+    "revision": "e947bddbab1a31898fa4f484dac8a9b0d9f32abc"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "53f8dc3c5283943e0ea7a173baa34266b55d75af"
+    "revision": "6d11a42351d6a36e28bd729439da7f6585502922"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.105/remoteai-i18n-0.1.105.tgz",
   "files": {
@@ -83,9 +83,9 @@
     "shared/remote-chat/views/composer.css": "5cd9bcade1caa03ca434f878905f4ab7feb17ffe93213f169ef63c7d07d81e85",
     "shared/remote-chat/views/composerDesktop.css": "9fa61d81fb5821e09442d9e9254def651073a65742a2ae487ff4100cb4693421",
     "shared/remote-chat/views/chatUsage.css": "41a77db3e64c76329db7ae002b046162c982b2048b876dbeee62c9b31a2f97cd",
-    "shared/conversation/sync/ConversationSyncPanel.tsx": "b64e5bfc96ee27a99eb6c041cf1f8a91e43fa3356f44a2bed91b9feda8f57e47",
+    "shared/conversation/sync/ConversationSyncPanel.tsx": "2ff17197c8cf67430291d9cb33b5c25c888c43ae110c471e235bdb31bf412359",
     "shared/conversation/sync/ConversationSyncDialog.tsx": "458a1fd4bd2ab371621eb00610ba364124340b11533978f24b9414d75f0aed76",
-    "shared/testing/conversationSyncFixture.ts": "b60e98f6dc8451a267e42ea1dd0fe79815e0f29d2a438c99f62502898e68b974",
+    "shared/testing/conversationSyncFixture.ts": "203d1b1cc6476aa9aecd1e4e6cf58c8acd8fce239b67018a145f8f1dbc866104",
     "shared/appearance/fontSize.ts": "b06503931507efe9633a80602c439791489e64f7483d121c10a770ca7b9eddd3",
     "shared/testing/SyncDownloadHarness.tsx": "d3058dd530a1ea628d572d6e3ae43ebb4a81d6849618ca94d1a60674cde8337a",
     "apps/desktop/e2e/deferred-tool-details-harness.tsx": "e194e9ed359720797d770632613e7fd1ac54405903cdeea4be81cc593554f476",
@@ -93,7 +93,7 @@
     "apps/desktop/e2e/diff-cache-harness.tsx": "7c4238a9bc224f410849c4b652a7bb6710945acd158e7a5623a168b02f528e6e",
     "shared/terminal/sshProfiles.ts": "d51e7b61af87973de7ddada79d6bc2e5e7ee1fc004b690ae6088b303973bd3ee",
     "shared/terminal/sshCredentials.ts": "0237763e11563418bbbbc1a2f06165c47cba99adbc235739e853309711f12ee0",
-    "shared/downloads/manager.ts": "82194fbb59f5b07a140a07528930a421ada039ad5f78fb9004a75e5abbea48bc",
+    "shared/downloads/manager.ts": "c79295517d22d96beb09aa724d2226b12e2ae21ccbf52ad396871284f67961ba",
     "shared/remote-chat/downloads.ts": "66c7d42d7cc62a736ea72475c2a5e1341d0a183df385f179e534c7dd8eda3c97",
     "shared/downloads/chunkRanges.ts": "51b12b692e51f8443af73ce031301cd2bf60fc7f963e115c2221482dbfc7b495",
     "shared/downloads/storage.ts": "dd2522f7f508e5da03c820cad45d364b0dffc729f883443d435050a6b8f8a467",
@@ -228,7 +228,7 @@
     "shared/localization/messages.ts": "339f9d011041be922d9ceb77276701ee054a14929ea5aae8c85a6abd3066d0bf",
     "shared/remote-chat/views/useComposerAttachments.ts": "374aac286be292f99e51b5fe730cc9fa4a04a0b98cb0f7c9eecc05fb044a8a64",
     "shared/conversation/sync/remote.ts": "4aae71577e1031194edc00eb06963baae53e1ad703cfaca2f887d3c24e6e0471",
-    "shared/conversation/sync/downloads.ts": "bd2fda3efaf6c0624da3f1d79eb6093f939a9e2ee096a4a165a61da4f2f7293f",
+    "shared/conversation/sync/downloads.ts": "afeedb7d9822e942942fb61df1bbe9b186b08a291d1e79aedb7ff77f4645703b",
     "shared/totp/entryList.ts": "c831f5edc2618d038a31c35070e22b5c2f7de889fdfa56b9237801b90b7b6664",
     "shared/remote-desktop/screenControl.ts": "78ad2f8c2d502b65dec6c74f7220b809ec9a611c61b4b56babc8839f8da76637",
     "shared/remote-desktop/useDeviceScreenControl.ts": "f1a724949193cfa132f3998ecdd50ee479c60df0e1d969ca95be29e67dd8e644",
@@ -2455,6 +2455,7 @@
     "shared/mind-map/editorSession.ts": "967cd21a6671b61cf3c6deba443e5bb8698cdec6b3f675c74c820cccb3a6883a",
     "shared/mind-map/voice.ts": "b6bd1adc29a867939e07a478787a23a6c81a9e12843933ad5372fdcc27ae7700",
     "shared/mind-map/workbook.ts": "e1b64242fda94f90939b37802b5caa5e12263e718d1841d255f0bd8ff2a60a6e",
-    "shared/mind-map/sheetOptions.ts": "1d8819759b62f0b8dc75496969ce73ea5149d0cea1f6b7b416f72950a765c1b3"
+    "shared/mind-map/sheetOptions.ts": "1d8819759b62f0b8dc75496969ce73ea5149d0cea1f6b7b416f72950a765c1b3",
+    "shared/conversation/sync/errors.ts": "c67efca429164a0b630523025a2f18821ee7fa50dcf7bb17adcce8a111c4d989"
   }
 }
