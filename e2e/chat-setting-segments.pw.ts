@@ -24,6 +24,29 @@ async function touchDrag(page: Page, from: Locator, to: Locator, cancel = false)
   await expect(cancel ? from : to).toBeChecked();
 }
 
+test('Astra keeps persistent last with an accessible name and a compact phone symbol', async ({ page }, info) => {
+  await page.goto('e2e/chat-settings-harness.html', { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  const group = page.getByRole('radiogroup', { name: '推理强度' });
+  const persistent = group.getByRole('radio', { name: '持续模式' });
+  await expect(persistent).toHaveCount(0);
+  await page.getByRole('button', { name: '设置模型' }).click();
+  await page.getByRole('radio', { name: 'GPT-6.3-Astra' }).click();
+  await expect(group.getByRole('radio').last()).toHaveAccessibleName('持续模式');
+  await expect(persistent).toHaveText(info.project.name === 'mobile' ? '∞' : '持续模式');
+  await touchDrag(page, group.getByRole('radio', { name: '极高' }), persistent);
+  await page.screenshot({ path: info.outputPath('astra-persistent.png'), animations: 'disabled' });
+  await persistent.press('ArrowLeft');
+  await expect(group.getByRole('radio', { name: 'Ultra' })).toBeChecked();
+  await page.keyboard.press('End');
+  await expect(persistent).toBeChecked();
+  if (info.project.name === 'mobile') {
+    await page.evaluate(() => document.documentElement.style.setProperty('--app-font-scale', '1.3'));
+    await group.scrollIntoViewIfNeeded();
+    expect(await group.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath('astra-large.png'), animations: 'disabled' });
+  }
+});
+
 test('compact settings support touch dragging, cancellation, clicking and keyboard selection', async ({ page }, info) => {
   await page.goto('e2e/chat-settings-harness.html');
   if (info.project.name === 'mobile') {
