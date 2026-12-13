@@ -42,6 +42,10 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
+          // Use fresh URLs for modules previously cached as immutable octet-stream responses.
+          assetFileNames: ({ names }) => names.some(name => name.endsWith(".mjs"))
+            ? "assets/modules/[name]-[hash][extname]"
+            : "assets/[name]-[hash][extname]",
           manualChunks: {
             antd: ["antd", "antd-mobile"],
             icons: ["lucide-react"],
