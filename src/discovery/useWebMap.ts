@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { useBrowserMap } from '../../../../shared/mind-map/useBrowserMap';
+import { useBrowserLibrary } from '../../../../shared/mind-map/useBrowserMap';
+import { catalogPath } from '../../../../shared/mind-map/library';
 import type { MapSync } from '../../../../shared/mind-map/model';
 import type { LoungeAttachmentManager } from '../../../../shared/lounge/attachmentManager';
 import { authorizedFetch } from '../api';
@@ -19,9 +20,10 @@ export function useWebMap(session: AuthSession | null, peers: LoungeAttachmentMa
     }
     return {
       loadLimits: signal => request('/sync/mind-map/limits', { signal }),
-      exchange: input => request('/sync/mind-map', { method: 'PUT',
-        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }),
+      listFiles: () => request(catalogPath, {}),
+      exchange: ({ fileId, ...input }) => request(fileId ? catalogPath + '/' + fileId : '/sync/mind-map', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }),
     };
   }, [scope]);
-  return useBrowserMap(scope, peers, sync, 'Web');
+  return useBrowserLibrary(scope, peers, sync, 'Web');
 }

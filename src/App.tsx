@@ -431,7 +431,7 @@ function AppShell() {
     mailUnread={mailUnread} pins={pins} onOpen={openDiscoveryTool} />;
   const otherPages = {
     mailbox: null,
-    'mind-map': page === 'mind-map' && <MindMapPage key={mindMap.options.scope} controller={mindMap}
+    'mind-map': page === 'mind-map' && <MindMapPage key={mindMap.options.scope} library={mindMap}
       html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
     browser: null,
     'remote-desktop': null,

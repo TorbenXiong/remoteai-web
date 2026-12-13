@@ -27,6 +27,7 @@ export default defineConfig(({ mode }) => {
       proxy: {
         "/auth": { target: apiTarget, ws: true },
         "/api/mailbox": apiTarget,
+        "/api/v1/mind-maps": apiTarget,
         "/sync": apiTarget,
         "/devices": apiTarget,
         "/admin/api": apiTarget,

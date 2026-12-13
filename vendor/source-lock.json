@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "458e700be8df2514c7dcc71c8e224ab671b0aecb",
+  "revision": "f518f6e97b132f23599fea13e90029f0f4284d36",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "08da937974b07d46e7c3459a922593aa0bf9efc2"
+    "revision": "23ac691bf6bb3e7dcdfcc10faa6c3b0b1ff85984"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "d94244e0020e9452fbedf541e5805206ce8dd55d"
+    "revision": "c3117762d7325804b67f50e537f1055c22963168"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.106/remoteai-i18n-0.1.106.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.107/remoteai-i18n-0.1.107.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -2433,11 +2433,11 @@
     "shared/mailbox/MailRefreshSettings.tsx": "cfa4fc6638c3036c7fa48578be2f2a53ff0cb49096f6181ed519ffd3687c9379",
     "shared/mailbox/useRefreshSettings.ts": "45f86e538163cc88fd468d0a3fb469600b191a8464b14aaecf25ba32aaf20efa",
     "shared/mailbox/folderPages.ts": "45e83e6811bfdfad5edbcb78d91a0bca45f9cf73ad241e42e89cbe29cc675fd3",
-    "shared/mind-map/MindMapPage.tsx": "7a9e1726614846f8c412b48b372a8d6a188e1ef158df53d7e5ddec2fb0281897",
-    "shared/mind-map/useBrowserMap.ts": "48cfe4955ae88c8fbf6667bbac01ed54562093f5d51c4459734553c2edd9a96f",
-    "shared/mind-map/model.ts": "af074c1cd86ec4b1508b9121ef36104be5d543180e4dbb65cf0a21f9f0ca68ca",
-    "shared/mind-map/controller.ts": "38f8b7d91368548e77be059efa4944a17e811aedb38b91899d122d13024cc59f",
-    "shared/mind-map/bridge.ts": "47614049b42056e173b9f19b6085f375870fccf7a0791d963d6fc44282afa869",
+    "shared/mind-map/MindMapPage.tsx": "6015e3d7b8e387b88651b7875e70c48322cab6beffa81302415422280f17792f",
+    "shared/mind-map/useBrowserMap.ts": "45cdd18fa8a4b84b55c40b206fa1402135b9a7133b7bc8fdedf2c0484c487e10",
+    "shared/mind-map/model.ts": "d3995515af81a422f85b0842d865c8dbf0d70893becab42a548c4828149c7081",
+    "shared/mind-map/controller.ts": "b53edd8f174a73302eefd3b7c44c98152d0c639f5f162ef17a7104fb6cc50ec7",
+    "shared/mind-map/bridge.ts": "eb291d5724d7a2feca5a9acf87bf09f35204ea2a2c780e32dca14a31bdd6e347",
     "shared/mind-map/browserAssets.ts": "a7a88525edc6c0d8daf45fb55211b8d5d957396a9281de44832e8e0edc21ce77",
     "shared/mind-map/transfer.ts": "a4fcef8e4e65ff918a82c0775b38fd09ab6fd27a07e0fc6794f77a575cf2d4f5",
     "shared/mailbox/MailRecipientField.tsx": "274d3dfb0f0c950dde5d7fab3805d7f44b3a7f9e8103bd91db36b857b4d45508",
@@ -2452,14 +2452,18 @@
     "shared/conversation/useReasoningDrag.ts": "71c2e49f1037e659d0be38d4e3429171f77ab80fa8b74b4e8914d2e63092bd29",
     "shared/conversation/ReasoningSlider.module.less": "b4160aad8ab563efc220dbf20b8208e263b809b9913a65c9da7359106e946447",
     "shared/mind-map/editorFiles.ts": "981673b7725d4ac293eca47c50be05e82ada1a6680f52e0c4dadcc9e5622740a",
-    "shared/mind-map/editorSession.ts": "a6b676d47cdef3d39fa75c7f425868423ab3d23dbd0114063a68cd540dff2b72",
+    "shared/mind-map/editorSession.ts": "a7b265e6f2c08605d0510a542bad49880685e2510cf247022ed83bb33bcd94cf",
     "shared/mind-map/voice.ts": "db9b7a75fc51114ad50e1f30b9e9eb7bf97fbe661102403911de16e5d6320b8a",
     "shared/mind-map/workbook.ts": "e1b64242fda94f90939b37802b5caa5e12263e718d1841d255f0bd8ff2a60a6e",
     "shared/mind-map/sheetOptions.ts": "b8a4c6b7a26ab133caaad223368f87feda1b02a044f5716cff1cd52843476545",
     "shared/conversation/sync/errors.ts": "c67efca429164a0b630523025a2f18821ee7fa50dcf7bb17adcce8a111c4d989",
     "shared/chat/mindMapLimits.ts": "517a960470f72855cf2877f4b12897604db3e3d60f616f28fc9f4eae901be84c",
     "shared/mind-map/limits.ts": "f97a4f0d87e40e172a9870d4643a39ada822b91804e1723b68be40e108e088aa",
-    "shared/mind-map/useMapImageViewer.ts": "05939ef4725a3792d57cdec618eea8351cc8160da192d6cfde623119a65f360e",
-    "shared/mind-map/images.ts": "fb6011e1a522de4d2d7543329027839e79d853f505fb688da9d33150896dbd41"
+    "shared/mind-map/useMapImageViewer.ts": "2685301a2935a8742525fbc51c76e95b4a390cb11bcbedb7f64b5febf0330bed",
+    "shared/mind-map/images.ts": "fb6011e1a522de4d2d7543329027839e79d853f505fb688da9d33150896dbd41",
+    "shared/mind-map/library.ts": "e5f1dd5bb88aff7adb994b3bd77d51ade142392a74e820dfef33db7bec03f999",
+    "shared/mind-map/librarySession.ts": "7dd34e3ce613f7c01a89360dc745ed41500288a53ef56dac344e822072303b62",
+    "shared/mind-map/mapCovers.ts": "fc800af260afe4ff0389dfeab341fbfa7a84920211f31b954b8f28705622a750",
+    "shared/mind-map/mapDownloads.ts": "ff77304df2bf868261d4434ba5ab0090246a1ed73c33485124b22906910cfbff"
   }
 }
