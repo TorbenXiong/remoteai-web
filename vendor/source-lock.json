@@ -9,7 +9,7 @@
     "repository": "https://github.com/piperhex/remoteai-native.git",
     "revision": "73ee9fb6aaaf6b9bdbea45658e41a26ffe07139f"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.108/remoteai-i18n-0.1.108.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.109/remoteai-i18n-0.1.109.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
