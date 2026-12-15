@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { notesPlugin } from '../../../shared/notes/notesPlugin';
 import { imageEditorPlugin } from '../../../shared/chat/imageEditorPlugin';
 import { fontSizePlugin } from '../../../shared/appearance/fontSizePlugin';
 import { pdfAssetsPlugin } from '../../../shared/file-preview/pdfAssetsPlugin';
@@ -14,7 +15,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, currentDir, "");
   const apiTarget = env.VITE_DEV_API_URL || "http://127.0.0.1:8080";
   return {
-    plugins: [react(), imageEditorPlugin(), pdfAssetsPlugin(), officeAssetsPlugin(), webVersionPlugin()],
+    plugins: [react(), notesPlugin(), imageEditorPlugin(), pdfAssetsPlugin(), officeAssetsPlugin(), webVersionPlugin()],
     css: { postcss: { plugins: [fontSizePlugin()] } },
     clearScreen: false,
     resolve: { dedupe: ['react', 'react-dom', 'antd', 'antd-mobile', '@ant-design/cssinjs', '@remoteai/i18n'] },
@@ -28,6 +29,7 @@ export default defineConfig(({ mode }) => {
         "/auth": { target: apiTarget, ws: true },
         "/api/mailbox": apiTarget,
         "/api/v1/mind-maps": apiTarget,
+        "/api/v1/notes": apiTarget,
         "/sync": apiTarget,
         "/devices": apiTarget,
         "/admin/api": apiTarget,

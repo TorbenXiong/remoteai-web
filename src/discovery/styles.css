@@ -15,6 +15,7 @@
 .discovery-row > span { flex: 1; min-width: 0; font-size: 17px; line-height: 1.53; overflow-wrap: anywhere; }
 .discovery-devices > svg:first-child { color: var(--app-info, #3984db); }
 .discovery-mailbox > svg:first-child,
+.discovery-notes > svg:first-child,
 .discovery-totp > svg:first-child,
 .discovery-token-summary > svg:first-child,
 .discovery-downloads > .download-count-icon { color: var(--app-accent, #07b775); }
@@ -43,6 +44,20 @@
   .mind-map-active .mobile-tabbar { position: static; flex: none; }
 }
 .mailbox-active .main-content { padding: 0; min-width: 0; }
+.app-shell.notes-active {
+  height: var(--chat-height, 100dvh); min-height: 0; overflow: hidden;
+}
+.notes-active .main-content { padding: 0; min-width: 0; }
+.notes-active .notes-page { --note-accent: var(--app-accent, #078762); }
+.notes-active .content-shell, .notes-active .main-content,
+.notes-active .primary-page-viewport, .notes-active .primary-page-track {
+  display: flex; flex-direction: column; flex: 1; min-height: 0; height: 100%;
+}
+@media (max-width: 860px) {
+  .app-shell.notes-active { display: flex; flex-direction: column; position: fixed; inset: var(--chat-top, 0) 0 auto; }
+  .notes-active .content-shell { padding-bottom: 0; height: auto; }
+  .notes-active .mobile-tabbar { position: static; flex: none; }
+}
 .mailbox-active .mailbox-page { height: 100dvh; }
 @media (max-width: 860px) {
   .app-shell.mailbox-active { position: fixed; inset: var(--chat-top, 0) 0 auto;
