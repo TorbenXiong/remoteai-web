@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "ede8f22646f11c61c5b87e4e33fa44743ae63e14",
+  "revision": "905e6b2cfefede5c7c8c6f597935cd3383816658",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "0fd6ea6851dec25a86afa8e66df5b15793044167"
+    "revision": "637be1a5e3bd8ae7fbd64878546b2f9e30f029a5"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -21,7 +21,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "f81ba589d9a7d45686b8e26da7a86283c8a7e569"
+    "revision": "1ba528e0485dc5c6d5ceaf766a84d49544d867c0"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.118/remoteai-i18n-0.1.118.tgz",
   "workbookEditor": {
@@ -1920,7 +1920,7 @@
     "shared/browser/data/PasswordCapture.tsx": "4f425e5fdaee71327fa66f50b128814df41a9669111778907d16708a97d0777c",
     "shared/browser/data/useBrowserRecords.ts": "bae7e1878ff759ced92bbfea731b59a8d3d7976b96cbf9390edac93dc99d7092",
     "shared/browser/data/channel.ts": "50d2a16d076b8b97ba068d518aa670f7d7ca4b71582fd3144ee0139e5a58d64a",
-    "shared/browser/data/store.ts": "39c841c88f51ccbecd2d3dde45eee71bc4fc9b39e931a1549d22850e15b752ff",
+    "shared/browser/data/store.ts": "04de61d64d318e5c7782309dcb563197666a1af1ed76ea2be4fb809c5a66a97d",
     "shared/browser/data/vault.ts": "2304274200f081f95d549f854b11273a8e9b5348e6d54a75080accd8b8658a61",
     "shared/browser/data/model.ts": "fa42deb87321ff72510a1fb47a9c1361b61c767be5f2c4a26bb7543d42182812",
     "shared/browser/data/presentation.ts": "892e829d0658421469fc0715494611add5f4be7fcc61e017854ac9bfa0bca5c5",
