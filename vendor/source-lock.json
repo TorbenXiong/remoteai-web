@@ -1,15 +1,22 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "ef3fe524b559bfd0c2df96a0cd82fcc12aadd3f2",
+  "revision": "c5b682759cc630d8547a504e5a12374fa808f246",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "f2294c443400fce7d17d8340807c1d4676c8b76e"
+    "revision": "17c850868ca72312d4fccc7e6d4d91390448a5d7"
+  },
+  "retainedTestSources": {
+    "repository": "https://github.com/piperhex/remoteai",
+    "revision": "ef3fe524b559bfd0c2df96a0cd82fcc12aadd3f2",
+    "paths": [
+      "apps/desktop/e2e/"
+    ]
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "056f69e9e2ae8e673278b2c9b3d377361c5e19a8"
+    "revision": "13eaf68c10cc3125996ea7bdac1da16aeb2ec332"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.113/remoteai-i18n-0.1.113.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.115/remoteai-i18n-0.1.115.tgz",
   "files": {
     "scripts/test-browser.mjs": "456d5b867ac937a571630f4a01cd37ded9380d519bee3011e8807480c0739733",
     "scripts/test-browser.d.mts": "0f13ced709be8e097af7d4038400129b64e5d400f62e9bea2a0371125ec4f70f",
@@ -2467,14 +2474,14 @@
     "shared/conversation/ComputerUseSetupAlert.tsx": "43999a4ab2db903be7c6f6c8cf9d651e3ab4f129c83c24d93dccc319b8794b78",
     "shared/conversation/ComputerUseSetupAlert.module.less": "d40e8f5d082920d778bc1dae422f57fe7a92a4e88ef5899b40e0859fe710f03a",
     "shared/cli-gui/filePrompt.ts": "707237e546072ebcbcbe58848a40417adb4d80e3fd2e37e92bb3ac8597bf873a",
-    "shared/notes/editor.js": "886a21904d5c8a93ef4170be3dacab177bbae32827b39ea0ea6a0a1c10ccb886",
-    "shared/notes/editor.css": "89f6640966f11787ecde6d057b021016fa680f020103bac2887ba9bfa2162875",
+    "shared/notes/editor.js": "fbae4349d4cdaac6214121c5340673d4b941dadab0e07d0f611a30dd95a5da3e",
+    "shared/notes/editor.css": "107dad3da05ab941a074a29d1fa0ef01500faf720cfcc46fefea929803f24d78",
     "shared/notes/notesPlugin.ts": "af37e9f39ec71d355371971d583d71d381e091b096a2d726803547c2aeef77c9",
     "shared/notes/NotesPage.tsx": "c5eef06712e6cad0697a0473bb67a53fe8929e16be7d39eae131f3c3d770fd73",
     "shared/notes/model.ts": "6c04085591ce4c244656a1ad0e4eb3508518cc2ab51fa6ca8e152ab1c0a4add1",
     "shared/notes/useBrowserNotes.ts": "8064c0d661033984901f9d453954b8042b4675dc30b64ce0e9f3c391238884cd",
     "shared/scripts/build-note-editor.d.mts": "a5ed8ffc213dde8b75809f6f83a217f84311b635a21fab8e834e7aeef65a4bdc",
-    "shared/scripts/build-note-editor.mjs": "7ba5b99f29adcf41f658f7f6da9ca8e0081bd5b1e0680ad17d41fd80ebab0fce",
+    "shared/scripts/build-note-editor.mjs": "c1a464be91179bf7d4a2498042c840512a711cd20e798be88dac21a368d0dc1e",
     "shared/notes/library.ts": "a1f35418094e7a408bf3367d34aae61be438a236ffe58c6b4d07686a39f13a3f",
     "shared/notes/useNotes.ts": "3bfcb58b25db4275704a04abddf70fecbdd2d8f4763df4dba58222ac37c9c3c1",
     "shared/notes/BrowserEditor.tsx": "d50a612b78abce4fa13486f0939195004682ec19b64e1f2974bb9fbe6cdb53a5",
@@ -2482,7 +2489,7 @@
     "shared/notes/browserStore.ts": "cda7be2648779a0142afefd52e0c919d393aba2a8791100af70fe15c53c9cea6",
     "shared/notes/transfer.ts": "9a45ab02bd1edfa185f17a3e94d9ccb240a1fd64e53abb3fa3dcace1b6409b4b",
     "shared/notes/reconcile.ts": "e0bcdebb1236725cba9f0ff6dfc2f5cf51566d4c87f0a685c7806aab7643dcec",
-    "shared/notes/document.ts": "e91d22cbf690d43e0242a29fae01e96538d6877e259dc501c52ddc85ca1de7a3",
+    "shared/notes/document.ts": "f38f6163955e126a4d3bae50f3995850e98c81e088591aa8a96342cf929c9bd8",
     "shared/notes/editorScrollbar.less": "8e3fa62021409deb0226a42ffeaf1ec9988897dc1197febd0dc841b15a018147",
     "shared/file-preview/hostedFrame.ts": "0a588e186ce902e52eca3973a11ab7beaa8cc80b61060f6f23aae472c48e7c9b",
     "shared/file-preview/useFrameStartup.ts": "a2d2d62da254754bd56426007cd5215c23aa363c366bc8d3f28ba8d997755700",
@@ -2498,11 +2505,14 @@
     "shared/mind-map/browserFiles.ts": "ba0697a294dba34b7a62d6873bc70187d03765ac6d5f14bcf57ee708b62e2abe",
     "shared/mind-map/fileSession.ts": "343c5f1816c8328b2d5f77a428724c15df238eb7f9ff7334580ddbe4461d53ea",
     "shared/mind-map/rmind.ts": "33a42ddec71dfcf40c3955c082ad45f1325415c879e1b094ce4467c573732dd1",
-    "shared/notes/tableMarkdown.js": "d6d431ab96524b33feae389046997989bebc2d515ab382f1d70af9f6fb46981c",
-    "shared/notes/editorTables.js": "48715cd8b9d16e8b4a0cb04cb42329c48c251efc33ca11eb7aab4ddddba33925",
-    "shared/notes/tablePopup.js": "ba4b410e650de5c495ae86877557fd5f75b059d2350841dbd47ef0156feb03ec",
-    "shared/notes/tablePopup.css": "f09aef0b96a71e5803aff40bf7a70a83e8d3668078ea94f3df6bb4514813f9ea",
+    "shared/notes/tableMarkdown.js": "9be5bf8fe3a9452105ae071944584c2915ce37a166a7c56f151d335045ff7044",
+    "shared/notes/editorTables.js": "772967ca8482c0ba105f7910a0d956a9a19879ecf454ca27db96c1cf13888320",
+    "shared/notes/tablePopup.js": "b497d741842c06a9c48df08f1b26ea4bd264b3d5db39ba1ed6b2efd15c0ebd75",
+    "shared/notes/tablePopup.css": "5af486517dd722563586a91ed81065c9d7ab34e15edc57b726b24559854d950f",
     "shared/mind-map/exportDownloads.ts": "7916cd049f197c2a31bbf9df7ff97d2881a931362aa1d1f618213a214146312c",
-    "shared/downloads/exportSource.ts": "9fe0405e71f36126e13b3430548527a44a9e5abf4b10b7fedb7b21ba5914d7f9"
+    "shared/downloads/exportSource.ts": "9fe0405e71f36126e13b3430548527a44a9e5abf4b10b7fedb7b21ba5914d7f9",
+    "shared/notes/editorFormatting.js": "82e6aa038daba9f111b8e455d258aadf8fff8b1ba2197ceab56645be0dbded20",
+    "shared/notes/tableToolbar.js": "74b97bc4f8514f52f29956cf7e4e1f0f2030e691b8cda6e7ccf7325367ac75bc",
+    "shared/notes/tableToolbar.css": "f9bbdf9c918c1f16c127b8ae50af4948a4607ed3720107bc0b94cb00a8e96168"
   }
 }
