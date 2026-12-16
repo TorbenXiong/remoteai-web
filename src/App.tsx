@@ -39,6 +39,7 @@ import { LoungePage } from '../../../shared/lounge/LoungePage';
 import { LoungeIcon, UnreadNavigationIcon } from '../../../shared/lounge/LoungeIcon';
 import { useWebLounge } from './lounge/useWebLounge';
 import { NotesPage } from '../../../shared/notes/NotesPage';
+import { WorkbooksPage } from '../../../shared/workbooks/WorkbooksPage';
 import { useWebNotes } from './discovery/useWebNotes';
 import { useWebMap } from './discovery/useWebMap';
 import { browserDocument } from '@remoteai/mind-elixir/browser.js';
@@ -421,7 +422,7 @@ function AppShell() {
 
   const pageDescriptions: Record<Exclude<AppPage,
     'chat' | 'downloads' | 'lounge' | 'browser' | 'mailbox' | 'token-summary' | 'files' | 'ssh' | 'mind-map' | 'notes'
-    | 'remote-desktop' | 'ports'>, string> = {
+    | 'remote-desktop' | 'ports' | 'workbooks'>, string> = {
     accounts: t("client.app.welcomeBackYourAccountsAtAGlance"),
     discover: t('client.discovery.title'),
     devices: t("client.app.viewAndControlYourDesktopDevices"), totp: t("client.app.manageAndSyncYour2faCodes"), settings: t("client.app.managePreferencesAndAccountSecurity"),
@@ -436,6 +437,7 @@ function AppShell() {
   const otherPages = {
     mailbox: null,
     notes: null,
+    workbooks: null,
     'mind-map': page === 'mind-map' && downloadScope && <MindMapPage key={mindMap.options.scope} library={mindMap}
       downloadOwner={downloadScope}
       html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
@@ -459,7 +461,7 @@ function AppShell() {
   const chatPageActive = page === 'chat' || page === 'ssh' || page === 'files' || page === 'ports';
   const shellClass = ['app-shell', chatPageActive && 'chat-active',
     page === 'remote-desktop' && 'remote-desktop-active', page === 'mind-map' && 'mind-map-active',
-    page === 'notes' && 'notes-active',
+    (page === 'notes' || page === 'workbooks') && 'notes-active',
     page === 'lounge' && 'lounge-active', page === 'mailbox' && 'mailbox-active', page === 'browser' && 'browser-active',
     (page === 'discover' || page === 'token-summary') && 'discovery-active',
     !menuVisible && 'main-menu-collapsed', page === 'chat' && chatFocused && 'chat-focused'].filter(Boolean).join(' ');
@@ -520,7 +522,7 @@ function AppShell() {
     <div className="content-shell">
       {page !== 'chat' && page !== 'downloads' && page !== 'lounge' && page !== 'browser' && page !== 'mailbox'
         && page !== 'token-summary' && page !== 'files' && page !== 'ssh' && page !== 'remote-desktop' && page !== 'mind-map'
-        && page !== 'notes' && page !== 'ports'
+        && page !== 'notes' && page !== 'ports' && page !== 'workbooks'
         && <header className="desktop-topbar"><div>
         <span>{pageTitle}</span><strong>{pageDescriptions[page]}</strong></div>
         <div>{page === 'totp' && <TotpSyncSwitch enabled={totpManager.cloudSyncEnabled}
@@ -551,7 +553,7 @@ function AppShell() {
         }}>
         {isDiscoveryPage(page)
           && !['files', 'ports', 'downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser',
-            'mailbox', 'mind-map', 'notes']
+            'mailbox', 'mind-map', 'notes', 'workbooks']
             .includes(page)
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
         {session && mailbox && (page === 'mailbox' || browserFromMail) &&
@@ -564,6 +566,10 @@ function AppShell() {
             downloads={{ owner: downloadScope ?? '', open: () => {
               downloadsBack.current = 'notes'; dispatch(pageChanged('downloads'));
             } }} />
+        </RetainedView>
+        <RetainedView active={page === 'workbooks'} key={'workbooks:' + notes.options.scope}>
+          <WorkbooksPage scope={notes.options.scope} owner={downloadScope ?? ''} mobile={!desktopLayout}
+            onBack={() => dispatch(pageChanged('discover'))} />
         </RetainedView>
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>

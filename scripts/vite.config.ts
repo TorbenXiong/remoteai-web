@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { notesPlugin } from '../../../shared/notes/notesPlugin';
+import { workbookPlugin } from '../../../shared/workbooks/workbookPlugin';
 import { imageEditorPlugin } from '../../../shared/chat/imageEditorPlugin';
 import { fontSizePlugin } from '../../../shared/appearance/fontSizePlugin';
 import { pdfAssetsPlugin } from '../../../shared/file-preview/pdfAssetsPlugin';
@@ -15,7 +16,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, currentDir, "");
   const apiTarget = env.VITE_DEV_API_URL || "http://127.0.0.1:8080";
   return {
-    plugins: [react(), notesPlugin(), imageEditorPlugin(), pdfAssetsPlugin(), officeAssetsPlugin(), webVersionPlugin()],
+    plugins: [react(), notesPlugin(), imageEditorPlugin(), pdfAssetsPlugin(), officeAssetsPlugin(), webVersionPlugin(),
+      workbookPlugin(new URL('../../../packages/xlsx-viewer/', import.meta.url))],
     css: { postcss: { plugins: [fontSizePlugin()] } },
     clearScreen: false,
     resolve: { dedupe: ['react', 'react-dom', 'antd', 'antd-mobile', '@ant-design/cssinjs', '@remoteai/i18n'] },

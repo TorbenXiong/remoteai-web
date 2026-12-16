@@ -17,6 +17,7 @@
 .discovery-mailbox > svg:first-child,
 .discovery-ports > svg:first-child,
 .discovery-notes > svg:first-child,
+.discovery-workbooks > svg:first-child,
 .discovery-totp > svg:first-child,
 .discovery-token-summary > svg:first-child,
 .discovery-downloads > .download-count-icon { color: var(--app-accent, #07b775); }
@@ -58,6 +59,8 @@
   .app-shell.notes-active { display: flex; flex-direction: column; position: fixed; inset: var(--chat-top, 0) 0 auto; }
   .notes-active .content-shell { padding-bottom: 0; height: auto; }
   .notes-active .mobile-tabbar { position: static; flex: none; }
+  .notes-active:has(.workbook-phone:not([hidden]) .workbook-editor:not([hidden])) .mobile-tabbar { display: none; }
+  .notes-active .workbook-phone:has(.workbook-editor:not([hidden])) { padding-bottom: env(safe-area-inset-bottom); }
 }
 .mailbox-active .mailbox-page { height: 100dvh; }
 @media (max-width: 860px) {
