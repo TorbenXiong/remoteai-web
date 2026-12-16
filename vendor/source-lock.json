@@ -3,7 +3,7 @@
   "revision": "c34617d4df54d5f1a11f81535a343671410e1a0e",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "b214c9aca30f41e5e447153fc8bb94c3d386eef0"
+    "revision": "ba70307b5760377ebdb64408f32d632b6c84dc01"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -21,7 +21,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "423487609a7d6ade50445ca6527f92ce87be7629"
+    "revision": "4c72c0a806237654cc7d7a79d229bfe6cc819252"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.119/remoteai-i18n-0.1.119.tgz",
   "workbookEditor": {
@@ -224,7 +224,7 @@
     "shared/totp/TotpSyncSwitch.tsx": "6fa39ad826906051fa6aca4095f3822be55f7e95d9530f0dd23246e9fd5f2e4a",
     "shared/downloads/DownloadCountIcon.tsx": "4d81eecdb5fc97c698c938ec276edd6864e5e910d0dd1b62f83c9c3018964b84",
     "shared/navigation/discovery.ts": "f6588fff62d63fb03d40368747c1c32c7161eb30d8ab49917066c470ed344494",
-    "shared/lounge/LoungePage.tsx": "0377a0e0e8a3743d3f4b2d2578a7bf3b0aef5738804e5e3bfceeaae51bf66c19",
+    "shared/lounge/LoungePage.tsx": "3f105bc5871f3b23f0969906bcfcbc6b4306cda2a123a5bb783df47f742ec58d",
     "shared/lounge/LoungeIcon.tsx": "79132d775b5be9e122e30d6ecc0930bb04b8a939c58645071a1738c0a3162e74",
     "shared/lounge/LoungeAvatar.tsx": "9fd1efd47cd846360f73f27977a971d245e34071e53977d1157f0944d36c6c26",
     "shared/lounge/accountLabel.ts": "1a7df4efab4db98672a83c9760a49dc6331979ef723ded48f9f599feac3ad6b8",
@@ -727,17 +727,17 @@
     "shared/lounge/LoungeModeration.tsx": "203cf136f8de41f32bbe9dc66f52216ff9836cbad1f3b80dc11021ce211eca54",
     "shared/lounge/LoungeSender.tsx": "1eac0fc848075a0130f35bd66442e45cedd2c03b3a6c1ec7ad7c6d9c8619f937",
     "shared/lounge/LoungeAvatarSettings.tsx": "413f5c50cd646388c738170b23fd17aa6090631af118a086c0b8551f9aabb836",
-    "shared/lounge/LoungeMessageBody.tsx": "d8cb49b427e505d8f090c48767e3ae4d43054637f5884cb6200d20211b8d5a1a",
-    "shared/lounge/LoungeHistory.tsx": "85d02e98a2a21a86d137ce7160dc489b1ae825edd942fc5d949e8739070f0b91",
+    "shared/lounge/LoungeMessageBody.tsx": "f4deaa4a280cd8f7f6b82083fc55b3fcfae06c6e6abcb5619e6a8554f494907d",
+    "shared/lounge/LoungeHistory.tsx": "7365430efbc77cf379e6dfc08ccb8be8660eea89032c4401d493cd49215f8af4",
     "shared/lounge/LoungePreview.tsx": "fb86963ff3a83e4239e17172c6c91aa902a098d54afdb7106078e041b11f9f66",
     "shared/lounge/reply.ts": "ac5d367eb0d062ec8334e804b351ae31a0ffd4a073aef8ddc6241c66a6856663",
     "shared/lounge/LoungePeople.tsx": "9ca3f6f802ce96b491a879b4984d70b238205d4ad4f60ec8d73cb67a7b9d688e",
     "shared/lounge/LoungeNewChat.tsx": "30b01ac7802976144fcf968172662c27108a0a07e8dfb9d0c479ef8fd2401732",
     "shared/lounge/LoungeBlockDialog.tsx": "4b63b05e500e2451f89ac1ed8fd954f5f03c24200c732316c952433994c5ebd4",
     "shared/lounge/contacts.ts": "0e714ae8250c1a2fe0869e445515e39985b55209e7a21ba71d13dfa4f918f61b",
-    "shared/lounge/lounge.css": "dcee42e8f0116362e5a6b5040b28d71fcbde228c1c3f1d13e04b2af5edf49fc4",
+    "shared/lounge/lounge.css": "7f44e042d5fec2023ca4b37246bb350b68c07673d55b5e8cc332ef9540d0646e",
     "shared/lounge/people.css": "a9ed447b6eee847456c80b381beae7aab9cbd151e49482ea4ce8cb44448a54dd",
-    "shared/lounge/MobileLoungePage.tsx": "2d50604d526297892afb5a139a4b76c775035b04507b35648e46cd4b62565481",
+    "shared/lounge/MobileLoungePage.tsx": "fb23df3a0aeb4d460dead861f2c58c28ec391ccff538b55545537efd9d9f3099",
     "shared/lounge/archive.ts": "bef1a5a1cdfcc725d011aacb66b3cac33b2e9222fd7e051433daa3e178b05b34",
     "shared/lounge/useLoungeNavigation.ts": "9378ac004636c42c2f795d41fb2cffb3f30e645057da5a2c25e0ab3abc58c881",
     "shared/lounge/scrollToMessage.ts": "76e41636190800e6b4356865b92f9acb3d2de905582b5ab6256fd5ed3e45b10d",
@@ -1273,8 +1273,8 @@
     "shared/lounge/LoungeMessageMenu.tsx": "72ad4e64ec2ae5170c293768a6b19c4ca7a9948e7f137271025dc7a715d98600",
     "shared/lounge/LoungeDeliveryStatus.tsx": "25fc2a44b931834943ad3dce2997a46c487240143f454c291f38dc6490528cc6",
     "shared/lounge/useGroupReadObserver.ts": "03ee0790ddc55a1b1a933f198056e82d7b388e6832d951db60d0eafed1c9fd68",
-    "shared/lounge/MobileLoungeHistory.tsx": "5bb6c0204a3c5067651e048dfb103d75540ea40127c4415e037148fe5ab0d0c1",
-    "shared/lounge/DesktopLoungeHistory.tsx": "7ba73e2fe07142abbf3595ad663ee54cb7bb6dce08c9c84c02a477b216992982",
+    "shared/lounge/MobileLoungeHistory.tsx": "b80d9df5d3363c8fdb19d7fb873942f5a348d7089802328352662910c5af1727",
+    "shared/lounge/DesktopLoungeHistory.tsx": "0331234e5ee8dc9f1fccc25d89434e6f153dd7db3a6e8efefc6350b02d06d8b2",
     "shared/chat/ImageViewerFrame.tsx": "89f3b64a79ebd46250ce7df02da0b162989ec3e3ed6b1b443e8bcebda255f523",
     "shared/lounge/saveImage.ts": "7e4d300f5ee22b038407bbcb86c6acfabe6ae318142c05a9aabe4a7eacce93d3",
     "shared/lounge/clipboard.ts": "ccbb84ab25f7db02a67580d269af48a4e9bef9c39507b5b502ccab4b91df2c87",
@@ -1284,7 +1284,7 @@
     "shared/lounge/LoungeUnreadBadge.tsx": "7dc93804b032ac162bf36bf258f035704099c8b2a1e2729fdae81b68d58d8172",
     "shared/lounge/useNewLoungeChat.ts": "c847e97a7a7659497da426aa391e1773463d32b25cd5989aed084d896f04836e",
     "shared/lounge/DesktopLoungeNewChat.tsx": "37aa7e24d68ecd6068610591b53acbfae5b1e4813b6010b7f16fdfe41605776a",
-    "shared/lounge/useMobileLounge.ts": "8fc66ec816865d928be06d4a07c54d8fbae01a6b4315892f6f2080a84c4dc122",
+    "shared/lounge/useMobileLounge.ts": "d3233c4fcdd0b9d05b539dbb2ccf8d88573a3603169dc5fcfa97e479b10ee225",
     "shared/lounge/clientPresence.ts": "7357d40173fefb7041ceb13495db98ba1373373b87118ecb7f0668da763e8c69",
     "shared/lounge/MobileLoungeChats.tsx": "bf205d52092bc3674fc373cfd11d7b8cab15ca188b2ae4f008bca8a790688f23",
     "shared/lounge/MobileLoungeThread.tsx": "9d11f5fec6a70d1dab632f1ce940e5fa89f5bbb1901340bfdc1ae85f158d46b4",
@@ -1868,7 +1868,7 @@
     "shared/chat/ImageAttachments.module.less": "51badab09b1171a9d49dfca213ca521bff1f8f7519eb67f3288254fee0b99062",
     "shared/remote-chat/views/ChatRequestError.tsx": "16de742ede189f8d363b824f4191aba2cc2375a476db62009af70bf5a549b8e7",
     "shared/conversation/turnMessageGroups.ts": "1e592c4fefe1dc137d76b3fc33feb669a338b0a1295c6aa23293fbefddd6ba58",
-    "shared/browser/BrowserPage.tsx": "678e16616af1dac3148f5b6b15a6dec01c84dd1a6b11ec92f69e106406b0ae17",
+    "shared/browser/BrowserPage.tsx": "c07d4a5bef85e17c5b918cd7ed76ed9d547f7fc866f306ae5ac7eddc4ee85030",
     "shared/browser/bookmarks/context.tsx": "b59a30211164574668cef6363ca9b11a2c21f859a015cbf57cd99da099849418",
     "shared/browser/browserPage.css": "4bf914a8723da1543a1963e58c051daad547f5eb0979110e41d3bae406288cf5",
     "shared/browser/bookmarks/channel.ts": "d86a18bbebc35d1786ed119d05f835a4f109ef867b474069b9fe1622588ce39b",
@@ -2593,6 +2593,9 @@
     "shared/replicas/useRefresh.ts": "49842bfa2e1ba85a3bd6c3fa321f90464bcaa33f00637b15f518b13cf32f5ced",
     "shared/replicas/reconcile.ts": "796f6d9538dd8cdcc904a632a3b6610fe6a83ea33c51dafa221bd2e426aa1a9a",
     "shared/boards/markup.ts": "612438b858253f31f36a815e2261f5e2f506993dfe4b2149be7a039a145c5069",
-    "packages/excalidraw/editor.txt": "dbf2a445bf20050dd701fa3b63bd4b055d5325f3319ffa6997fa8119aead18a2"
+    "packages/excalidraw/editor.txt": "dbf2a445bf20050dd701fa3b63bd4b055d5325f3319ffa6997fa8119aead18a2",
+    "shared/lounge/LoungeMessageText.tsx": "3dea4ff17dce5233d65fc41b2ace4bad4b6b9522d81262f812b6211339ef6653",
+    "shared/browser/hostedStandalone.ts": "df7f7afea06deca9988cd97a453abe81c2afde54c3da0151f6fbef6bba1ce33e",
+    "shared/lounge/messageLinks.ts": "cadf30dff0296c0b27037792e47662a9275a610a56d30341692e00eff44ad575"
   }
 }

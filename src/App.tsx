@@ -54,7 +54,7 @@ import { useWebsiteDownloads } from './downloads/useWebsiteDownloads';
 import { useMailDownloads } from './downloads/useMailDownloads';
 import { BrowserNavigationProvider } from '../../../shared/browser/BrowserNavigationProvider';
 import { RetainedView } from '../../../shared/RetainedView';
-import { ArrowLeft, Globe, Monitor } from 'lucide-react';
+import { Globe, Monitor } from 'lucide-react';
 import { LoungeAvatar } from '../../../shared/lounge/LoungeAvatar';
 import { accountLabel } from '../../../shared/lounge/accountLabel';
 import { downloadOwner } from '../../../shared/downloads/manager';
@@ -347,7 +347,8 @@ function AppShell() {
   const discoveryUnread = lounge.state.unread + mailUnread;
   useAppBadge(unreadBadge.count, !desktopLayout);
   const [browserTabBarHost, setBrowserTabBarHost] = useState<HTMLDivElement | null>(null);
-  const browserFromMail = page === 'browser' && previousPage === 'mailbox';
+  const browserReturnPage = page === 'browser' && (previousPage === 'mailbox' || previousPage === 'lounge')
+    ? previousPage : undefined;
   const downloadsBack = useRef<'discover' | 'browser' | 'notes'>('discover');
   const openBrowserDownloads = useCallback(() => {
     downloadsBack.current = 'browser';
@@ -445,8 +446,7 @@ function AppShell() {
       html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
     browser: null,
     'remote-desktop': null,
-    lounge: <LoungePage controller={lounge.controller} mobile={!desktopLayout}
-      onBack={() => dispatch(pageChanged('discover'))} />,
+    lounge: null,
     discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null, ports: null,
     downloads: session && <><WebSyncDownloads session={session} devices={devices} />
       <DownloadManagerPage owner={downloadOwner(session)} fromDiscovery={downloadsBack.current === 'discover'}
@@ -559,7 +559,10 @@ function AppShell() {
             'mailbox', 'mind-map', 'notes', 'boards', 'workbooks']
             .includes(page)
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
-        {session && mailbox && (page === 'mailbox' || browserFromMail) &&
+        {(page === 'lounge' || browserReturnPage === 'lounge') &&
+          <LoungePage controller={lounge.controller} mobile={!desktopLayout} active={page === 'lounge'}
+            onBack={() => dispatch(pageChanged('discover'))} />}
+        {session && mailbox && (page === 'mailbox' || browserReturnPage === 'mailbox') &&
           <div style={{ display: page === 'mailbox' ? 'contents' : 'none' }}>
             <WebMailbox key={JSON.stringify([session.baseUrl, session.email, mailOpenCount])} session={session} client={mailbox} notificationAction={mailNotificationAction}
               active={page === 'mailbox'} onBack={() => dispatch(pageChanged('discover'))} />
@@ -580,11 +583,9 @@ function AppShell() {
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>
             <BrowserPage onReferenced={() => dispatch(pageChanged('chat'))} language={language} active={page === 'browser'}
-              sidebarToggle={<>{toggleInBrowser && menuToggle}{browserFromMail && <button type="button"
-                title={t('client.mail.back')} aria-label={t('client.mail.back')} onClick={() => dispatch(pageChanged('mailbox'))}>
-                <ArrowLeft size={17} /></button>}</>} tabBarHost={browserTabBarHost}
-              homeBaseUrl={session?.baseUrl}
-              returnAtStart={browserFromMail} onClose={() => dispatch(pageChanged(browserFromMail ? 'mailbox' : 'discover'))} />
+              sidebarToggle={toggleInBrowser && menuToggle} tabBarHost={browserTabBarHost}
+              homeBaseUrl={session?.baseUrl} returnTo={browserReturnPage}
+              onClose={() => dispatch(pageChanged(browserReturnPage ?? 'discover'))} />
           </WebsiteDownloadsContext.Provider>
         </RetainedView>
         {session && <RetainedView active={page === 'remote-desktop'}
