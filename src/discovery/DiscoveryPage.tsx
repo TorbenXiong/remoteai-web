@@ -2,7 +2,6 @@ import { ChevronLeft, ChevronRight, Compass } from 'lucide-react';
 import { resources } from '@remoteai/i18n/desktop';
 import { DiscoveryCard } from '../../../../shared/navigation/DiscoveryCard';
 import type { DiscoveryPins } from '../../../../shared/navigation/useDiscoveryPins';
-import type { DiscoveryPage as DiscoveryDestination } from '../../../../shared/navigation/discovery';
 import { t, useLanguage } from '../../../../shared/localization/browserClient';
 import { DownloadCountIcon } from '../../../../shared/downloads/DownloadCountIcon';
 import { LoungeIcon, UnreadNavigationIcon } from '../../../../shared/lounge/LoungeIcon';
@@ -18,7 +17,7 @@ export function DiscoveryPage({ owner, loungeUnread = 0, mailUnread = 0, pins, o
   loungeUnread?: number;
   mailUnread?: number;
   pins: DiscoveryPins<DesktopDiscoveryTool>;
-  onOpen: (page: Exclude<DiscoveryDestination, 'port-mappings'>) => void;
+  onOpen: (page: typeof webDiscoveryEntries[number]['page']) => void;
 }) {
   const language = useLanguage();
   const desktop = useDesktopLayout();

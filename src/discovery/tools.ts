@@ -1,9 +1,10 @@
 import { BarChart3, Coffee, Download, EthernetPort, FileSpreadsheet, FolderOpen, Globe, Laptop, LayoutGrid, Mail,
-  Network, NotebookPen, Server, ShieldCheck, Terminal } from 'lucide-react';
-import { discoveryEntries } from '../../../../shared/navigation/discovery';
+  Network, NotebookPen, Presentation, Server, ShieldCheck, Terminal } from 'lucide-react';
+import { discoveryEntriesFor } from '../../../../shared/navigation/discovery';
 
 export const discoveryIcons = {
   ports: EthernetPort,
+  boards: Presentation,
   notes: NotebookPen,
   workbooks: LayoutGrid,
   'mind-map': Network,
@@ -12,7 +13,7 @@ export const discoveryIcons = {
 };
 export const desktopDiscoveryIcons = { ...discoveryIcons, workbooks: FileSpreadsheet, devices: Laptop, ssh: Server };
 
-export const webDiscoveryEntries = discoveryEntries.filter(entry => entry.page !== 'port-mappings');
+export const webDiscoveryEntries = discoveryEntriesFor(discoveryIcons);
 export const desktopDiscoveryEntries = webDiscoveryEntries.filter(entry =>
   entry.page !== 'files' && entry.page !== 'lounge');
 export type DesktopDiscoveryTool = typeof desktopDiscoveryEntries[number]['page'];

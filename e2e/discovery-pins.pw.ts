@@ -9,7 +9,9 @@ test('Discover pins control desktop shortcuts and preserve phone navigation', as
   const gallery = page.locator('.discovery-page:visible');
   if (info.project.name === 'mobile') {
     await expect(gallery.locator('button[aria-pressed]')).toHaveCount(0);
-    await expect(gallery.getByRole('button')).toHaveCount(11);
+    await expect(gallery.getByRole('button')).toHaveCount(13);
+    await expect(gallery.getByRole('button', { name: '表格', exact: true })).toBeVisible();
+    await expect(gallery.getByRole('button', { name: '画板', exact: true })).toBeVisible();
     await expect(gallery.getByRole('button', { name: '端口管理', exact: true })).toBeVisible();
     await expect(gallery.getByRole('button', { name: '邮箱', exact: true })).toBeVisible();
     await gallery.getByRole('button', { name: '2FA', exact: true }).click();
@@ -43,7 +45,9 @@ test('Discover pins control desktop shortcuts and preserve phone navigation', as
     if (await add.count()) await add.click();
   }
   await expect(gallery).toBeVisible();
-  await expect(gallery.locator('button[aria-pressed="true"]')).toHaveCount(10);
+  await expect(gallery.locator('button[aria-pressed="true"]')).toHaveCount(12);
+  await expect(sidebar.getByRole('button', { name: '画板', exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('button', { name: '表格', exact: true })).toBeVisible();
   await expect(sidebar.getByRole('button', { name: '邮箱', exact: true })).toBeVisible();
   await expect.poll(() => sidebar.evaluate(nav => nav.scrollHeight > nav.clientHeight)).toBe(true);
   await sidebar.hover();

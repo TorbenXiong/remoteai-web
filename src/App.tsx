@@ -38,9 +38,10 @@ import { DownloadManagerPage } from './downloads/DownloadManagerPage';
 import { LoungePage } from '../../../shared/lounge/LoungePage';
 import { LoungeIcon, UnreadNavigationIcon } from '../../../shared/lounge/LoungeIcon';
 import { useWebLounge } from './lounge/useWebLounge';
+import { BoardsPage } from '../../../shared/boards/BoardsPage';
 import { NotesPage } from '../../../shared/notes/NotesPage';
 import { WorkbooksPage } from '../../../shared/workbooks/WorkbooksPage';
-import { useWebNotes } from './discovery/useWebNotes';
+import { useWebLibraries } from './discovery/useWebLibraries';
 import { useWebMap } from './discovery/useWebMap';
 import { browserDocument } from '@remoteai/mind-elixir/browser.js';
 import mapScriptUrl from '@remoteai/mind-elixir/runtime.js?url';
@@ -325,7 +326,7 @@ function AppShell() {
   const dispatch = useAppDispatch();
   const { session } = useAppSelector((state) => state.auth);
   const lounge = useWebLounge(session);
-  const notes = useWebNotes(session, lounge.controller.attachments);
+  const { notes, boards } = useWebLibraries(session, lounge.controller.attachments);
   const mindMap = useWebMap(session, lounge.controller.attachments);
   const { page, previousPage, profile, devices, refreshing, error } = useAppSelector((state) => state.data);
   const [desktopDeviceId, setDesktopDeviceId] = useState<string>();
@@ -422,7 +423,7 @@ function AppShell() {
 
   const pageDescriptions: Record<Exclude<AppPage,
     'chat' | 'downloads' | 'lounge' | 'browser' | 'mailbox' | 'token-summary' | 'files' | 'ssh' | 'mind-map' | 'notes'
-    | 'remote-desktop' | 'ports' | 'workbooks'>, string> = {
+    | 'remote-desktop' | 'ports' | 'boards' | 'workbooks'>, string> = {
     accounts: t("client.app.welcomeBackYourAccountsAtAGlance"),
     discover: t('client.discovery.title'),
     devices: t("client.app.viewAndControlYourDesktopDevices"), totp: t("client.app.manageAndSyncYour2faCodes"), settings: t("client.app.managePreferencesAndAccountSecurity"),
@@ -436,6 +437,7 @@ function AppShell() {
     mailUnread={mailUnread} pins={pins} onOpen={openDiscoveryTool} />;
   const otherPages = {
     mailbox: null,
+    boards: null,
     notes: null,
     workbooks: null,
     'mind-map': page === 'mind-map' && downloadScope && <MindMapPage key={mindMap.options.scope} library={mindMap}
@@ -461,6 +463,7 @@ function AppShell() {
   const chatPageActive = page === 'chat' || page === 'ssh' || page === 'files' || page === 'ports';
   const shellClass = ['app-shell', chatPageActive && 'chat-active',
     page === 'remote-desktop' && 'remote-desktop-active', page === 'mind-map' && 'mind-map-active',
+    page === 'boards' && 'boards-active',
     (page === 'notes' || page === 'workbooks') && 'notes-active',
     page === 'lounge' && 'lounge-active', page === 'mailbox' && 'mailbox-active', page === 'browser' && 'browser-active',
     (page === 'discover' || page === 'token-summary') && 'discovery-active',
@@ -522,7 +525,7 @@ function AppShell() {
     <div className="content-shell">
       {page !== 'chat' && page !== 'downloads' && page !== 'lounge' && page !== 'browser' && page !== 'mailbox'
         && page !== 'token-summary' && page !== 'files' && page !== 'ssh' && page !== 'remote-desktop' && page !== 'mind-map'
-        && page !== 'notes' && page !== 'ports' && page !== 'workbooks'
+        && page !== 'notes' && page !== 'boards' && page !== 'ports' && page !== 'workbooks'
         && <header className="desktop-topbar"><div>
         <span>{pageTitle}</span><strong>{pageDescriptions[page]}</strong></div>
         <div>{page === 'totp' && <TotpSyncSwitch enabled={totpManager.cloudSyncEnabled}
@@ -553,7 +556,7 @@ function AppShell() {
         }}>
         {isDiscoveryPage(page)
           && !['files', 'ports', 'downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser',
-            'mailbox', 'mind-map', 'notes', 'workbooks']
+            'mailbox', 'mind-map', 'notes', 'boards', 'workbooks']
             .includes(page)
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
         {session && mailbox && (page === 'mailbox' || browserFromMail) &&
@@ -561,6 +564,9 @@ function AppShell() {
             <WebMailbox key={JSON.stringify([session.baseUrl, session.email, mailOpenCount])} session={session} client={mailbox} notificationAction={mailNotificationAction}
               active={page === 'mailbox'} onBack={() => dispatch(pageChanged('discover'))} />
           </div>}
+        <RetainedView active={page === 'boards'} key={'boards:' + boards.options.scope}>
+          <BoardsPage library={boards} mobile={!desktopLayout} onBack={() => dispatch(pageChanged('discover'))} />
+        </RetainedView>
         <RetainedView active={page === 'notes'} key={'notes:' + notes.options.scope}>
           <NotesPage library={notes} mobile={!desktopLayout} onBack={() => dispatch(pageChanged('discover'))}
             downloads={{ owner: downloadScope ?? '', open: () => {

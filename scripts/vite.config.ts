@@ -2,6 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { boardsPlugin } from '../../../shared/boards/boardsPlugin';
 import { notesPlugin } from '../../../shared/notes/notesPlugin';
 import { workbookPlugin } from '../../../shared/workbooks/workbookPlugin';
 import { imageEditorPlugin } from '../../../shared/chat/imageEditorPlugin';
@@ -17,6 +18,7 @@ export default defineConfig(({ mode }) => {
   const apiTarget = env.VITE_DEV_API_URL || "http://127.0.0.1:8080";
   return {
     plugins: [react(), notesPlugin(), imageEditorPlugin(), pdfAssetsPlugin(), officeAssetsPlugin(), webVersionPlugin(),
+      boardsPlugin(new URL('../../../packages/excalidraw/', import.meta.url)),
       workbookPlugin(new URL('../../../packages/xlsx-viewer/', import.meta.url))],
     css: { postcss: { plugins: [fontSizePlugin()] } },
     clearScreen: false,
@@ -32,6 +34,7 @@ export default defineConfig(({ mode }) => {
         "/api/mailbox": apiTarget,
         "/api/v1/mind-maps": apiTarget,
         "/api/v1/notes": apiTarget,
+        "/api/v1/boards": apiTarget,
         "/sync": apiTarget,
         "/devices": apiTarget,
         "/admin/api": apiTarget,

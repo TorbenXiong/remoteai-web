@@ -140,6 +140,7 @@ for (const mode of ['light', 'dark'] as const) {
     await page.route('**/api/mailbox/providers', route => route.fulfill({ json: { providers: ['qq', 'gmail'] } }));
     await page.route('**/api/mailbox/accounts', route => route.fulfill({ json: { accounts: [] } }));
     await request.post(`${fixtureUrl}/test/reset`);
+    await page.route('**/api/v1/boards', route => route.fulfill({ json: { entries: [] } }));
     await page.route('**/sync/ssh-profiles**', route => route.fulfill({ json: [] }));
     await login(page);
     await connect(page);
@@ -149,7 +150,9 @@ for (const mode of ['light', 'dark'] as const) {
     await navigate(page, '发现');
     const list = page.locator('.discovery-list');
     const entries = await list.locator('button').allTextContents();
-    expect(entries).toHaveLength(11);
+    expect(entries).toHaveLength(13);
+    expect(entries.map(label => label.trim())).toContain('表格');
+    expect(entries.map(label => label.trim())).toContain('画板');
     expect(entries.map(label => label.trim())).toContain('端口管理');
     expect(entries.map(label => label.trim())).toContain('邮箱');
     for (const [index, label] of entries.entries()) {
