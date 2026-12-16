@@ -421,7 +421,7 @@ function AppShell() {
 
   const pageDescriptions: Record<Exclude<AppPage,
     'chat' | 'downloads' | 'lounge' | 'browser' | 'mailbox' | 'token-summary' | 'files' | 'ssh' | 'mind-map' | 'notes'
-    | 'remote-desktop'>, string> = {
+    | 'remote-desktop' | 'ports'>, string> = {
     accounts: t("client.app.welcomeBackYourAccountsAtAGlance"),
     discover: t('client.discovery.title'),
     devices: t("client.app.viewAndControlYourDesktopDevices"), totp: t("client.app.manageAndSyncYour2faCodes"), settings: t("client.app.managePreferencesAndAccountSecurity"),
@@ -443,7 +443,7 @@ function AppShell() {
     'remote-desktop': null,
     lounge: <LoungePage controller={lounge.controller} mobile={!desktopLayout}
       onBack={() => dispatch(pageChanged('discover'))} />,
-    discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null,
+    discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null, ports: null,
     downloads: session && <><WebSyncDownloads session={session} devices={devices} />
       <DownloadManagerPage owner={downloadOwner(session)} fromDiscovery={downloadsBack.current === 'discover'}
         onOpenMap={read => { mindMap.openDownload(read); dispatch(pageChanged('mind-map')); }}
@@ -456,7 +456,8 @@ function AppShell() {
   };
   const pageTitle = page === 'devices' ? t('client.app.devices')
     : page === 'totp' ? t('client.discovery.twoFactor') : navItems.find(item => item.key === page)?.label;
-  const shellClass = ['app-shell', (page === 'chat' || page === 'ssh' || page === 'files') && 'chat-active',
+  const chatPageActive = page === 'chat' || page === 'ssh' || page === 'files' || page === 'ports';
+  const shellClass = ['app-shell', chatPageActive && 'chat-active',
     page === 'remote-desktop' && 'remote-desktop-active', page === 'mind-map' && 'mind-map-active',
     page === 'notes' && 'notes-active',
     page === 'lounge' && 'lounge-active', page === 'mailbox' && 'mailbox-active', page === 'browser' && 'browser-active',
@@ -519,7 +520,7 @@ function AppShell() {
     <div className="content-shell">
       {page !== 'chat' && page !== 'downloads' && page !== 'lounge' && page !== 'browser' && page !== 'mailbox'
         && page !== 'token-summary' && page !== 'files' && page !== 'ssh' && page !== 'remote-desktop' && page !== 'mind-map'
-        && page !== 'notes'
+        && page !== 'notes' && page !== 'ports'
         && <header className="desktop-topbar"><div>
         <span>{pageTitle}</span><strong>{pageDescriptions[page]}</strong></div>
         <div>{page === 'totp' && <TotpSyncSwitch enabled={totpManager.cloudSyncEnabled}
@@ -542,13 +543,15 @@ function AppShell() {
             acceptDownload={(page === 'downloads' || page === 'files') && !desktopLayout}
             openAccounts={openAccounts}
             filesBack={page === 'files' ? () => dispatch(pageChanged('discover')) : undefined}
-            active={page === 'chat' || page === 'ssh' || page === 'files'} tokenSummary={page === 'token-summary'}
+            portsBack={page === 'ports' ? () => dispatch(pageChanged('discover')) : undefined}
+            active={chatPageActive} tokenSummary={page === 'token-summary'}
             sshDiscovery={page === 'ssh'} closeSshDiscovery={() => dispatch(pageChanged('discover'))}
             closeTokenSummary={() => dispatch(pageChanged('discover'))} />,
           accounts: otherPages.accounts, discover: discoveryPage, settings: otherPages.settings,
         }}>
         {isDiscoveryPage(page)
-          && !['files', 'downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser', 'mailbox', 'mind-map', 'notes']
+          && !['files', 'ports', 'downloads', 'token-summary', 'lounge', 'totp', 'devices', 'ssh', 'browser',
+            'mailbox', 'mind-map', 'notes']
             .includes(page)
           && <DiscoveryBackButton onBack={() => dispatch(pageChanged('discover'))} />}
         {session && mailbox && (page === 'mailbox' || browserFromMail) &&

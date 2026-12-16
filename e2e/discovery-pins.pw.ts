@@ -2,12 +2,15 @@ import { expect, test } from '@playwright/test';
 import { login, navigate, screenshot } from './chat-helpers';
 
 test('Discover pins control desktop shortcuts and preserve phone navigation', async ({ page }, info) => {
+  // The first navigation can include a cold Vite transform of the standalone Web workspace.
+  page.setDefaultNavigationTimeout(90_000);
   await login(page);
   await navigate(page, '发现');
   const gallery = page.locator('.discovery-page:visible');
   if (info.project.name === 'mobile') {
     await expect(gallery.locator('button[aria-pressed]')).toHaveCount(0);
-    await expect(gallery.getByRole('button')).toHaveCount(8);
+    await expect(gallery.getByRole('button')).toHaveCount(11);
+    await expect(gallery.getByRole('button', { name: '端口管理', exact: true })).toBeVisible();
     await expect(gallery.getByRole('button', { name: '邮箱', exact: true })).toBeVisible();
     await gallery.getByRole('button', { name: '2FA', exact: true }).click();
     await page.getByRole('button', { name: '返回发现', exact: true }).click();
@@ -40,7 +43,7 @@ test('Discover pins control desktop shortcuts and preserve phone navigation', as
     if (await add.count()) await add.click();
   }
   await expect(gallery).toBeVisible();
-  await expect(gallery.locator('button[aria-pressed="true"]')).toHaveCount(7);
+  await expect(gallery.locator('button[aria-pressed="true"]')).toHaveCount(10);
   await expect(sidebar.getByRole('button', { name: '邮箱', exact: true })).toBeVisible();
   await expect.poll(() => sidebar.evaluate(nav => nav.scrollHeight > nav.clientHeight)).toBe(true);
   await sidebar.hover();

@@ -107,7 +107,7 @@ export interface ResetCreditsSummary {
 }
 
 export type AppPage = "chat" | "accounts" | "discover" | "devices" | "totp" | "downloads" | "lounge" | "mailbox" | "browser"
-  | "token-summary" | "files" | "settings" | "ssh" | "remote-desktop" | "mind-map" | "notes";
+  | "token-summary" | "files" | "ports" | "settings" | "ssh" | "remote-desktop" | "mind-map" | "notes";
 export type TotpAlgorithm = "SHA1" | "SHA256" | "SHA512";
 
 export interface TotpEntry {

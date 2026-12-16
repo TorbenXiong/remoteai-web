@@ -10,6 +10,8 @@ import { useSshHosts, type ReportSshHost } from '../../../../shared/terminal/wor
 import { remoteTerminalApi } from '../../../../shared/remote-chat/terminalApi';
 import { ChatTokenSummary } from './ChatTokenSummary';
 import { FilesPage } from '../discovery/FilesPage';
+import { PortManagerPage } from '../../../../shared/port-manager/PortManagerPage';
+import { remotePortSource } from '../../../../shared/port-manager/protocol';
 import { SshPage } from '../discovery/SshPage';
 import { RetainedView } from '../../../../shared/RetainedView';
 import { ChatTools } from './ChatTools';
@@ -46,6 +48,7 @@ interface Props {
   session: AuthSession; devices: RemoteDevice[]; active: boolean; openAccounts?: () => void;
   tokenSummary: boolean; closeTokenSummary: () => void;
   filesBack?: () => void;
+  portsBack?: () => void;
   sshDiscovery?: boolean; closeSshDiscovery?: () => void;
   deviceDesktop?: { deviceId: string; close: () => void };
   acceptDownload?: boolean;
@@ -54,7 +57,8 @@ interface Props {
 }
 
 export function ChatPage({ session, devices, active, openAccounts, deviceDesktop, focusMode,
-  tokenSummary, closeTokenSummary, filesBack, sshDiscovery, closeSshDiscovery, acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
+  tokenSummary, closeTokenSummary, filesBack, portsBack, sshDiscovery, closeSshDiscovery,
+  acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
   useLanguage();
   const preview = usePagePreview() === 'chat';
   const dispatch = useAppDispatch();
@@ -122,6 +126,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
           acceptDownload={acceptDownload && selected}
           tokenSummary={tokenSummary && selected} closeTokenSummary={closeTokenSummary}
           filesBack={selected ? filesBack : undefined}
+          portsBack={selected ? portsBack : undefined}
           sshDiscovery={sshDiscovery && selected} closeSshDiscovery={closeSshDiscovery}
           openAccounts={openAccounts}
           active={active && selected} chooseDevice={chooseDevice} deviceRefresh={deviceRefresh} />
@@ -162,7 +167,11 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   }, [selected, chat.state.ready, device?.deviceId, session.baseUrl, session.email]);
   useDownloadConnection({ session, deviceId: device?.deviceId ?? '', deviceName: device?.name ?? '',
     controller: chat.controller, enabled: selected || desktop, selected });
+  const showTool = !!props.filesBack || !!props.sshDiscovery || !!props.portsBack;
   return <TerminalWorkspaceProvider panel={terminal}>
+    {props.portsBack && <PortManagerPage mobile={!desktop} devices={props.devices} deviceName={device?.name}
+      source={remotePortSource(device, chat.state, chat.controller.guiTools.ports)}
+      chooseDevice={props.chooseDevice} deviceRefresh={props.deviceRefresh} onBack={props.portsBack} />}
     <RetainedView active={!!props.filesBack}>
       <FilesPage device={device} devices={props.devices} chooseDevice={props.chooseDevice}
         client={chat.controller.guiTools.projectBrowser} onReferenced={() => dispatch(pageChanged('chat'))}
@@ -175,9 +184,9 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
     {props.tokenSummary && <ChatTokenSummary read={chat.controller.readTokenSummary} ready={chat.state.ready}
       scope={JSON.stringify([session.baseUrl, session.email, device?.deviceId ?? ''])}
       deviceName={device?.name} onClose={props.closeTokenSummary} />}
-    <div hidden={!!props.filesBack || props.sshDiscovery} style={{ display: props.filesBack || props.sshDiscovery ? 'none' : 'contents' }}>
+    <div hidden={showTool} style={{ display: showTool ? 'none' : 'contents' }}>
     <ConnectedChat {...props} requestedThread={requestedThread}
-    renderHistory={selected} active={props.active && !props.sshDiscovery && !props.filesBack}
+    renderHistory={selected} active={props.active && !showTool}
     chat={chat} device={device} email={session.email}
     cliVersion={installer.version}
     onWorkspaceChange={setWorkspaceCwd}

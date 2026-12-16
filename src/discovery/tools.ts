@@ -1,8 +1,9 @@
-import { BarChart3, Coffee, Download, FolderOpen, Globe, Laptop, Mail, Network, NotebookPen, Server, ShieldCheck, Terminal }
-  from 'lucide-react';
+import { BarChart3, Coffee, Download, EthernetPort, FolderOpen, Globe, Laptop, Mail, Network, NotebookPen,
+  Server, ShieldCheck, Terminal } from 'lucide-react';
 import { discoveryEntries } from '../../../../shared/navigation/discovery';
 
 export const discoveryIcons = {
+  ports: EthernetPort,
   notes: NotebookPen,
   'mind-map': Network,
   files: FolderOpen, lounge: Coffee, mailbox: Mail, browser: Globe, devices: Server, ssh: Terminal, totp: ShieldCheck,
