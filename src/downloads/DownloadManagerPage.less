@@ -1,0 +1,115 @@
+@import (reference) '../../../../shared/chat/threadScrollbar.less';
+
+.downloads-page.mobile-downloads-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0;
+  color: var(--app-ink, var(--ink, #17251f));
+  background: var(--app-canvas, var(--canvas, #f4f7f5));
+
+  .download-manager-navigation {
+    flex: none;
+    min-height: 60px;
+    margin: 0;
+    padding: env(safe-area-inset-top) 12px 0;
+    background: var(--app-surface, var(--card, #fff));
+    border-bottom: 1px solid var(--app-border, var(--line, #dfe5e1));
+    h2 { font-weight: 600; line-height: 1.5; }
+  }
+
+  .download-manager-list {
+    .thread-scrollbar(var(--app-muted, var(--muted, #74847b)));
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px max(16px, calc((100% - 608px) / 2)) calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .download-source-heading {
+    font-weight: 500;
+    line-height: 1.55;
+    .download-connection-name { font-size: 13px; }
+  }
+
+  .download-sources {
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    button {
+      color: var(--app-muted, var(--muted, #74847b));
+      border-radius: 12px;
+      padding: 3px 10px;
+      gap: 6px;
+      min-height: 48px;
+    }
+    button:last-child .download-source-icon {
+      color: var(--app-info, #4784d3);
+      background: var(--app-canvas, var(--canvas, #f4f7f5));
+    }
+  }
+
+  .download-source-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 30px;
+    border-radius: 8px;
+    color: var(--app-accent, var(--green, #087f69));
+    background: color-mix(in srgb, var(--app-accent, var(--green, #087f69)) 10%, var(--app-surface, var(--card, #fff)));
+  }
+
+  .download-source-label {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    strong { color: var(--app-ink, var(--ink, #17251f)); font-size: 14px; font-weight: 600; }
+    small { font-size: 11px; }
+  }
+
+  .download-source-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0 0;
+    color: var(--app-muted, var(--muted, #74847b));
+    line-height: 1.5;
+    font-size: 12px;
+    svg { flex: none; }
+  }
+
+  .download-section-heading {
+    h3 { font-weight: 600; font-size: 16px; line-height: 1.5; }
+    .download-text-action, small { font-size: 12px; }
+  }
+
+  .download-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+
+.ant-dropdown .ant-dropdown-menu.mobile-download-menu {
+  .thread-scrollbar(var(--app-muted, var(--muted, #74847b)));
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  width: min(232px, calc(100vw - 16px));
+  padding: 4px 0;
+  background: var(--app-surface, var(--card, #fff));
+  border: 1px solid var(--app-border, var(--line, #dfe5e1));
+  border-radius: 12px;
+  .ant-dropdown-menu-item {
+    margin-inline: 4px;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--app-ink, var(--ink, #17251f));
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .ant-dropdown-menu-item + .ant-dropdown-menu-item { margin-top: 2px; }
+  .ant-dropdown-menu-item-icon { color: var(--app-accent, var(--green, #087f69)); flex: none; }
+  @media (max-height: 164px) {
+    .ant-dropdown-menu-item { min-height: 32px; padding-block: 2px; line-height: 1.4; }
+  }
+}

@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Dropdown, type MenuProps } from 'antd';
-import { ChevronDown, ExternalLink, Globe, Paperclip } from 'lucide-react';
+import { ChevronDown, ExternalLink, Globe, Network, Paperclip } from 'lucide-react';
 import { BrowserNavigationContext } from '../../../../shared/browser/BrowserNavigationProvider';
 import { downloadedFileReferenceError, useReferenceDownloadedFile } from '../../../../shared/chat/DownloadedFileContext';
 import { readFileBase64 } from '../../../../shared/chat/fileData';
@@ -12,6 +12,7 @@ import { verifiedDownloadContent } from '../../../../shared/downloads/openDownlo
 import { canPreviewCompletedDownload, downloadedDocument } from '../../../../shared/downloads/previewCompletedDownload';
 import type { DownloadTask } from '../../../../shared/downloads/types';
 import { checkFileUploadSize } from '../../../../shared/remote-chat/policy';
+import { isMapDownload } from '../../../../shared/mind-map/exportDownloads';
 
 async function readDownload(task: DownloadTask) {
   let file: Blob | undefined;
@@ -42,6 +43,7 @@ export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
   const addReference = useReferenceDownloadedFile();
   const pending = useRef(false);
   const [loading, setLoading] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState('');
   const reference = async () => {
     if (pending.current) return;
@@ -59,8 +61,10 @@ export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
       setError(displayError(downloadedFileReferenceError(cause)));
     } finally { pending.current = false; setLoading(false); }
   };
-  const items: MenuProps['items'] = [{ key: 'open', label: t('client.workspaceActions.openInBrowser'),
-    icon: <ExternalLink size={16} />, onClick: onOpen }];
+  const map = isMapDownload(task);
+  const items: MenuProps['items'] = [{ key: 'open', label: t(map
+    ? 'client.mindMap.title' : 'client.workspaceActions.openInBrowser'),
+    icon: map ? <Network size={16} /> : <ExternalLink size={16} />, onClick: onOpen }];
   if (!task.browser && browser && canPreviewCompletedDownload(task)) items.push({ key: 'preview',
     label: t('client.filePreview.openInBuiltInBrowser'), icon: <Globe size={16} />,
     onClick: () => browser.openResource({ key: task.id, title: task.name, url: fileResourceUrl(`/Downloads/${task.name}`),
@@ -68,11 +72,12 @@ export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
   if (!task.browser && onReference) items.push({ key: 'reference', label: t('client.projectBrowser.referenceFile'),
     icon: <Paperclip size={16} />, onClick: () => { void reference(); } });
   return <>
-    <Dropdown menu={{ items, style: { maxHeight: 'calc(100dvh - 16px)', overflowY: 'auto' } }}
+    <Dropdown menu={{ items, className: 'mobile-download-menu' }}
       trigger={['click']} placement="bottomRight" align={{ overflow: { adjustX: true, adjustY: true, shiftY: true } }}
-      disabled={busy || loading}>
-      <button type="button" aria-haspopup="menu" className="download-button" disabled={busy || loading}>
-        {t('client.portForwarding.open')}<ChevronDown size={17} /></button>
+      onOpenChange={setExpanded} disabled={busy || loading}>
+      <button type="button" aria-haspopup="menu" aria-expanded={expanded}
+        className="download-button" disabled={busy || loading}>
+        <ChevronDown size={17} />{t('client.portForwarding.open')}</button>
     </Dropdown>
     {error && <p role="alert" className="download-notice">{error}</p>}
   </>;

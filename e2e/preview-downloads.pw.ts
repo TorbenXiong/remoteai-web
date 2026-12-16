@@ -95,7 +95,7 @@ test('original images and code previews show compact live byte progress and spee
   await page.screenshot({ path: `../../.codex-tmp/preview-progress-image-${info.project.name}.png` });
   await page.getByRole('button', { name: '关闭图片' }).click();
   await page.getByRole('button', { name: '打开代码文件' }).click();
-  const fileProgress = page.locator('.chat-detail-stack .cs-preview-progress');
+  const fileProgress = page.locator(':is(.chat-detail-stack, .chat-mobile-text-preview) .cs-preview-progress');
   await expect(fileProgress).toContainText('正在读取文件…');
   await expect(fileProgress.locator('strong')).toHaveText('49%', { timeout: 15_000 });
   await expect(fileProgress).toContainText('1 / 2 MB');

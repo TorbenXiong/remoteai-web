@@ -436,7 +436,8 @@ function AppShell() {
   const otherPages = {
     mailbox: null,
     notes: null,
-    'mind-map': page === 'mind-map' && <MindMapPage key={mindMap.options.scope} library={mindMap}
+    'mind-map': page === 'mind-map' && downloadScope && <MindMapPage key={mindMap.options.scope} library={mindMap}
+      downloadOwner={downloadScope}
       html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
     browser: null,
     'remote-desktop': null,
@@ -445,6 +446,7 @@ function AppShell() {
     discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null,
     downloads: session && <><WebSyncDownloads session={session} devices={devices} />
       <DownloadManagerPage owner={downloadOwner(session)} fromBrowser={downloadsBack.current === 'browser'}
+        onOpenMap={read => { mindMap.openDownload(read); dispatch(pageChanged('mind-map')); }}
         onReference={() => { dispatch(pageChanged('chat')); downloadsBack.current = 'discover'; }} onBack={() => {
         dispatch(pageChanged(downloadsBack.current)); downloadsBack.current = 'discover';
       }} /></>,
