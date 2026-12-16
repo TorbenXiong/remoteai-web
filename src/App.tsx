@@ -435,8 +435,7 @@ function AppShell() {
     mailUnread={mailUnread} pins={pins} onOpen={openDiscoveryTool} />;
   const otherPages = {
     mailbox: null,
-    notes: page === 'notes' && <NotesPage key={notes.options.scope} library={notes} mobile={!desktopLayout}
-      onBack={() => dispatch(pageChanged('discover'))} />,
+    notes: null,
     'mind-map': page === 'mind-map' && <MindMapPage key={mindMap.options.scope} library={mindMap}
       html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
     browser: null,
@@ -555,6 +554,9 @@ function AppShell() {
             <WebMailbox key={JSON.stringify([session.baseUrl, session.email, mailOpenCount])} session={session} client={mailbox} notificationAction={mailNotificationAction}
               active={page === 'mailbox'} onBack={() => dispatch(pageChanged('discover'))} />
           </div>}
+        <RetainedView active={page === 'notes'} key={'notes:' + notes.options.scope}>
+          <NotesPage library={notes} mobile={!desktopLayout} onBack={() => dispatch(pageChanged('discover'))} />
+        </RetainedView>
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>
             <BrowserPage onReferenced={() => dispatch(pageChanged('chat'))} language={language} active={page === 'browser'}
