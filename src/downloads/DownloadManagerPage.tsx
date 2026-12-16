@@ -17,12 +17,13 @@ import { downloadManager } from '../../../../shared/downloads/manager';
 import { DownloadFileMenu } from './DownloadFileMenu';
 import type { OpenMapDownload } from '../../../../shared/mind-map/exportDownloads';
 
-export function DownloadManagerPage({ owner, onBack, fromBrowser, onReference, onOpenMap }: {
-  owner: string; onBack: () => void; fromBrowser?: boolean; onReference?: () => void;
+export function DownloadManagerPage({ owner, onBack, fromDiscovery = true, onReference, onOpenMap }: {
+  owner: string; onBack: () => void; fromDiscovery?: boolean; onReference?: () => void;
   onOpenMap?: OpenMapDownload;
 }) {
   useLanguage();
   const desktop = useDesktopLayout();
+  const backLabel = t(fromDiscovery ? 'client.discovery.back' : 'client.mobile.back');
   const { connection, tasks, error, busy, run, removeTasks } = useDownloadTasks(owner, { onOpenMap });
   const { selected, toggle, allSelected, toggleAll } = useDownloadSelection(tasks, owner);
   const [view, setView] = useState<'tasks' | 'project' | 'computer'>('tasks');
@@ -30,7 +31,7 @@ export function DownloadManagerPage({ owner, onBack, fromBrowser, onReference, o
     key={`${connection.deviceId}:${view}:${connection.threadId ?? connection.cwd ?? ''}`}
     connection={connection} scope={view} back={() => setView('tasks')} />;
   if (desktop) return <DownloadWorkspace tasks={tasks} owner={owner} busy={!!busy} error={error}
-    run={run} removeTasks={removeTasks} onBack={onBack} allowShare sources={<>
+    run={run} removeTasks={removeTasks} onBack={onBack} backLabel={backLabel} allowShare sources={<>
       <button type="button" className="dw-button" disabled={!connection?.ready || !(connection.threadId || connection.cwd)}
         onClick={() => setView('project')}><Folder size={17} />{t('client.downloads.currentProject')}</button>
       <button type="button" className="dw-button" disabled={!connection?.ready}
@@ -38,7 +39,7 @@ export function DownloadManagerPage({ owner, onBack, fromBrowser, onReference, o
     </>} />;
   return <section className="downloads-page mobile-downloads-page">
     <header className="downloads-header download-manager-navigation"><button type="button" className="download-icon-button"
-      aria-label={t(fromBrowser ? 'client.mobile.back' : 'client.discovery.back')} onClick={onBack}>
+      aria-label={backLabel} onClick={onBack}>
       <ChevronLeft size={24} /></button><h2>{t('client.downloads.downloads')}</h2><DownloadRetrySettings mobile /></header>
     <div className="download-manager-list">
       <DownloadSources connection={connection} browse={setView} />

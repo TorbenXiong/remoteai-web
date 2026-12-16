@@ -346,7 +346,7 @@ function AppShell() {
   useAppBadge(unreadBadge.count, !desktopLayout);
   const [browserTabBarHost, setBrowserTabBarHost] = useState<HTMLDivElement | null>(null);
   const browserFromMail = page === 'browser' && previousPage === 'mailbox';
-  const downloadsBack = useRef<'discover' | 'browser'>('discover');
+  const downloadsBack = useRef<'discover' | 'browser' | 'notes'>('discover');
   const openBrowserDownloads = useCallback(() => {
     downloadsBack.current = 'browser';
     dispatch(pageChanged('downloads'));
@@ -445,7 +445,7 @@ function AppShell() {
       onBack={() => dispatch(pageChanged('discover'))} />,
     discover: discoveryPage, 'token-summary': discoveryPage, ssh: null, files: null,
     downloads: session && <><WebSyncDownloads session={session} devices={devices} />
-      <DownloadManagerPage owner={downloadOwner(session)} fromBrowser={downloadsBack.current === 'browser'}
+      <DownloadManagerPage owner={downloadOwner(session)} fromDiscovery={downloadsBack.current === 'discover'}
         onOpenMap={read => { mindMap.openDownload(read); dispatch(pageChanged('mind-map')); }}
         onReference={() => { dispatch(pageChanged('chat')); downloadsBack.current = 'discover'; }} onBack={() => {
         dispatch(pageChanged(downloadsBack.current)); downloadsBack.current = 'discover';
@@ -557,7 +557,10 @@ function AppShell() {
               active={page === 'mailbox'} onBack={() => dispatch(pageChanged('discover'))} />
           </div>}
         <RetainedView active={page === 'notes'} key={'notes:' + notes.options.scope}>
-          <NotesPage library={notes} mobile={!desktopLayout} onBack={() => dispatch(pageChanged('discover'))} />
+          <NotesPage library={notes} mobile={!desktopLayout} onBack={() => dispatch(pageChanged('discover'))}
+            downloads={{ owner: downloadScope ?? '', open: () => {
+              downloadsBack.current = 'notes'; dispatch(pageChanged('downloads'));
+            } }} />
         </RetainedView>
         <RetainedView active={page === 'browser'}>
           <WebsiteDownloadsContext.Provider value={websiteDownloads}>
