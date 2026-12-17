@@ -15,10 +15,10 @@ const openUrl = async (url: string) => { window.open(url, '_blank', 'noopener,no
 export function useWebMailbox(session: AuthSession | null) {
   const baseUrl = session?.baseUrl;
   const scope = webMailboxScope(session);
-  const client = useMemo(() => baseUrl && scope ? createMailboxClient(async (path, method, body) => {
+  const client = useMemo(() => baseUrl && scope ? createMailboxClient(async (path, method, body, signal) => {
     requireSecureMailServer(baseUrl);
     const response = await authorizedFetch(path, { method, body: body ? JSON.stringify(body) : undefined,
-      cache: 'no-store', redirect: 'error', timeoutMs: 60_000 }, current => {
+      signal, cache: 'no-store', redirect: 'error', timeoutMs: 60_000 }, current => {
       if (!scope || webMailboxScope(current) !== scope) throw new Error('client.mail.signIn');
     });
     if (response.status === 204) return;
