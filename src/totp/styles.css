@@ -46,6 +46,10 @@
 .verification-card h2 { color: var(--app-ink, #17202e); font-size: 18px; font-weight: 700; }
 .verification-card p { margin-top: 4px; color: var(--app-muted, #83908a); font-size: 12px; }
 .verification-card .icon-button { border: 0; background: transparent; }
+.verification-binding { display: block; margin-top: 3px; font-size: .875em; line-height: 1.5;
+  font-weight: 600; color: var(--app-accent, #008956); overflow-wrap: anywhere; }
+.verification-binding-hint { max-width: 400px; margin: 8px 0 0; color: var(--app-muted, #738091); text-wrap: balance;
+  font-size: .875em; line-height: 1.5; }
 .verification-code-body { display: flex; align-items: center; gap: 17px; margin-top: 21px; }
 .verification-code { flex: 1; min-width: 0; padding: 0; border: 0; color: var(--app-accent, #008956); background: transparent;
   text-align: left; cursor: pointer; }
@@ -85,25 +89,38 @@
   .verification-mobile-header .verification-add { justify-self: end; justify-content: flex-end; gap: 2px;
     color: var(--app-accent, #008956); font-size: 16px; font-weight: 600; line-height: 1.5; }
   .verification-add span { min-width: 0; overflow-wrap: anywhere; }
-  .page-body.verification-page { padding-top: 8px; }
-  .verification-toolbar { margin-top: 0; }
+  .page-body.verification-page { padding: 8px 18px 28px; min-height: calc(100dvh - 132px); }
+  .verification-toolbar { gap: 8px; margin: 0 0 16px; }
+  .verification-toolbar .icon-button { width: 36px; min-height: 44px; }
+  .verification-search { gap: 8px; padding: 0 14px; min-height: 44px; border-radius: 14px; }
+  .verification-search .adm-input { --font-size: calc(14px * var(--app-font-scale, 1)); }
+  .verification-grid { gap: 15px; }
+  .verification-card { padding: 18px; border: 0; border-radius: 18px; box-shadow: 0 1px 3px #397b611a; }
+  .verification-card header { gap: 16px; }
+  .verification-service { display: flex; align-items: center; justify-content: center;
+    width: max(44px, 1em); height: max(44px, 1em); font-size: 28px; line-height: 1; }
+  .verification-service:not(.github) { background: #ff6b2a; }
+  .verification-card h2 { font-size: 16px; line-height: 1.5; }
+  .verification-card p { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+  .verification-card .icon-button { width: 32px; min-height: 44px; margin-right: -8px; color: var(--app-muted, #838b99); }
+  .verification-binding { font-size: 12px; }
+  .verification-code-body { gap: 22px; margin-top: 13px; }
+  .verification-code > span:first-child { gap: 6px; }
+  .verification-number { flex: 1; min-width: 0; container-type: inline-size; }
+  .verification-number strong { font-family: system-ui, sans-serif; font-size: min(36px, 25cqi);
+    letter-spacing: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .verification-number[data-digits="8"] strong { font-size: min(36px, 19cqi); }
+  .verification-code small { font-size: 12px; font-weight: 500; }
+  .verification-progress { height: 7px; margin-top: 8px; background: var(--app-elevated, #e8edf1); }
+  .verification-progress i { background: #40b28e; }
+  .verification-copy { padding: 8px 13px; gap: 7px; min-height: 40px; border: 0; border-radius: 11px;
+    font-size: 15px; font-weight: 700; background: var(--app-canvas, #e5f5ee); }
 }
-@media (max-width: 600px) {
-  .verification-heading h1 { font-size: 29px; }
-  .verification-heading p { max-width: 225px; font-size: 12px; line-height: 1.7; }
-  .verification-heading > svg { width: 64px; height: 64px; }
-  .verification-actions { gap: 10px; }
-  .verification-actions .adm-button { font-size: 16px; }
-  .verification-toolbar { gap: 5px; }
-  .verification-search { gap: 8px; padding: 12px; }
-  .verification-search .adm-input { --font-size: 13px; }
-  .verification-card { padding: 16px; }
-  .verification-code strong { font-size: 28px; }
+@media (max-width: 860px) and (pointer: coarse) {
+  .verification-toolbar .verification-sync { display: none; }
+}
+@media (width < 360px) {
   .verification-code-body { gap: 12px; }
   .verification-copy span { display: none; }
-  .verification-copy { padding: 11px; }
-}
-@media (max-width: 360px) {
-  .verification-code strong { font-size: 23px; letter-spacing: 0; }
-  .verification-heading h1 { font-size: 25px; }
+  .verification-copy { min-width: 44px; padding-inline: 8px; }
 }

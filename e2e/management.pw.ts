@@ -1,6 +1,22 @@
 import { expect, test, type Page } from '@playwright/test';
 import { navigate } from './chat-helpers';
 import { testText } from '../../../scripts/i18n-fixture.mjs';
+import { desktopDiscoveryEntries, webDiscoveryEntries } from '../src/discovery/tools';
+
+async function pullToSyncCodes(page: Page) {
+  const bounds = (await page.locator('.verification-page').boundingBox())!;
+  const start = { x: bounds.x + bounds.width / 2, y: bounds.y + 100 };
+  const touch = await page.context().newCDPSession(page);
+  try {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+    for (let step = 1; step <= 10; step++) {
+      await touch.send('Input.dispatchTouchEvent', { type: 'touchMove',
+        touchPoints: [{ x: start.x, y: start.y + step * 23 }] });
+    }
+    await expect(page.getByText(testText('client.app.releaseToSync'), { exact: true })).toBeVisible();
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally { await touch.detach(); }
+}
 
 async function closeSheet(page: Page) {
   const back = page.getByRole('button', { name: '返回上一层', exact: true });
@@ -106,7 +122,9 @@ test('2FA search, sorting, eight digits, editing and failed clipboard', async ({
   const navigation = page.locator(info.project.name === 'desktop' ? '.desktop-sidebar nav' : '.mobile-tabbar');
   await expect(navigation.getByText('设备', { exact: true })).toHaveCount(0);
   await expect(navigation.getByText('2FA', { exact: true })).toHaveCount(0);
-  await expect(page.locator('.discovery-row')).toHaveCount(6);
+  const tools = info.project.name === 'desktop' ? desktopDiscoveryEntries
+    : webDiscoveryEntries.filter(entry => entry.page !== 'browser');
+  await expect(page.locator('.discovery-row')).toHaveText(tools.map(entry => testText(entry.label)));
   await noOverflow(page);
   await page.screenshot({ path: info.outputPath('discover.png') });
   await page.locator('.discovery-list').getByRole('button', { name: '设备', exact: true }).click();
@@ -119,7 +137,9 @@ test('2FA search, sorting, eight digits, editing and failed clipboard', async ({
   await page.getByRole('button', { name: '返回发现', exact: true }).click();
   await expect(page.getByRole('heading', { name: '发现', exact: true })).toBeVisible();
   await navigate(page, '2FA');
-  await page.getByRole('button', { name: '同步 2FA 密钥', exact: true }).click();
+  if (info.project.name === 'desktop') {
+    await page.getByRole('button', { name: '同步 2FA 密钥', exact: true }).click();
+  } else await pullToSyncCodes(page);
   await expect(page.locator('.verification-card')).toHaveCount(3);
   await expect(page.getByRole('button', { name: '复制 AWS 验证码', exact: true })).toContainText(/\d{4} \d{4}/);
   await page.getByRole('textbox', { name: '搜索服务名称或账号' }).fill('review-1');
@@ -135,15 +155,21 @@ test('2FA search, sorting, eight digits, editing and failed clipboard', async ({
   await expect(page.getByText('已获取云端 2FA 密钥', { exact: true })).toBeHidden();
   await noOverflow(page);
   await page.screenshot({ path: info.outputPath('totp.png') });
-  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', {
-    configurable: true, value: { writeText: async () => { throw new Error('denied'); } },
-  }));
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true, value: { writeText: async () => { throw new Error('denied'); } },
+    });
+    const exec = document.execCommand.bind(document);
+    document.execCommand = (command, ...args) => command === 'copy' ? false : exec(command, ...args);
+  });
   await page.getByRole('button', { name: '复制 AWS 验证码', exact: true }).click();
   await expect(page.getByText('复制失败，请重试')).toBeVisible();
   await page.getByRole('button', { name: '管理 AWS 的 2FA 密钥' }).click();
   await page.getByRole('menuitem', { name: '编辑密钥' }).click();
   await expect(page.getByRole('textbox', { name: '服务名称', exact: true })).toHaveValue('AWS');
-  await page.getByRole('button', { name: '保存密钥' }).click();
+  await expect(page.getByRole('button', { name: testText('client.totpBinding.official') })).toBeVisible();
+  await page.getByRole('button', { name: /^保\s*存$/ }).click();
+  await expect(page.getByRole('textbox', { name: '服务名称', exact: true })).toBeHidden();
   await expect(page.getByRole('button', { name: '复制 AWS 验证码', exact: true })).toContainText(/\d{4} \d{4}/);
 });
 

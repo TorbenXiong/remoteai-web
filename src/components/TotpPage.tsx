@@ -4,6 +4,7 @@ import { Dropdown } from 'antd';
 import { Button, Dialog, Empty, Input, PullToRefresh, SpinLoading, Toast } from 'antd-mobile';
 import { ListFilter, Plus, QrCode, RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import type { TotpEntry } from '../types';
+import type { BindingBadge } from '../../../../shared/totp/accountBinding';
 import type { useTotpVault } from '../useTotpVault';
 import { selectTotpEntries, type TotpSortOrder } from '../../../../shared/totp/entryList';
 import { TotpCodeCard } from '../totp/TotpCodeCard';
@@ -17,7 +18,8 @@ const SORT_OPTIONS = [{ key: 'default', get label() { return t("client.app.defau
   { key: 'newest', get label() { return t("client.app.recentlyAddedFirst"); } }];
 const REFRESH_TEXT = { get pulling() { return t("client.app.pullToSync"); }, get canRelease() { return t("client.app.releaseToSync"); }, get refreshing() { return t("client.app.syncing"); }, get complete() { return t("client.app.synced"); } };
 
-export function TotpPage({ manager, onBack }: {
+export function TotpPage({ manager, badges, onBack }: {
+  badges: ReadonlyMap<string, BindingBadge>;
   manager: ReturnType<typeof useTotpVault>; onBack: () => void;
 }) {
   useLanguage();
@@ -38,8 +40,10 @@ export function TotpPage({ manager, onBack }: {
     finally { refreshing.current = false; }
   };
   const remove = async (entry: TotpEntry) => {
-    const confirmed = await Dialog.confirm({ title: t("client.app.delete2faKey"),
-      content: t("client.app.deleteTheKeyFor", { value1: entry.issuer }), confirmText: t("client.projectBrowser.deleted"), cancelText: t("client.accounts.cancel") });
+    const content = badges.get(entry.id) === 'bound' ? t('client.totpBinding.deleteCopy')
+      : t('client.app.deleteTheKeyFor', { value1: entry.issuer });
+    const confirmed = await Dialog.confirm({ title: t("client.app.delete2faKey"), content,
+      confirmText: t("client.projectBrowser.deleted"), cancelText: t("client.accounts.cancel") });
     if (confirmed) manager.deleteEntry(entry.id);
   };
   return <>
@@ -60,7 +64,8 @@ export function TotpPage({ manager, onBack }: {
         </label><Dropdown trigger={['click']} menu={{ selectable: true, selectedKeys: [sort], items: SORT_OPTIONS,
           onClick: ({ key }) => setSort(key as TotpSortOrder) }}>
           <button className="icon-button" type="button" aria-label={t("client.app.sortCodes")}><ListFilter size={23} /></button>
-        </Dropdown><button className="icon-button" type="button" aria-label={t("client.app.sync2faKeys")}
+        </Dropdown><button className="icon-button verification-sync" type="button"
+          aria-label={t("client.app.sync2faKeys")}
           disabled={manager.syncing || !manager.initialized} onClick={() => void refresh()}>
           <RefreshCw size={20} className={manager.syncing ? 'spin' : ''} /></button></div>
         {!manager.initialized ? <div className="page-loading"><SpinLoading /><span>{t("client.app.loading2faKeys")}</span></div>
@@ -69,6 +74,7 @@ export function TotpPage({ manager, onBack }: {
             <p>{manager.entries.length ? t("client.app.tryAnotherServiceOrAccountOrClearTheSearchTo")
               : t("client.app.scanAQrCodeOrEnterAKeyToGenerate")}</p></div>
             : <div className="verification-grid">{entries.map(entry => <TotpCodeCard key={entry.id} entry={entry}
+              badge={badges.get(entry.id)}
               code={codes[entry.id] ?? ''} now={now} onEdit={() => setForm({ entry, scanFirst: false })}
               onDelete={() => void remove(entry)} />)}</div>}
       </div>

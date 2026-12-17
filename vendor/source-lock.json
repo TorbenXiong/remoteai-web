@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "55713bdf9b13ab71b469ff5ffdd2400c5714a8e6",
+  "revision": "3e4ff2aafb29561c6a577474302085b6a7f65846",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "a095a7b99db36b9f6dd9ce25e3b78821360a0fca"
+    "revision": "0812acd42151143025fce1a2a3f4f2b4797fcaf7"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "96ccebf0827ce3966f9b590b8da020b8a3522d1a"
+    "revision": "1085f55f8d2d2f255486f3c5b8c685011e8fe158"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.121/remoteai-i18n-0.1.121.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.124/remoteai-i18n-0.1.124.tgz",
   "workbookEditor": {
     "repository": "https://github.com/ChristopherVR/ooxml",
     "revision": "5c3f4679af5e9db3f513748c191b3885b686f2c5",
@@ -1221,7 +1221,7 @@
     "apps/desktop/src/utils/proxyConversationMetrics.ts": "4c0e0658059e94fc4a2011c00eb0ba2c23ce7bc7d8ab4fbc0a62b1bbb3b58f43",
     "apps/desktop/src/api/tokenUsagePreview.ts": "88cd22a5ed87d7baf4b065e0b11748b20263119e7400c2e3595340c06f3d84cf",
     "apps/desktop/src/api/localProxyLanKeysPreview.ts": "0049c44422b691da67d884781900634de2336a8c0a94346c30a14de2f4e5db0a",
-    "apps/desktop/src/utils/totp.ts": "b4bbe05f6385b7caebf2303f9f093c56b612b3ad502d3ed6209c39b92ce9a512",
+    "apps/desktop/src/utils/totp.ts": "ed712b78bb277110cb103281f99b5d985de12c4e8d855d94f19c9679526ef3b8",
     "apps/desktop/src/utils/thirdPartyApps.ts": "b1ac5a8633869d37759e24a8cea7eebe2f2105093dd6518057717dcf88e99647",
     "shared/provider-market/types.ts": "a39a34d5d37d8b168d4ac46667203237bc004bf03ea73ea21e4fa0cf80204d39",
     "shared/remote-chat/client/threadListPages.ts": "67a3b6abd78cf699accb378f27e50ece64476f068557a15e1c593dbc2bd961fc",
@@ -2615,6 +2615,10 @@
     "shared/workbooks/sync.ts": "be923c624b6ef49abdf03b5d9091233b56ff9d3523df071debbf4bfe19199c08",
     "shared/workbooks/transfer.ts": "179905338819f32600b334e6dbd305ff8f7b9018cbd2e3cd27801500d9139197",
     "shared/workbooks/store.ts": "d641500061a3d21a75e8ce6366785e28108ea9028f2815c7b979407d0fde7ba3",
-    "shared/workbooks/reconcile.ts": "9ae5cadabcb845b0050426efc047e67ad04b1ba00fe26e1576ebc8510a1e1add"
+    "shared/workbooks/reconcile.ts": "9ae5cadabcb845b0050426efc047e67ad04b1ba00fe26e1576ebc8510a1e1add",
+    "shared/totp/AccountBindingDialog.tsx": "187a7585acc3e9fb7d5f3a726ffe9450478af28596d13236df81a56f4d325c47",
+    "shared/totp/accountBinding.ts": "74df666068a819a3f803f93767093539ab8e988a1353f5976cac1d95854c6103",
+    "shared/totp/ServiceNameField.tsx": "f258d2358eadedd66ae2aafb87da4c75dc86fd2b1fba7c849640e2b70f2eaf06",
+    "shared/totp/useAccountBinding.ts": "aebf2ebc47305c2b0d5da1c7848e3d7396758f89629b7535d0822c767fc186b0"
   }
 }

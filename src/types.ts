@@ -1,4 +1,6 @@
 import type { RemoteControlCapability } from '../../../shared/realtime/remoteControlCapabilities';
+import type { TotpEntry } from '../../../shared/totp/accountBinding';
+export type { TotpAlgorithm, TotpEntry } from '../../../shared/totp/accountBinding';
 export type { RemoteControlCapability } from '../../../shared/realtime/remoteControlCapabilities';
 
 export interface UsageWindow {
@@ -26,6 +28,8 @@ export interface AccountPrivateDetails {
 
 export interface AccountSummary {
   accountSource?: string;
+  metadataEditable?: boolean;
+  agentIdentity?: boolean;
   id: string;
   email: string;
   note: string;
@@ -108,20 +112,6 @@ export interface ResetCreditsSummary {
 
 export type AppPage = "chat" | "accounts" | "discover" | "devices" | "totp" | "downloads" | "lounge" | "mailbox" | "browser"
   | "token-summary" | "files" | "ports" | "settings" | "ssh" | "remote-desktop" | "mind-map" | "notes" | "boards" | "workbooks";
-export type TotpAlgorithm = "SHA1" | "SHA256" | "SHA512";
-
-export interface TotpEntry {
-  id: string;
-  issuer: string;
-  accountName: string;
-  secret: string;
-  algorithm: TotpAlgorithm;
-  digits: 6 | 8;
-  period: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export interface TotpTombstone {
   id: string;
   deletedAt: string;

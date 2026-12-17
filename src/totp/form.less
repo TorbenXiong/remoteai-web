@@ -1,0 +1,93 @@
+@import (reference) '../../../../shared/chat/threadScrollbar.less';
+
+.totp-entry-identity, .totp-entry-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+  column-gap: 12px;
+}
+.totp-entry-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr)); }
+.totp-entry-secret { display: flex; gap: 8px; align-items: center; }
+.totp-entry-secret > .ant-input { flex: 1; min-width: 0; }
+.totp-entry-secret > button {
+  color: var(--app-accent, #008956); padding-inline: 12px; font: inherit; border: 0; background: none; cursor: pointer;
+}
+.totp-entry-modal {
+  .totp-entry-qr { margin-bottom: 12px; }
+  .ant-form-item { margin-bottom: 16px; }
+  .verification-binding-hint { margin: -4px 0 16px; }
+  .totp-entry-options .ant-form-item { margin-bottom: 4px; }
+}
+
+.totp-entry-sheet.mobile-popup, .totp-binding-popup.adm-popup-body {
+  max-height: 92dvh;
+  border-radius: 28px 28px 0 0;
+  padding: 0;
+  background: var(--app-surface, #fff);
+  color: var(--app-ink, #13231c);
+  .sheet-handle { width: 44px; height: 5px; border-radius: 3px; }
+  h2 { margin: 0; font-size: 21px; line-height: 1.48; font-weight: 800; letter-spacing: normal; }
+  .totp-sheet-actions {
+    display: flex; gap: 10px; padding: 16px 20px 10px;
+    .ant-btn {
+      flex: 1; min-width: 0; min-height: 48px; height: auto; padding: 10px 14px; border-radius: 14px;
+      white-space: normal; font-size: 15px; line-height: 1.47; font-weight: 700; box-shadow: none;
+      border: 0; color: var(--app-ink, #13231c); background: var(--app-canvas, #eef3f0);
+    }
+    .ant-btn-primary { color: #fff; background: #0b8065; }
+  }
+}
+
+.totp-entry-sheet.mobile-popup {
+  .sheet-header { padding: 0 20px 19px; border: 0; align-items: flex-start; }
+  .sheet-header p {
+    max-width: 400px; margin-top: 4px; font-size: 12px; line-height: 1.5;
+    white-space: normal; color: var(--app-muted, #6f8177);
+  }
+  .sheet-close { width: 34px; height: 34px; border-radius: 50%; }
+  .adaptive-sheet-content { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .totp-entry-fields {
+    .thread-scrollbar(var(--app-muted, #6f8177));
+    overflow-y: auto; overscroll-behavior: contain; max-height: 570px; padding: 0 20px 8px;
+  }
+  .totp-entry-identity, .totp-entry-options { display: block; }
+  .totp-entry-qr {
+    display: flex; width: 100%; margin-bottom: 4px; min-height: 46px; height: auto; padding: 8px;
+    background: var(--app-canvas, #e8f8fb); color: var(--app-info, #168da2);
+    font-size: 14px; font-weight: 700;
+    white-space: normal; border: 0; border-radius: 11px; box-shadow: none;
+  }
+  .ant-form-item { margin: 13px 0 0; }
+  .ant-form-item-label { padding-bottom: 7px; }
+  .ant-form-item-label > label { font-size: 13px; line-height: 1.5; color: var(--app-ink, #13231c); font-weight: 700; }
+  .ant-input-affix-wrapper, .ant-input:not(.ant-input-affix-wrapper input) {
+    padding-inline: 13px; min-height: 46px; border-radius: 10px; border-color: var(--app-border, #cbdcd0);
+    background: var(--app-surface, #fff); color: var(--app-ink, #13231c); font-size: 15px;
+  }
+  .ant-input-affix-wrapper { padding-block: 0; padding-inline-end: 8px; }
+  .ant-input-affix-wrapper .ant-input { font-size: inherit; }
+  .ant-input-suffix { font-size: 13px; }
+  .ant-input-suffix .ant-btn { min-height: 44px; font-weight: 600; }
+  .verification-binding-hint, .totp-entry-note {
+    max-width: 400px; font-size: 12px; line-height: 1.5; margin: 6px 0 0; color: var(--app-muted, #6f8177);
+  }
+  .totp-entry-secret > button { min-height: 46px; font-size: 12px; font-weight: 700; }
+  .totp-entry-choices { display: flex; gap: 8px; }
+  .totp-entry-choices button {
+    flex: 1; min-width: 0; min-height: 40px; border: 1px solid transparent; border-radius: 9px;
+    color: var(--app-muted, #6f8177); background: var(--app-canvas, #eef3f0); font-size: 12px; font-weight: 700; box-shadow: none;
+  }
+  .totp-entry-choices button[aria-pressed=true] {
+    color: var(--app-accent, #008956); background: var(--app-accentSoft, #d8f4ec); border-color: var(--app-border, #cbdcd0);
+  }
+}
+
+.totp-binding-popup.adm-popup-body {
+  .thread-scrollbar(var(--app-muted, #6f8177));
+  overflow-y: auto;
+  section { max-width: 400px; margin-inline: auto; padding-top: 9px; }
+  .sheet-handle { margin: 0 auto 18px; }
+  h2 { margin: 0 20px; }
+  p { margin: 19px 20px 0; padding-block: 10px; font-size: 15px; line-height: 1.5; color: var(--app-ink, #13231c); }
+  p button { flex: none; width: 44px; height: 44px; font-size: 18px; color: var(--app-accent, #008956); }
+  .ant-alert { margin-inline: 20px; }
+}

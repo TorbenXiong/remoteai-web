@@ -63,6 +63,8 @@ import { useSyncDownloadAccount } from '../../../shared/conversation/sync/useSyn
 import { WebSyncDownloads } from './chat/useWebSyncHosts';
 import { loadRefreshMinutes, REFRESH_INTERVAL_EVENT } from "./settings/refreshInterval";
 import { useTotpVault } from "./useTotpVault";
+import { useWebAccountBinding } from "./totp/useWebAccountBinding";
+import { WebAccountBindingDialog } from "./totp/WebAccountBindingDialog";
 import { ChatPage } from "./chat/ChatPage";
 import { PrimaryPagePager } from './navigation/PrimaryPagePager';
 import { WebMailbox, useWebMailbox } from './discovery/WebMailbox';
@@ -329,7 +331,7 @@ function AppShell() {
   const downloadScope = session ? downloadOwner(session) : undefined;
   const { notes, boards, workbooks } = useWebLibraries(session, lounge.controller.attachments, downloadScope ?? '');
   const mindMap = useWebMap(session, lounge.controller.attachments);
-  const { page, previousPage, profile, devices, refreshing, error } = useAppSelector((state) => state.data);
+  const { page, previousPage, profile, accounts, devices, refreshing, error } = useAppSelector((state) => state.data);
   const [desktopDeviceId, setDesktopDeviceId] = useState<string>();
   useEffect(() => { setDesktopDeviceId(undefined); }, [page, session?.baseUrl, session?.email]);
   useSyncDownloadAccount(session ? downloadOwner(session) : '');
@@ -360,6 +362,7 @@ function AppShell() {
   useChatViewport(page === 'lounge' && !desktopLayout);
   const lastRefreshRef = useRef(Date.now());
   const totpManager = useTotpVault(session);
+  const totpBinding = useWebAccountBinding(session, accounts, totpManager);
   const desktopShortcut = page === 'lounge' || page === 'remote-desktop'
     || discoveryPreferences.accepts(page) && pins.pinned.includes(page);
   const activeNavigationPage = (desktopLayout ? desktopShortcut : page === 'browser') ? page : primaryNavigationPage(page);
@@ -455,7 +458,8 @@ function AppShell() {
         dispatch(pageChanged(downloadsBack.current)); downloadsBack.current = 'discover';
       }} /></>,
     accounts: session && <AccountsPage session={session} />, devices: <DevicesPage onOpenDesktop={setDesktopDeviceId} />,
-    totp: <TotpPage manager={totpManager} onBack={() => dispatch(pageChanged('discover'))} />,
+    totp: <TotpPage manager={totpManager} badges={totpBinding.badges}
+      onBack={() => dispatch(pageChanged('discover'))} />,
     settings: <SettingsPage totpManager={totpManager} loungeController={lounge.controller} />,
   };
   const pageTitle = page === 'devices' ? t('client.app.devices')
@@ -489,6 +493,8 @@ function AppShell() {
     <BrowserNavigationProvider downloadOwner={downloadScope} onOpen={() => dispatch(pageChanged('browser'))}>
     <DownloadedFileProvider owner={downloadScope ?? ''}><div className={shellClass}>
     {downloadScope && <InstallerReadyPrompt owner={downloadScope} />}
+    {totpManager.initialized && !totpManager.syncing && totpBinding.prompt
+      && <WebAccountBindingDialog prompt={totpBinding.prompt} desktop={desktopLayout} />}
     {toggleInBrowser && <div className="pm-browser browser-tabstrip-host" ref={setBrowserTabBarHost} />}
     <aside className="desktop-sidebar">
       <div className="desktop-sidebar-heading">

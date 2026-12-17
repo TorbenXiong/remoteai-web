@@ -21,7 +21,7 @@ function decodeBase32(value: string) {
 }
 
 export function normalizeTotpSecret(value: string) {
-  const normalized = value.toUpperCase().replace(/[\s=-]/g, '');
+  const normalized = value.toUpperCase().replace(/[\s-]/g, '').replace(/=+$/, '');
   if (!normalized || !/^[A-Z2-7]+$/.test(normalized)) {
     throw new Error(t("client.settings.invalid2faKeyFormat"));
   }
