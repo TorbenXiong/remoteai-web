@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "eabbb096b6dfb70cce9dc30c8a046f554024a2a1",
+  "revision": "bab40925ca25407708f6da0d6c04415b39b5a8aa",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "ffe7c679eec83502b5248a6eeae553c538cc0d11"
+    "revision": "982f3a8c9c849d51dab0a1e3ade681bfca570449"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "d0f4a172b61472cb348554a00639365ad03d972f"
+    "revision": "fc9a295bed912ed35793e67317a4f5ec5dc32192"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.120/remoteai-i18n-0.1.120.tgz",
   "workbookEditor": {
@@ -2606,7 +2606,7 @@
     "shared/mailbox/mailListLayout.ts": "9cce2c3979a983215538cb186ebe2ff6e5540009e05a656a39bcd4c72ae2059c",
     "shared/mailbox/pagingDistance.ts": "61267c46b42a7203aad0bcc5201946d10f2bc6916e2822d05ec063c42a608a08",
     "shared/downloads/previewResource.tsx": "b7c82229800c70dc2ed791589d56906b93239d5d4131a32f07f9665cc9f4a0b9",
-    "shared/downloads/PdfDownloads.tsx": "68e28890734a50c47f801f6e83b21ab49710660ddaec16f2fecacce312f375de",
+    "shared/downloads/PdfDownloads.tsx": "fea5bd1efdb18389c913a5e77f82e77953d02fbb5c75759185fccd137c864fcf",
     "shared/file-preview/PdfDownload.tsx": "a38b1fbf10a0eb3cbcc5f02ea826db3fbf8edfd981b4db7bba220b6d9279efc3",
     "shared/downloads/desktop/DownloadOpenButton.tsx": "66a8942a8dde26f10988fd2d9537b83182f3c9e82487deb7253bda4d213eba79",
     "shared/downloads/desktop/previewable.ts": "ed80f9600c2d4f6904646ba8710df78863391e43a80120a83b02bdd4e5dcebe7",
