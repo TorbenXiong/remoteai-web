@@ -4,7 +4,8 @@ import { readClipboardText } from '../../../../shared/clipboardPaste';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Button, Dialog, SpinLoading, Toast } from 'antd-mobile';
 import { ClipboardPaste, FileInput, KeyRound, Link2 } from 'lucide-react';
-import { importPersonalAccounts, pollAccountOAuth, startAccountOAuth } from '../api';
+import { importPersonalAccounts } from '../api';
+import { useAccountAuthorization } from '../accounts/useAccountAuthorization';
 import type { AccountImportResult } from '../types';
 import { AdaptiveSheet } from '../../../../shared/layout/AdaptiveSheet';
 
@@ -12,13 +13,6 @@ interface AddAccountSheetProps {
   open: boolean;
   onClose: () => void;
   onAdded: () => Promise<void>;
-}
-
-interface OAuthState {
-  sessionId: string;
-  verificationUrl: string;
-  userCode: string;
-  interval: number;
 }
 
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -33,46 +27,13 @@ export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps
   useLanguage();
   const fileRef = useRef<HTMLInputElement>(null);
   const currentOpen = useRef(open);
-  const [oauth, setOauth] = useState<OAuthState | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { oauth, busy, beginOAuth } = useAccountAuthorization({ open, onAdded, onClose });
   const [importing, setImporting] = useState(false);
 
   useEffect(() => {
     currentOpen.current = open;
     return () => { currentOpen.current = false; };
   }, [open]);
-
-  useEffect(() => {
-    if (!open) setOauth(null);
-  }, [open]);
-
-  useEffect(() => {
-    if (!oauth) return undefined;
-    let running = false;
-    const poll = async () => {
-      if (running) return;
-      running = true;
-      try {
-        const result = await pollAccountOAuth(oauth.sessionId);
-        if (result.status === 'complete') {
-          Toast.show({ icon: 'success', content: t("client.app.accountAdded") });
-          setOauth(null);
-          onClose();
-          await onAdded();
-        } else if (result.status === 'failed') {
-          Toast.show({ icon: 'fail', content: result.message || t("client.app.authorizationFailedPleaseTryAgain") });
-          setOauth(null);
-        }
-      } catch (error) {
-        Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.app.couldNotCheckAuthorization") });
-      } finally {
-        running = false;
-      }
-    };
-    const timer = window.setInterval(() => void poll(), Math.max(oauth.interval, 2) * 1000);
-    void poll();
-    return () => window.clearInterval(timer);
-  }, [oauth, onAdded, onClose]);
 
   const importContent = async (content: string) => {
     if (!content.trim()) throw new Error(t("client.app.noJsonContentFound"));
@@ -107,13 +68,6 @@ export function AddAccountSheet({ open, onClose, onAdded }: AddAccountSheetProps
       if (content !== undefined) await importContent(content);
     }
     catch (error) { Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.app.couldNotReadTheClipboard") }); }
-  };
-
-  const beginOAuth = async () => {
-    setBusy(true);
-    try { setOauth(await startAccountOAuth()); }
-    catch (error) { Toast.show({ icon: 'fail', content: error instanceof Error ? error.message : t("client.app.couldNotStartAuthorization") }); }
-    finally { setBusy(false); }
   };
 
   return <AdaptiveSheet open={open} title={t("client.accounts.addAccount")} subtitle={t("client.app.chooseASecureImportMethod")} onClose={onClose}>

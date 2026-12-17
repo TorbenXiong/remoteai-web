@@ -7,6 +7,7 @@ const usageRequests = [];
 let usageDelay = 0;
 let usageFailure = '';
 let refreshFailure = '';
+let authorizationPolls = 0;
 const profile = { id: 'web-review', email: 'review@example.test', role: 'admin', roleName: '管理员' };
 const accounts = [57, 100, 12, null].map((remaining, index) => ({
   id: `account-${index}`, email: ['alex@example.test', 'studio@example.test',
@@ -50,6 +51,7 @@ const server = http.createServer(async (request, response) => {
   let result;
   if (path === '/test/reset' && request.method === 'POST') {
     accounts.splice(0, accounts.length, ...structuredClone(initialAccounts));
+    authorizationPolls = 0;
     usageRequests.length = 0; usageDelay = 0; usageFailure = ''; refreshFailure = '';
     vault = structuredClone(initialVault);
     devices.splice(0, devices.length, ...structuredClone(initialDevices));
@@ -67,6 +69,19 @@ const server = http.createServer(async (request, response) => {
     result = { ok: true };
   } else if (path === '/auth/login' || path === '/auth/refresh') {
     result = { accessToken: 'local-review', refreshToken: 'local-review-refresh', user: profile };
+  } else if (path === '/sync/accounts/oauth/start' && request.method === 'POST') {
+    authorizationPolls = 0;
+    result = { sessionId: 'test', verificationUrl: 'https://example.test', userCode: 'TEST-ONLY',
+      interval: 2, expiresIn: 600 };
+  } else if (path === '/sync/accounts/oauth/test/poll' && request.method === 'POST') {
+    authorizationPolls++;
+    if (authorizationPolls === 2) {
+      accounts.push({ id: 'new-codex', accountId: 'sample-new', email: 'fixture@example.test',
+        note: 'Original', expiresAt: '2030-01-01', plan: 'plus', active: false, source: 'personal',
+        usage: {}, lastModifiedAt: now,
+        privateDetails: { alias: 'Example', password: 'demo', phoneNumber: '123', totpSecret: '' } });
+    }
+    result = { status: authorizationPolls === 1 ? 'pending' : authorizationPolls === 2 ? 'complete' : 'failed' };
   } else if (path === '/auth/me') result = profile;
   else if (path === '/sync/accounts/web-summary') result = { accounts };
   else if (path === '/devices') result = { devices };
