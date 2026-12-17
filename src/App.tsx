@@ -326,7 +326,8 @@ function AppShell() {
   const dispatch = useAppDispatch();
   const { session } = useAppSelector((state) => state.auth);
   const lounge = useWebLounge(session);
-  const { notes, boards } = useWebLibraries(session, lounge.controller.attachments);
+  const downloadScope = session ? downloadOwner(session) : undefined;
+  const { notes, boards, workbooks } = useWebLibraries(session, lounge.controller.attachments, downloadScope ?? '');
   const mindMap = useWebMap(session, lounge.controller.attachments);
   const { page, previousPage, profile, devices, refreshing, error } = useAppSelector((state) => state.data);
   const [desktopDeviceId, setDesktopDeviceId] = useState<string>();
@@ -429,7 +430,6 @@ function AppShell() {
     discover: t('client.discovery.title'),
     devices: t("client.app.viewAndControlYourDesktopDevices"), totp: t("client.app.manageAndSyncYour2faCodes"), settings: t("client.app.managePreferencesAndAccountSecurity"),
   };
-  const downloadScope = session ? downloadOwner(session) : undefined;
   const openDiscoveryTool = (destination: AppPage) => {
     downloadsBack.current = 'discover';
     dispatch(pageChanged(destination));
@@ -577,7 +577,7 @@ function AppShell() {
             } }} />
         </RetainedView>
         <RetainedView active={page === 'workbooks'} key={'workbooks:' + notes.options.scope}>
-          <WorkbooksPage scope={notes.options.scope} owner={downloadScope ?? ''} mobile={!desktopLayout}
+          <WorkbooksPage library={workbooks} mobile={!desktopLayout}
             onBack={() => dispatch(pageChanged('discover'))} />
         </RetainedView>
         <RetainedView active={page === 'browser'}>

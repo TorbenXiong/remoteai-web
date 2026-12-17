@@ -141,6 +141,7 @@ for (const mode of ['light', 'dark'] as const) {
     await page.route('**/api/mailbox/accounts', route => route.fulfill({ json: { accounts: [] } }));
     await request.post(`${fixtureUrl}/test/reset`);
     await page.route('**/api/v1/boards', route => route.fulfill({ json: { entries: [] } }));
+    await page.route('**/api/v1/workbooks', route => route.fulfill({ json: { entries: [] } }));
     await page.route('**/sync/ssh-profiles**', route => route.fulfill({ json: [] }));
     await login(page);
     await connect(page);

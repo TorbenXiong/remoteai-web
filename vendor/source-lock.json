@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "bab40925ca25407708f6da0d6c04415b39b5a8aa",
+  "revision": "55713bdf9b13ab71b469ff5ffdd2400c5714a8e6",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "982f3a8c9c849d51dab0a1e3ade681bfca570449"
+    "revision": "a095a7b99db36b9f6dd9ce25e3b78821360a0fca"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "fc9a295bed912ed35793e67317a4f5ec5dc32192"
+    "revision": "96ccebf0827ce3966f9b590b8da020b8a3522d1a"
   },
-  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.120/remoteai-i18n-0.1.120.tgz",
+  "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.121/remoteai-i18n-0.1.121.tgz",
   "workbookEditor": {
     "repository": "https://github.com/ChristopherVR/ooxml",
     "revision": "5c3f4679af5e9db3f513748c191b3885b686f2c5",
@@ -534,7 +534,7 @@
     "shared/downloads/monitorDownloadSpeed.ts": "26c5436d791ff29c5f2510a980a3eba870c65f0446899a79adb99b8569e28b5d",
     "shared/terminal/sshDownloadClient.ts": "2b32c0ff8486ab9a305f80cde6ca709ad37ac10573352a535fa38be5c01d8b6e",
     "shared/downloads/managedTasks.ts": "329b9c41cd3f7b816c8c74cafc805a3fe75dc5f90349f1b1b6c87f32a28cf60c",
-    "shared/lounge/attachments.ts": "fd118352cb33dbac0305e729b9dbecce720ef98b58212e74b2f9f57d8b4d6a34",
+    "shared/lounge/attachments.ts": "141b80f0a35a2c7edce4f5e67b735b47387d009c432e388ddd22b65f97f96518",
     "shared/conversation/sync/taskTypes.ts": "a5ce355ad5af7bdab685aaa5a4006804115f0683ff76032739d5b77e64a9cbe4",
     "shared/remote-chat/views/ChatCopyButton.tsx": "68e0396e342ec08c95509f078219863502ab3edafe3c2f70dd65b8666c544bbf",
     "shared/file-preview/JsonPreview.tsx": "015c1d221939568fb127a62e990bad6c59f9fc0b4ed7d610f71d82e9259dfd4a",
@@ -898,7 +898,7 @@
     "shared/lounge/deviceSync.ts": "1c72cb8eac465b2b41a258512f40eb7b78a3fe69d57ae9db76f0d2d585c09bed",
     "shared/lounge/syncSnapshot.ts": "97fb66702a47d1964dc25117dbc9e1f28e7fad262407a068ea5049ee19e938d0",
     "shared/lounge/notificationSettings.ts": "56796d9f7ecc787a2e2829f85b407355259b0b01b2c80592368407c764312b01",
-    "shared/lounge/attachmentManager.ts": "f81c1db4a8be53ba6f36f76fe1eade237ff11b22f52d53a3b3f500aaa8872817",
+    "shared/lounge/attachmentManager.ts": "bd94fcad6d8ec40f85a559f81c0111501c98662f195b6a186f77a70317c85fed",
     "shared/lounge/groupReadViewport.ts": "f7f764a873f93e62019749f4b7cec1242b7d118604e82c1049b2594536e9824b",
     "shared/lounge/deletions.ts": "b1d67b1a4938bac349be5ed63256017089b6f42063cd0f9de936780fca748b4d",
     "shared/lounge/syncConnection.ts": "08898eff8369eea6a2b2a5ccfdfea9d2041fc63ae64b18900d2c9eeff93b26be",
@@ -1414,7 +1414,7 @@
     "shared/lounge/directPermission.ts": "e334bcd1a0df5c1a0938929c712593e957070c3cadc3f3c42d7b4edc36eb56d3",
     "shared/lounge/avatarCache.ts": "1fc751ff3cdfef5d412cc04b6540ad1016047094d81e298717cb97e3a6b4503c",
     "shared/lounge/syncArchive.ts": "2bf56b0fd07922dc1a38af144b5a8b32b44acd38363125e5281186f3920e0cc8",
-    "shared/lounge/attachmentConnection.ts": "d315be16d416145a8359d2f08f2c2427e292356cf587c2f05cfd269c8422939c",
+    "shared/lounge/attachmentConnection.ts": "df0c75a2ea700176611ec98cf3ad89b2da025f83aa2ab6a8afdedfbf5fa3c0f2",
     "shared/lounge/syncExchange.ts": "9bb6f3c72d6c199623d56648526f02741b2733b4c0c089fcdd4ad8026f576c1a",
     "shared/lounge/syncAccess.ts": "3bffe2eab141dba67b39624ba7e63434a97291b180a9e727b112d3b095164f95",
     "shared/project-browser/useProjectTree.ts": "97fcd6af0dc613aad00269285202c6eec3f6ddfb2324f23de8ece196f01f95c1",
@@ -2547,18 +2547,18 @@
     "shared/port-manager/ProcessTable.tsx": "4fed745b767b259157e88ba5d9e1f1a4ed97670c596f1847a4d4bf27ddb50ec1",
     "shared/port-manager/processes.ts": "6726ea3a3bd9c94b3be59248d662e5339e70933970ab74ce128b65d069a8ccfd",
     "shared/workbooks/workbookPlugin.ts": "563adefb78def5e9c3cc4b2b256ae8445e2d64f00dc9dae225a662f8f79cacf6",
-    "shared/workbooks/WorkbooksPage.tsx": "268f7aea86ec0647448e5b6d1039cf3555ccba15a3241a4c9a385fb3e908d89b",
+    "shared/workbooks/WorkbooksPage.tsx": "8689f0f3ede99540b5773c909f5621328eb373ee5a15dc19aeb86ace230f57fe",
     "shared/workbooks/BrowserEditor.tsx": "fd004a7916a3c8371d6d9b5d4c1d92e3bad2ae5e5e14a57f53494decea0a2566",
     "shared/workbooks/browserFiles.ts": "a02a45246a4b63187e7b44bb7896e9d2d3d1af6e39ca49a1173b60a0c9906c84",
-    "shared/workbooks/browserStore.ts": "a4327f81b55125dd299239c1233b19264df6c80d2ec1a55e81eb742ba1a2293d",
-    "shared/workbooks/library.ts": "a376a18b375a635d1fcf48266c01f6bc77c6059485ad8d78c6992c6b0d8a6723",
-    "shared/workbooks/model.ts": "32b94c887a60728577242fd8a4d6007e24dcc436e27c8870eedbd221910a7d52",
-    "shared/workbooks/useWorkbooks.ts": "9220cbf289f91a4fb7362cdfd8953d40699508efd468dc74cc4ff9ed834894df",
+    "shared/workbooks/browserStore.ts": "ca5d83931c81b76f7f5302009e1290fdfa458daf1ef7d7c5a8c0fcbd751c6953",
+    "shared/workbooks/library.ts": "8331c8e27861105e062a09d8610aa26b13ee02695fbe585698a818d0d7ed174c",
+    "shared/workbooks/model.ts": "4348728895e8d60aca4a91ee40b0a9476c3f8e1765796ccd167651c5cb2a2e78",
+    "shared/workbooks/useWorkbooks.ts": "abbf76bb126215bef2a8ee92ac956bb0c5772ab5b8f1e44e5a83547565558612",
     "shared/workbooks/workbooks.less": "65ae89ef095cf64e0c9f4c7f3deeba146dca790b97291ecec6a1e5104881b559",
     "shared/workbooks/document.ts": "660d9e25723fb4c4d668958c1d261eed2bed49602af471b8db8301125ae79144",
     "shared/workbooks/editorMessages.ts": "a910891c429ed226912e87755b051a8c72ecbdd7164bcaaf7bcc69425fdb76ae",
     "shared/workbooks/protocol.ts": "12276fa4b99b85dd1de38a6c4c6f741b8bfacb91b0723ac53927634030e86ff9",
-    "shared/workbooks/session.ts": "85555c3bfb9018585a214c85454b78f6a7dcaa045ec5ce146b000eeefe5d75ba",
+    "shared/workbooks/session.ts": "5b47c51361107442fada4ded61998551d13f885085a2a1bd3386096a5c64e48c",
     "packages/xlsx-viewer/editor.txt": "075c0f06154d71300c18fb11b63f3253afe543c9990ec59d8aa747dcacd1c0ee",
     "shared/boards/boardsPlugin.ts": "abfb440235bb4f9824de3c571dfdddbf00b7860fb39ff14a066349fc716ef328",
     "shared/boards/BoardsPage.tsx": "947ab32c327c8010ec72b2a388fd1b4c4bbb65c7fda3bc7d1588d7c08559ec6d",
@@ -2610,6 +2610,11 @@
     "shared/file-preview/PdfDownload.tsx": "a38b1fbf10a0eb3cbcc5f02ea826db3fbf8edfd981b4db7bba220b6d9279efc3",
     "shared/downloads/desktop/DownloadOpenButton.tsx": "66a8942a8dde26f10988fd2d9537b83182f3c9e82487deb7253bda4d213eba79",
     "shared/downloads/desktop/previewable.ts": "ed80f9600c2d4f6904646ba8710df78863391e43a80120a83b02bdd4e5dcebe7",
-    "shared/browser/downloads/pdfResource.tsx": "ac89d9161625620c28e69a51c110a64bd7584cb4f790acaa804ee2d3189da41d"
+    "shared/browser/downloads/pdfResource.tsx": "ac89d9161625620c28e69a51c110a64bd7584cb4f790acaa804ee2d3189da41d",
+    "shared/workbooks/useBrowserWorkbooks.ts": "7cd0d9166cc9a11557bb007a87e86a374565efae3722573d2502091efa03e9fb",
+    "shared/workbooks/sync.ts": "be923c624b6ef49abdf03b5d9091233b56ff9d3523df071debbf4bfe19199c08",
+    "shared/workbooks/transfer.ts": "179905338819f32600b334e6dbd305ff8f7b9018cbd2e3cd27801500d9139197",
+    "shared/workbooks/store.ts": "d641500061a3d21a75e8ce6366785e28108ea9028f2815c7b979407d0fde7ba3",
+    "shared/workbooks/reconcile.ts": "9ae5cadabcb845b0050426efc047e67ad04b1ba00fe26e1576ebc8510a1e1add"
   }
 }

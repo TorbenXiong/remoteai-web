@@ -3,6 +3,9 @@ import { directoryPath, type NoteDirectory, type NoteOptions } from '../../../..
 import { boardsPath, type BoardOptions } from '../../../../shared/boards/library';
 import { useBrowserBoards } from '../../../../shared/boards/useBrowserBoards';
 import { useBrowserNotes } from '../../../../shared/notes/useBrowserNotes';
+import { useBrowserWorkbooks } from '../../../../shared/workbooks/useBrowserWorkbooks';
+import { workbooksPath } from '../../../../shared/workbooks/sync';
+import type { WorkbookPeers } from '../../../../shared/workbooks/transfer';
 import { authorizedFetch } from '../api';
 import type { AuthSession } from '../types';
 
@@ -28,9 +31,12 @@ function useDirectory(scope: string, base: string, offline: string) {
   }, [scope, base, offline]);
 }
 
-export function useWebLibraries(session: AuthSession | null, peers: NoteOptions['peers'] & BoardOptions['peers']) {
+export function useWebLibraries(session: AuthSession | null,
+  peers: NoteOptions['peers'] & BoardOptions['peers'] & WorkbookPeers, downloadOwner: string) {
   const scope = owner(session);
   const notes = useDirectory(scope, directoryPath, 'client.notes.offline');
   const boards = useDirectory(scope, boardsPath, 'client.boards.offline');
-  return { notes: useBrowserNotes(scope, peers, notes), boards: useBrowserBoards(scope, peers, boards) };
+  const workbooks = useDirectory(scope, workbooksPath, 'client.workbooks.offline');
+  return { notes: useBrowserNotes(scope, peers, notes), boards: useBrowserBoards(scope, peers, boards),
+    workbooks: useBrowserWorkbooks(scope, downloadOwner, peers, workbooks) };
 }

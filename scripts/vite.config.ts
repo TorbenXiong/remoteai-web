@@ -35,6 +35,7 @@ export default defineConfig(({ mode }) => {
         "/api/v1/mind-maps": apiTarget,
         "/api/v1/notes": apiTarget,
         "/api/v1/boards": apiTarget,
+        "/api/v1/workbooks": apiTarget,
         "/sync": apiTarget,
         "/devices": apiTarget,
         "/admin/api": apiTarget,
