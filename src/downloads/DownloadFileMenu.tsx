@@ -1,40 +1,16 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import { Dropdown, type MenuProps } from 'antd';
 import { ChevronDown, ExternalLink, Globe, Network, Paperclip } from 'lucide-react';
 import { BrowserNavigationContext } from '../../../../shared/browser/BrowserNavigationProvider';
 import { downloadedFileReferenceError, useReferenceDownloadedFile } from '../../../../shared/chat/DownloadedFileContext';
 import { readFileBase64 } from '../../../../shared/chat/fileData';
-import { fileResourceUrl } from '../../../../shared/file-preview/resourceAddress';
-import { LoungeFilePreviewContent } from '../../../../shared/lounge/LoungeFilePreviewContent';
 import { displayError, t } from '../../../../shared/localization/browserClient';
-import { downloadManager } from '../../../../shared/downloads/manager';
-import { verifiedDownloadContent } from '../../../../shared/downloads/openDownload';
-import { canPreviewCompletedDownload, downloadedDocument } from '../../../../shared/downloads/previewCompletedDownload';
+import { downloadPreviewResource, readWebDownload } from '../../../../shared/downloads/previewResource';
+import { canPreviewCompletedDownload } from '../../../../shared/downloads/previewCompletedDownload';
+import { filePreviewKind } from '../../../../shared/file-preview/kinds';
 import type { DownloadTask } from '../../../../shared/downloads/types';
 import { checkFileUploadSize } from '../../../../shared/remote-chat/policy';
 import { isMapDownload } from '../../../../shared/mind-map/exportDownloads';
-
-async function readDownload(task: DownloadTask) {
-  let file: Blob | undefined;
-  await downloadManager.open(task.id, async saved => { file = await verifiedDownloadContent(saved); });
-  if (!file) throw new Error('client.filePreview.unavailable');
-  return file;
-}
-
-function DownloadPreview({ task }: { task: DownloadTask }) {
-  const [bytes, setBytes] = useState<Uint8Array>();
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    let current = true;
-    void readDownload(task).then(file => file.arrayBuffer()).then(buffer => {
-      if (current) setBytes(new Uint8Array(buffer));
-    }).catch(() => { if (current) setFailed(true); });
-    return () => { current = false; };
-  }, [task]);
-  if (bytes) return <LoungeFilePreviewContent file={downloadedDocument(task)} bytes={bytes} />;
-  return <p role="status" className="file-preview-feedback">
-    {t(failed ? 'client.filePreview.unavailable' : 'client.projectBrowser.loading')}</p>;
-}
 
 export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
   task: DownloadTask; busy: boolean; onOpen: () => void; onReference?: () => void;
@@ -51,7 +27,7 @@ export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
     try {
       await addReference(async mode => {
         checkFileUploadSize(task.size, mode);
-        const blob = await readDownload(task);
+        const blob = await readWebDownload(task);
         checkFileUploadSize(blob.size, mode);
         const data = await readFileBase64(new File([blob], task.name));
         return { kind: 'file', name: task.name, path: '', data };
@@ -65,20 +41,27 @@ export function DownloadFileMenu({ task, busy, onOpen, onReference }: {
   const items: MenuProps['items'] = [{ key: 'open', label: t(map
     ? 'client.mindMap.title' : 'client.workspaceActions.openInBrowser'),
     icon: map ? <Network size={16} /> : <ExternalLink size={16} />, onClick: onOpen }];
-  if (!task.browser && browser && canPreviewCompletedDownload(task)) items.push({ key: 'preview',
-    label: t('client.filePreview.openInBuiltInBrowser'), icon: <Globe size={16} />,
-    onClick: () => browser.openResource({ key: task.id, title: task.name, url: fileResourceUrl(`/Downloads/${task.name}`),
-      render: () => <DownloadPreview task={task} /> }) });
+  const preview = !task.browser && browser && canPreviewCompletedDownload(task, 'direct')
+    ? () => browser.openResource(downloadPreviewResource(task)) : undefined;
+  if (preview) items.push({ key: 'preview', label: t('client.filePreview.openInBuiltInBrowser'),
+    icon: <Globe size={16} />, onClick: preview });
   if (!task.browser && onReference) items.push({ key: 'reference', label: t('client.projectBrowser.referenceFile'),
     icon: <Paperclip size={16} />, onClick: () => { void reference(); } });
-  return <>
-    <Dropdown menu={{ items, className: 'mobile-download-menu' }}
+  const direct = preview && filePreviewKind(task.name) === 'pdf';
+  const menu = <Dropdown menu={{ items, className: 'mobile-download-menu' }}
       trigger={['click']} placement="bottomRight" align={{ overflow: { adjustX: true, adjustY: true, shiftY: true } }}
       onOpenChange={setExpanded} disabled={busy || loading}>
       <button type="button" aria-haspopup="menu" aria-expanded={expanded}
+        aria-label={direct ? t('client.composer.openWith') : undefined}
         className="download-button" disabled={busy || loading}>
-        <ChevronDown size={17} />{t('client.portForwarding.open')}</button>
-    </Dropdown>
+        <ChevronDown size={17} />{!direct && t('client.portForwarding.open')}</button>
+    </Dropdown>;
+  return <>
+    {direct ? <span className="mobile-download-pdf">
+      <button type="button" className="download-button" disabled={busy || loading} onClick={preview}>
+        <Globe size={16} />{t('client.portForwarding.open')}</button>
+      {menu}
+    </span> : menu}
     {error && <p role="alert" className="download-notice">{error}</p>}
   </>;
 }

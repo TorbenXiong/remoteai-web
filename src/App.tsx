@@ -486,7 +486,7 @@ function AppShell() {
   ] as const;
   return <ExtensionMarketContext.Provider value={session?.baseUrl}><BookmarkProvider scope={session ? JSON.stringify([session.baseUrl, session.email]) : 'guest'}
     channel={session ? lounge.controller.bookmarks : undefined}>
-    <BrowserNavigationProvider onOpen={() => dispatch(pageChanged('browser'))}>
+    <BrowserNavigationProvider downloadOwner={downloadScope} onOpen={() => dispatch(pageChanged('browser'))}>
     <DownloadedFileProvider owner={downloadScope ?? ''}><div className={shellClass}>
     {downloadScope && <InstallerReadyPrompt owner={downloadScope} />}
     {toggleInBrowser && <div className="pm-browser browser-tabstrip-host" ref={setBrowserTabBarHost} />}

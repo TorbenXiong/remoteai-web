@@ -86,6 +86,20 @@
   }
 
   .download-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .mobile-download-pdf {
+    display: inline-flex;
+    .download-button {
+      color: var(--app-accent, #087f69);
+      background: var(--app-accentSoft, #e8f4ef);
+    }
+    .download-button:first-child { border-end-end-radius: 0; border-start-end-radius: 0; }
+    .download-button:last-child {
+      min-width: 44px;
+      border-inline-start: 1px solid var(--app-border, #e5ece9);
+      border-end-start-radius: 0;
+      border-start-start-radius: 0;
+    }
+  }
 }
 
 .ant-dropdown .ant-dropdown-menu.mobile-download-menu {
