@@ -78,7 +78,8 @@ test('preloads mail, discovers a linked account on refresh and restores it offli
   await box.getByRole('radio', { name: accounts[1].email }).click();
   await expect(box.locator('.mail-row')).toContainText('周五设计评审');
   await navigate(page, '设置');
-  await open();
+  if (info.project.name === 'mobile') await navigate(page, '发现');
+  else await open();
   await expect(switcher).toHaveAttribute('title', accounts[1].email);
   expect(loaded).toEqual(['qq', 'qq', 'gmail']);
   await screenshot(page, info, 'reopened-inbox');

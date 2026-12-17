@@ -36,7 +36,7 @@ export function WebMailbox({ session, client, onBack, notificationAction, active
   const browser = useContext(BrowserNavigationContext);
   const scope = webMailboxScope(session);
   const desktop = useDesktopLayout();
-  useChatViewport(!desktop);
+  useChatViewport(!desktop && active !== false);
   const openConnectionUrl = async (url: string) => {
     if (!browser) throw new Error('Browser unavailable');
     browser.openWebsite(url, { resolved: true });

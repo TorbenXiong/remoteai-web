@@ -70,7 +70,7 @@ import { PrimaryPagePager } from './navigation/PrimaryPagePager';
 import { WebMailbox, useWebMailbox } from './discovery/WebMailbox';
 import { useMailPush } from './notifications/useMailPush';
 import { useInboxUnread } from '../../../shared/mailbox/useInboxUnread';
-import type { PrimaryPage } from '../../../shared/navigation/pageSwipe';
+import { useMobileTabNavigation, type MobileTab } from '../../../shared/navigation/useMobileTabNavigation';
 import { useDesktopLayout, usePanelVisibility } from "../../../shared/layout/useDesktopLayout";
 import { useChatViewport } from './chat/useChatViewport';
 import { useUnreadBadge } from '../../../shared/notifications/useUnreadBadge';
@@ -312,7 +312,7 @@ function DevicesPage({ onOpenDesktop }: { onOpenDesktop: (deviceId: string) => v
   </>;
 }
 
-const navItems: Array<{ key: AppPage; label: string; icon: LucideIcon; mobileIcon?: LucideIcon }> = [
+const navItems: Array<{ key: MobileTab; label: string; icon: LucideIcon; mobileIcon?: LucideIcon }> = [
   { key: "chat", get label() { return t("client.agentHub.title"); }, icon: SquareTerminal, mobileIcon: MessageSquare },
   { key: "browser", get label() { return t('client.configLabels.browser'); }, icon: Globe },
   { key: "accounts", get label() { return t("client.app.accounts"); }, icon: UserRound, mobileIcon: LayoutDashboard },
@@ -366,8 +366,9 @@ function AppShell() {
   const desktopShortcut = page === 'lounge' || page === 'remote-desktop'
     || discoveryPreferences.accepts(page) && pins.pinned.includes(page);
   const activeNavigationPage = (desktopLayout ? desktopShortcut : page === 'browser') ? page : primaryNavigationPage(page);
-  const changePrimaryPage = useCallback((next: PrimaryPage) => { dispatch(pageChanged(next)); }, [dispatch]);
-  const openAccounts = useCallback(() => changePrimaryPage('accounts'), [changePrimaryPage]);
+  const changePage = useCallback((next: AppPage) => { dispatch(pageChanged(next)); }, [dispatch]);
+  const { selectTab, suspended } = useMobileTabNavigation(page, desktopLayout ? undefined : downloadScope, changePage);
+  const openAccounts = useCallback(() => changePage('accounts'), [changePage]);
 
   useEffect(() => {
     if (!error) return;
@@ -444,9 +445,7 @@ function AppShell() {
     boards: null,
     notes: null,
     workbooks: null,
-    'mind-map': page === 'mind-map' && downloadScope && <MindMapPage key={mindMap.options.scope} library={mindMap}
-      downloadOwner={downloadScope}
-      html={browserDocument(mapScriptUrl)} onBack={() => dispatch(pageChanged('discover'))} />,
+    'mind-map': null,
     browser: null,
     'remote-desktop': null,
     lounge: null,
@@ -543,7 +542,7 @@ function AppShell() {
           <span className="topbar-date">{new Intl.DateTimeFormat(getLocale(),
             { month: "long", day: "numeric", weekday: "short" }).format(new Date())}</span></div></header>}
       <main className="main-content">
-        <PrimaryPagePager page={page} onChange={changePrimaryPage} pages={{
+        <PrimaryPagePager page={page} onChange={selectTab} pages={{
           chat: session && <ChatPage key={session.baseUrl + session.email} session={session} devices={devices}
             focusMode={{ focused: chatFocused, onToggleFocus: () => setChatFocused(value => !value) }}
             reportChatUnread={unreadBadge.reportChatUnread}
@@ -568,7 +567,11 @@ function AppShell() {
         {(page === 'lounge' || browserReturnPage === 'lounge') &&
           <LoungePage controller={lounge.controller} mobile={!desktopLayout} active={page === 'lounge'}
             onBack={() => dispatch(pageChanged('discover'))} />}
-        {session && mailbox && (page === 'mailbox' || browserReturnPage === 'mailbox') &&
+        {downloadScope && (page === 'mind-map' || suspended === 'mind-map') &&
+          <MindMapPage key={'mind-map:' + mindMap.options.scope} library={mindMap} active={page === 'mind-map'}
+            downloadOwner={downloadScope} html={browserDocument(mapScriptUrl)}
+            onBack={() => dispatch(pageChanged('discover'))} />}
+        {session && mailbox && (page === 'mailbox' || suspended === 'mailbox' || browserReturnPage === 'mailbox') &&
           <div style={{ display: page === 'mailbox' ? 'contents' : 'none' }}>
             <WebMailbox key={JSON.stringify([session.baseUrl, session.email, mailOpenCount])} session={session} client={mailbox} notificationAction={mailNotificationAction}
               active={page === 'mailbox'} onBack={() => dispatch(pageChanged('discover'))} />
@@ -609,7 +612,7 @@ function AppShell() {
         {navItems.map(({ key, label, icon, mobileIcon: MobileIcon = icon }) => <button key={key} type="button" role="tab"
           className="mobile-tab" aria-label={label} aria-selected={key === activeNavigationPage}
           aria-description={key === 'discover' && discoveryUnread > 0 ? String(discoveryUnread) : undefined}
-          onClick={() => dispatch(pageChanged(key))}>
+          onClick={() => selectTab(key)}>
           {key === 'discover'
             ? <DiscoveryIcon owner={downloadScope} unread={discoveryUnread} size={MOBILE_NAVIGATION_ICON_SIZE} />
             : <MobileIcon size={MOBILE_NAVIGATION_ICON_SIZE} aria-hidden="true" />}

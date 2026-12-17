@@ -4,6 +4,8 @@ for (const dark of [false, true]) test(`icon navigation retains the browser ${da
   const width = dark ? 390 : 320;
   await page.setViewportSize({ width, height: 844 });
   await page.addInitScript(dark => {
+    // A same-origin browser tab must not overwrite the app's signed-in session.
+    if (window !== window.top) return;
     localStorage.setItem('codex-switch.web.theme.v1', dark ? 'dark' : 'light');
     localStorage.setItem('codex-switch:global-font-size', dark ? '20' : '14');
     localStorage.setItem('codex-switch.web.session.v1', JSON.stringify({ baseUrl: `${location.origin}/nav-fixture`,
@@ -39,6 +41,9 @@ for (const dark of [false, true]) test(`icon navigation retains the browser ${da
   const label = `web-mobile-${width}-${dark ? 'dark-20px' : 'light-14px'}`;
   await expect(page.locator('.adm-toast-mask')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath(`${label}-discovery.png`), animations: 'disabled' });
+  await page.locator('.discovery-list').getByRole('button', { name: '设备', exact: true }).click();
+  const back = page.getByRole('button', { name: '返回发现', exact: true });
+  await expect(back).toBeVisible();
   await navigation.getByRole('tab', { name: '浏览器' }).click();
   await expect(navigation.getByRole('tab', { selected: true })).toHaveAccessibleName('浏览器');
   const browser = page.locator('.browser-main-page');
@@ -66,6 +71,9 @@ for (const dark of [false, true]) test(`icon navigation retains the browser ${da
   await expect(navigation).toBeVisible();
   await expect(page.locator('.adm-toast-mask')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath(`${label}-tabs.png`), animations: 'disabled' });
+  await navigation.getByRole('tab', { name: '发现' }).click();
+  await expect(back).toBeVisible();
+  await expect(page.locator('.discovery-page')).toBeHidden();
   await navigation.getByRole('tab', { name: '发现' }).click();
   await expect(page.locator('.discovery-page')).toBeVisible();
 });

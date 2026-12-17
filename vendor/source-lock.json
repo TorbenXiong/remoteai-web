@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "3e4ff2aafb29561c6a577474302085b6a7f65846",
+  "revision": "5239f525875599f463828593c9013ffeafbef208",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "0812acd42151143025fce1a2a3f4f2b4797fcaf7"
+    "revision": "df8d7cd3e866c5a5a72da65e2eeb751fd88991b6"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "1085f55f8d2d2f255486f3c5b8c685011e8fe158"
+    "revision": "304f53e0bb7dbd9887212e6da79fd0f1407cd649"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.124/remoteai-i18n-0.1.124.tgz",
   "workbookEditor": {
@@ -51,7 +51,7 @@
     "apps/desktop/e2e/mobile-fixture.mjs": "f83bb07f42ae663aa07a14580902f859584707b52aeffba51ffa292f4d909493",
     "apps/desktop/src-tauri/icons/32x32.png": "f1ef425afd70853a3f0b4abd58163ef5614d707d7e5e210f27e7077b352c02b0",
     "apps/desktop/src-tauri/icons/128x128.png": "7bddfd1a2388c61fc938654c7693453b737b609fe3646e6af34ee9c3cef1e132",
-    "apps/desktop/src-tauri/tauri.conf.json": "43c3000e5fa0562d411017ae714437695b5e260cf9ca141b437a3d1916cacafa",
+    "apps/desktop/src-tauri/tauri.conf.json": "acad461daf684295ff2b49ce0a6889794f8ceb716b038cfb9ee72f4c923dc8cb",
     "shared/localization/testLocale.ts": "6ca4daa3a6a5d9442013a8b5861803edfafebf20d2bd875d6a2608158dc53e35",
     "apps/desktop/e2e/browser-chrome-checks.ts": "fa6e849fb44f9d95d53f0e970260170e36078382c2a0efb6f749e08e02d94452",
     "apps/desktop/e2e/browser-loading-checks.ts": "5f4de7daccff9a8ba701c9fc451b67a078c780e8beb6dd9f1cec909efe3fa759",
@@ -293,7 +293,7 @@
     "shared/navigation/usePageTransition.ts": "6cb31e3b350c2c95999cccd2cfda3348ab721b8f9a29bd4cbd54908e5c2d67b3",
     "shared/RetainedView.tsx": "d473e46c1719410de2ee6ca0514659e2e7c1a88b2b76c9d20ef9592b45228ce9",
     "shared/navigation/swipeSurface.ts": "27ebf0061ed4afe1f26b32f11c27271c1590bb3e43dcc28aa2a92ccfadea84ca",
-    "shared/navigation/useHorizontalSwipe.ts": "d7be0aac8fc1d39a968b5109c55b86e55297c4e50e154cdf917f7f680837f2f1",
+    "shared/navigation/useHorizontalSwipe.ts": "c6131845837af4e8f59f721caaacbdd77ca9c78d4daadcf4abfe500cec5bb8fd",
     "shared/desktop-update/useDesktopUpdate.ts": "2c69ee33fe61b5191ecb78c2cca517cde151fd118ac4efb045c8a48ef9505705",
     "shared/desktop-update/connection.ts": "37dda5337274346e219d960364461613ced2f7ac6fcd452e009e5e6c70907201",
     "shared/app-update/desktop-version.css": "be125be54d30976e9808a33554b537d2b0461f9725831db2a0741eaf6fad5bff",
@@ -2454,7 +2454,7 @@
     "shared/mailbox/MailRefreshSettings.tsx": "cfa4fc6638c3036c7fa48578be2f2a53ff0cb49096f6181ed519ffd3687c9379",
     "shared/mailbox/useRefreshSettings.ts": "45f86e538163cc88fd468d0a3fb469600b191a8464b14aaecf25ba32aaf20efa",
     "shared/mailbox/folderPages.ts": "7ebb2936efceaa65e331761733818e306990c1a4a423f03640309ec852153b80",
-    "shared/mind-map/MindMapPage.tsx": "b83d4b73c959e32b0161e40b3aecc74645143a510550488120ca92521b70d72f",
+    "shared/mind-map/MindMapPage.tsx": "04dd5da3484cd9c15febbc773a3de404297ece7564e24db5d91d56e543513519",
     "shared/mind-map/useBrowserMap.ts": "45cdd18fa8a4b84b55c40b206fa1402135b9a7133b7bc8fdedf2c0484c487e10",
     "shared/mind-map/model.ts": "ba32a7854e7d706a2b447d8c7408aec84ed59285ca1ec4e75ecf43919dd1fa64",
     "shared/mind-map/controller.ts": "e698fa04a4fff4fd44f347b9f57526e1080b4c14308602a2176c9233a4f13e07",
@@ -2619,6 +2619,7 @@
     "shared/totp/AccountBindingDialog.tsx": "187a7585acc3e9fb7d5f3a726ffe9450478af28596d13236df81a56f4d325c47",
     "shared/totp/accountBinding.ts": "74df666068a819a3f803f93767093539ab8e988a1353f5976cac1d95854c6103",
     "shared/totp/ServiceNameField.tsx": "f258d2358eadedd66ae2aafb87da4c75dc86fd2b1fba7c849640e2b70f2eaf06",
-    "shared/totp/useAccountBinding.ts": "aebf2ebc47305c2b0d5da1c7848e3d7396758f89629b7535d0822c767fc186b0"
+    "shared/totp/useAccountBinding.ts": "aebf2ebc47305c2b0d5da1c7848e3d7396758f89629b7535d0822c767fc186b0",
+    "shared/navigation/useMobileTabNavigation.ts": "2245392b61891bc09f1d4c43775768ec21de040c7272951f3ebf38d999a42933"
   }
 }

@@ -117,6 +117,37 @@ test('swiping discovery rows changes tabs without opening them and leaves subpag
     await expect(row).toHaveCount(0);
   });
 
+test('swiping from Accounts to Discover resumes the tool until the tab is selected again',
+  async ({ page, isMobile }, info) => {
+    test.skip(!isMobile, 'Touch navigation belongs to the mobile layout.');
+    const discover = page.getByRole('tab', { name: '发现', exact: true });
+    const row = page.locator('.discovery-list').getByRole('button', { name: '设备', exact: true });
+    const back = page.getByRole('button', { name: '返回发现', exact: true });
+    await discover.tap();
+    await row.tap();
+    await expect(back).toBeVisible();
+    await page.getByRole('tab', { name: '账号', exact: true }).tap();
+    await expectActiveTab(page, '账号');
+    await expect(back).toBeHidden();
+    // Account data can replace the touched loading placeholder before the finger lifts.
+    const accounts = page.locator('[data-primary-page="accounts"]');
+    await accounts.evaluate(pane => {
+      const loading = document.createElement('div');
+      loading.dataset.loading = 'accounts';
+      loading.style.cssText = 'position: absolute; inset: 0; z-index: 1';
+      loading.addEventListener('touchmove', () => loading.remove(), { once: true });
+      pane.append(loading);
+    });
+    await swipe(page, left);
+    await expect(accounts.locator('[data-loading="accounts"]')).toHaveCount(0);
+    await expectActiveTab(page, '发现');
+    await expect(back).toBeVisible();
+    await expect(row).toHaveCount(0);
+    await screenshot(page, info, 'web-mobile-devices-after-swipe');
+    await discover.tap();
+    await expect(row).toBeVisible();
+  });
+
 test('desktop touch drags do not replace sidebar navigation', async ({ page, isMobile }) => {
   test.skip(isMobile, 'The desktop layout keeps its sidebar interaction.');
   const menu = page.locator('.desktop-sidebar nav');
@@ -361,6 +392,9 @@ test('keeps desktop chat beside independently collapsible menus and remembers th
     test.skip(isMobile, 'Desktop uses persistent sidebars.');
     const sidebar = page.locator('.chat-sidebar');
     const header = page.locator('.chat-header');
+    const menu = page.locator('.desktop-sidebar nav');
+    const chat = menu.getByRole('button', { name: testText('client.agentHub.title'), exact: true });
+    const menuLabels = () => menu.getByRole('button').evaluateAll(items => items.map(item => item.ariaLabel));
     await expect(sidebar).toBeVisible();
     await expect(page.locator('.desktop-topbar')).toHaveCount(0);
     expect((await header.boundingBox())!.y).toBe(0);
@@ -369,12 +403,13 @@ test('keeps desktop chat beside independently collapsible menus and remembers th
     await send(page, 'slow sidebar layout test');
     await expect(page.getByRole('button', { name: '暂停生成' })).toBeVisible();
     await page.getByRole('textbox', { name: '聊天消息' }).fill('保留未发送草稿');
+    const expandedLabels = await menuLabels();
+    expect(expandedLabels).toContain('发现');
     await page.getByRole('button', { name: '收起主菜单' }).click();
-    await expect(page.locator('.desktop-sidebar nav')).toBeVisible();
+    await expect(menu).toBeVisible();
     await expect(page.locator('.desktop-sidebar .brand-mark')).toBeVisible();
-    await expect(page.locator('.desktop-sidebar nav').getByRole('button')).toHaveCount(4);
-    await expect(page.locator('.desktop-sidebar nav').getByRole('button', { name: '聊天', exact: true }))
-      .toHaveAttribute('aria-current', 'page');
+    expect(await menuLabels()).toEqual(expandedLabels);
+    await expect(chat).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.desktop-sidebar').getByRole('button', { name: '展开主菜单' })).toBeVisible();
     await expect(sidebar).toBeVisible();
     await header.getByRole('button', { name: '收起聊天列表' }).click();
@@ -406,12 +441,11 @@ test('keeps desktop chat beside independently collapsible menus and remembers th
     await expect(sidebar).toHaveCount(0);
     await page.getByRole('button', { name: '打开聊天列表' }).click();
     await expect(sidebar).toBeVisible();
-    const menu = page.locator('.desktop-sidebar nav');
     await menu.getByRole('button', { name: '设置', exact: true }).hover();
     await expect(page.getByRole('tooltip', { name: '设置', exact: true })).toBeVisible();
     await menu.getByRole('button', { name: '设置', exact: true }).click();
     await expect(menu.getByRole('button', { name: '设置', exact: true })).toHaveAttribute('aria-current', 'page');
-    await menu.getByRole('button', { name: '聊天', exact: true }).click();
+    await chat.click();
     await expect(sidebar).toBeVisible();
     await expect(page.getByRole('button', { name: '展开主菜单' })).toBeVisible();
   });
