@@ -79,6 +79,9 @@ export function getActiveSession() {
   return activeSession;
 }
 
+/** Stable across credential refreshes, distinct even when the same account signs in again. */
+export function getSessionEpoch() { return sessionEpoch; }
+
 export function setActiveSession(session: AuthSession | null) {
   sessionEpoch += 1;
   publishSession(session);

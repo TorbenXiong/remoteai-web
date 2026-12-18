@@ -147,7 +147,7 @@ async function synchronizeComposer({ page, request, info }: Journey) {
   await openChatSettings(page);
   if (isDesktop(page)) await expectComposerSelection(page);
   else {
-    await expect(page.locator('.chat-setting-entry')).toHaveCount(1);
+    await expect(page.locator('.chat-setting-entry > strong')).toHaveText(['图像设置', '模型']);
     await expect(page.getByRole('radiogroup', { name: '速度模式', exact: true })).toBeVisible();
     await expect(page.getByRole('radiogroup')).toHaveCount(3);
     await expect(page.getByRole('button', { name: '设置模型' })).toContainText('第二模型');
