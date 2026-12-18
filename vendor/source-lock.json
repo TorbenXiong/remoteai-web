@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "da9440cf3c83cbe55e7d5769cd26dde8d3f15c22",
+  "revision": "461a3a6405b5d2884bde348f1976c2ec4711d468",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
     "revision": "84aff508f75e3e8a5d43a00118e3910103ab2a8e"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "37502ee8e02a637732568ed3533372ab86a3907b"
+    "revision": "3d51db50f70b33a09df1ffaab47b14a8346dcb14"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.126/remoteai-i18n-0.1.126.tgz",
   "workbookEditor": {
@@ -2577,7 +2577,7 @@
     "shared/replicas/useRefresh.ts": "49842bfa2e1ba85a3bd6c3fa321f90464bcaa33f00637b15f518b13cf32f5ced",
     "shared/replicas/reconcile.ts": "796f6d9538dd8cdcc904a632a3b6610fe6a83ea33c51dafa221bd2e426aa1a9a",
     "shared/boards/markup.ts": "612438b858253f31f36a815e2261f5e2f506993dfe4b2149be7a039a145c5069",
-    "packages/excalidraw/editor.txt": "cd3e253e3eb4f194aa94f95f1cbea50432fb0c386f1ed411ada2af5387494e19",
+    "packages/excalidraw/editor.txt": "16cc79b88900f3f9e5e42dfa050fe4eb19bc0ed505d9eee795834f16a23cbc41",
     "shared/lounge/LoungeMessageText.tsx": "dbaef5abc05fb8bef4ff30c620c79204da8e969a3aba09d47889bbed9c764e45",
     "shared/browser/hostedStandalone.ts": "d5e84af47493e4b6d5f8358cb01cb9d818176a03e83f3b7a96e26799a04b640a",
     "shared/lounge/messageLinks.ts": "b748d07d02883e3c0b2361141a3dd8d66d7b8b1b961dfdf1fe1000e15183ba6c",
