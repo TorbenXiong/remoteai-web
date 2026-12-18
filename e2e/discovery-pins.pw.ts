@@ -1,11 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { login, navigate, screenshot } from './chat-helpers';
 
-test('Discover pins control desktop shortcuts and preserve phone navigation', async ({ page }, info) => {
+test.beforeEach(async ({ page }) => {
   // The first navigation can include a cold Vite transform of the standalone Web workspace.
   page.setDefaultNavigationTimeout(90_000);
   await login(page);
   await navigate(page, '发现');
+});
+
+test('Discover adapts the number of entries per row to the viewport', async ({ page }, info) => {
+  const cards = page.locator('.discovery-list:visible .discovery-row');
+  await expect(cards.first()).toBeVisible();
+  const sizes = info.project.name === 'mobile' ? [[390, 1], [860, 1]]
+    : [[861, 4], [1279, 4], [1280, 5], [1599, 5], [1600, 6], [1920, 6]];
+  for (const [width, columns] of sizes) {
+    await page.setViewportSize({ width, height: 900 });
+    const firstRow = await cards.evaluateAll(items => {
+      const tops = items.map(item => item.getBoundingClientRect().top);
+      return tops.filter(top => top === tops[0]).length;
+    });
+    expect(firstRow, `viewport ${width}px`).toBe(columns);
+  }
+});
+
+test('Discover pins control desktop shortcuts and preserve phone navigation', async ({ page }, info) => {
   const gallery = page.locator('.discovery-page:visible');
   if (info.project.name === 'mobile') {
     await expect(gallery.locator('button[aria-pressed]')).toHaveCount(0);

@@ -99,6 +99,12 @@
   .discovery-chevron { grid-column: 2; grid-row: 2; align-self: center; }
   .discovery-back { margin-left: clamp(12px, 2vw, 42px); }
 }
+@media (min-width: 1280px) {
+  .discovery-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1600px) {
+  .discovery-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 @media (max-width: 860px) {
   .app-shell.lounge-active { position: fixed; inset: var(--chat-top, 0) 0 auto;
     height: var(--chat-height, 100dvh); min-height: 0; overflow: hidden; }
