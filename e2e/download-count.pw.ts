@@ -28,6 +28,13 @@ test('discovery and download icons share live counts across navigation and langu
   await control(page, 'startDownloads');
   await expect(navCount).toHaveText('12');
   await expect(entryCount).toHaveText('12');
+  if (info.project.name !== 'desktop') {
+    const badge = await entryCount.boundingBox();
+    const label = await entry.locator(':scope > span').boundingBox();
+    const arrow = await entry.locator('.discovery-chevron').boundingBox();
+    expect(badge!.x - (label!.x + label!.width)).toBe(4);
+    expect(arrow!.x - (badge!.x + badge!.width)).toBe(4);
+  }
   await page.screenshot({ path: info.outputPath('active-downloads.png') });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   if (info.project.name === 'desktop') {
@@ -47,8 +54,8 @@ test('discovery and download icons share live counts across navigation and langu
     ['ja', 'ダウンロード中：12 件'], ['zh', '12 项正在下载'],
   ] as const) {
     await page.evaluate(async language => {
-      const url = '/web/src/i18n/index.ts';
-      const { setLanguage } = await import(/* @vite-ignore */ url) as typeof import('../../../shared/localization/browserClient');
+      const url = '/web/e2e/download-count-fixture.ts';
+      const { setLanguage } = await import(/* @vite-ignore */ url) as typeof import('./download-count-fixture');
       setLanguage(language);
     }, language);
     await expect(navCount).toHaveAttribute('aria-label', label);

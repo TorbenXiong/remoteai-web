@@ -60,6 +60,29 @@ test('Discover adapts the number of entries per row to the viewport', async ({ p
   }
 });
 
+test('Discover keeps the phone list aligned and scrollable without a scrollbar', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Desktop uses a grid of cards.');
+  await page.setViewportSize({ width: 320, height: 640 });
+  const pane = page.locator('[data-primary-page="discover"]');
+  const rows = pane.locator('.discovery-row');
+  await expect(rows.first()).toBeVisible();
+  const names = await rows.evaluateAll(items => items.map(item => item.getAttribute('aria-label')));
+  expect(names.slice(0, 4)).toEqual(['在线交流', '下载管理', '2FA', '邮箱']);
+  const spacing = await rows.evaluateAll(items => items.map(item => {
+    const row = item.getBoundingClientRect();
+    const icon = item.querySelector('svg')!.getBoundingClientRect();
+    const label = item.querySelector(':scope > span:last-of-type')!.getBoundingClientRect();
+    const arrow = item.querySelector('.discovery-chevron')!.getBoundingClientRect();
+    return [icon.left - row.left, label.left - icon.right, row.right - arrow.right, row.height];
+  }));
+  for (const distances of spacing) expect(distances).toEqual([8, 4, 8, 48]);
+  await expect(rows.first()).toHaveCSS('padding', '6px 8px');
+  await expect(pane).toHaveCSS('scrollbar-width', 'none');
+  await expect(rows.last()).not.toBeInViewport();
+  await rows.last().scrollIntoViewIfNeeded();
+  await expect(rows.last()).toBeInViewport({ ratio: 1 });
+});
+
 test('Discover pins control desktop shortcuts and preserve phone navigation', async ({ page }, info) => {
   const gallery = page.locator('.discovery-page:visible');
   if (info.project.name === 'mobile') {

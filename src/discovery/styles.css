@@ -129,8 +129,14 @@
   .discovery-active .main-content,
   .discovery-page { min-height: calc(100dvh - var(--mobile-tabbar-height) - env(safe-area-inset-bottom)); }
   .discovery-header { padding-top: max(6px, env(safe-area-inset-top)); }
-  .discovery-row { min-height: 44px; padding: 4px; }
+  .discovery-row { min-height: 48px; padding: 6px 8px; gap: 4px; }
   .discovery-row > span { font-size: 15px; }
   .discovery-row:not(.discovery-devices) > svg:first-child { color: var(--app-accent, #07b775); }
-  .discovery-row .lounge-nav-badge { right: -14px; min-height: 1.25em; white-space: nowrap; }
+  /* Keep counts beside the chevron so all labels start at the same inset. */
+  .discovery-row > .lounge-nav-icon, .discovery-row > .download-count-icon { display: contents !important; }
+  .discovery-row [data-download-target] { display: inline-flex; }
+  .discovery-row .lounge-nav-icon .lounge-nav-badge, .discovery-row .download-count-badge {
+    position: static; order: 1; flex: none; min-height: 1.25em; white-space: nowrap;
+  }
+  .discovery-row .discovery-chevron { order: 2; }
 }

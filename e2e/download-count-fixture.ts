@@ -1,6 +1,7 @@
 import { getActiveSession } from '../src/api';
 import { downloadManager, downloadOwner } from '../../../shared/downloads/manager';
 import type { DownloadClient } from '../../../shared/remote-chat/downloads';
+export { setLanguage } from '../../../shared/localization/browserClient';
 
 let delay = 1000;
 const client: DownloadClient = {

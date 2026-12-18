@@ -13,8 +13,8 @@ export const discoveryIcons = {
 };
 export const desktopDiscoveryIcons = { ...discoveryIcons, workbooks: FileSpreadsheet, devices: Laptop, ssh: Server };
 
-export const webDiscoveryEntries = discoveryEntriesFor(discoveryIcons);
-export const desktopDiscoveryEntries = webDiscoveryEntries.filter(entry =>
+export const webDiscoveryEntries = discoveryEntriesFor(discoveryIcons, 'mobile');
+export const desktopDiscoveryEntries = discoveryEntriesFor(desktopDiscoveryIcons).filter(entry =>
   entry.page !== 'files' && entry.page !== 'lounge');
 export type DesktopDiscoveryTool = typeof desktopDiscoveryEntries[number]['page'];
 

@@ -38,7 +38,9 @@ export function DiscoveryPage({ owner, loungeUnread = 0, mailUnread = 0, pins, o
           aria-label={name} aria-description={count > 0 ? String(count) : undefined}
           aria-keyshortcuts={desktop ? 'Shift+F10' : undefined} onClick={() => onOpen(page)}>
           {page === 'downloads'
-            ? <DownloadCountIcon owners={[owner]} target>{icon}</DownloadCountIcon>
+            ? <DownloadCountIcon owners={[owner]} target={desktop}>
+              {desktop ? icon : <span data-download-target>{icon}</span>}
+            </DownloadCountIcon>
             : count > 0 ? <UnreadNavigationIcon unread={count}>{icon}</UnreadNavigationIcon>
             : icon}
           <span>{name}</span>
