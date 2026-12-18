@@ -10,7 +10,9 @@ import { Dropdown, Tooltip, type MenuProps } from "antd";
 import { ChevronRight, CircleGauge, Compass, LayoutDashboard, LogOut, Menu, MessageSquare, MonitorCog,
   PanelLeftClose, PanelLeftOpen, RefreshCw, Server, Settings, ShieldCheck, Sparkles, SquareTerminal, UserRound,
   type LucideIcon } from "lucide-react";
-import { defaultApiBaseUrl, deviceStatusWebSocketUrl, getActiveSession, parseDeviceStatusMessage, webMailboxScope } from "./api";
+import {
+  apiJson, defaultApiBaseUrl, deviceStatusWebSocketUrl, getActiveSession, parseDeviceStatusMessage, webMailboxScope,
+} from "./api";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { bootstrapApp, clearAuthError, clearDataError, deviceSocketMessage, pageChanged, refreshAll,
   removeDevice, setDeviceOpenAiAuthAccount, signIn, signOut, switchDeviceAccount,
@@ -440,7 +442,14 @@ function AppShell() {
     dispatch(pageChanged(destination));
   };
   const discoveryPage = <DiscoveryPage owner={downloadScope} loungeUnread={lounge.state.unread}
-    mailUnread={mailUnread} pins={pins} onOpen={openDiscoveryTool} />;
+    mailUnread={mailUnread} pins={pins} onOpen={card => {
+      openDiscoveryTool(card);
+      // Sidebar shortcuts use openDiscoveryTool too. Only the list reports a card click.
+      const platform = desktopLayout ? 'web-desktop' : 'web-mobile';
+      void apiJson<void>('/api/v1/discovery/clicks', {
+        method: 'POST', body: JSON.stringify({ card, platform }), keepalive: true,
+      }).catch(() => undefined);
+    }} />;
   const otherPages = {
     mailbox: null,
     boards: null,

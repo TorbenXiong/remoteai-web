@@ -8,6 +8,43 @@ test.beforeEach(async ({ page }) => {
   await navigate(page, '发现');
 });
 
+test('only list activations report one click and navigation works on legacy servers', async ({ page }, info) => {
+  const mobile = info.project.name === 'mobile';
+  const clicks: unknown[] = [];
+  await page.route('**/api/v1/discovery/clicks', async route => {
+    const request = route.request();
+    if (request.method() === 'OPTIONS') return route.continue();
+    expect(request.method()).toBe('POST');
+    expect(Boolean(request.headers().authorization)).toBe(true);
+    clicks.push(request.postDataJSON());
+    await route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' } });
+  });
+  const gallery = page.locator('.discovery-page:visible');
+  const card = gallery.getByRole('button', { name: '2FA', exact: true });
+  const back = page.getByRole('button', { name: '返回发现', exact: true });
+  if (!mobile) {
+    const group = gallery.getByRole('group', { name: '2FA', exact: true });
+    await group.locator('button[aria-pressed]').click();
+    await page.locator('.desktop-sidebar nav').getByRole('button', { name: '2FA', exact: true }).click();
+    await back.click();
+    await card.click({ button: 'right' });
+    await page.getByRole('menuitem').filter({ hasText: '从侧栏移除' }).click();
+  }
+  expect(clicks).toEqual([]);
+  await screenshot(page, info, mobile ? 'web-phone-list' : 'web-desktop-list');
+  const event = { card: 'totp', platform: mobile ? 'web-mobile' : 'web-desktop' };
+  for (let count = 1; count <= 2; count++) {
+    if (mobile) await card.tap();
+    else await card.press('Enter');
+    await expect(back).toBeVisible();
+    await expect.poll(() => clicks).toEqual(Array(count).fill(event));
+    if (count === 1) await screenshot(page, info, mobile ? 'web-phone-totp' : 'web-desktop-totp');
+    await back.click();
+    await expect(card).toBeVisible();
+  }
+  expect(clicks).toEqual([event, event]);
+});
+
 test('Discover adapts the number of entries per row to the viewport', async ({ page }, info) => {
   const cards = page.locator('.discovery-list:visible .discovery-row');
   await expect(cards.first()).toBeVisible();
