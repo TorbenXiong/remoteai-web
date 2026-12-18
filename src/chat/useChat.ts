@@ -8,6 +8,7 @@ import { downloadOwner } from '../../../../shared/downloads/manager';
 import { useActiveChatPolicy } from '../../../../shared/remote-chat/useActiveChatPolicy';
 import { createWebSshProfiles } from '../sshProfiles';
 import { browserDirectoryStorage } from '../../../../shared/chat/directory/storage';
+import { DESKTOP_QUERY } from '../../../../shared/layout/useDesktopLayout';
 
 const HISTORY_REFRESH_MS = 15_000;
 
@@ -16,6 +17,7 @@ function createController(session: AuthSession, deviceId: string) {
     undefined, createBrowserHistoryVersions(), createWebSshProfiles(session));
   controller.deferToolDetails = true;
   controller.pagedTurnReviews = true;
+  controller.compactDirectory = window.matchMedia?.(DESKTOP_QUERY).matches === false;
   controller.directoryStorage = browserDirectoryStorage(JSON.stringify([session.baseUrl, session.email]), deviceId);
   controller.deferProcessDetails = true;
   controller.previewDownloads = createPreviewDownloads({ owner: downloadOwner(session), deviceId });
