@@ -173,26 +173,40 @@ test('2FA search, sorting, eight digits, editing and failed clipboard', async ({
   await expect(page.getByRole('button', { name: '复制 AWS 验证码', exact: true })).toContainText(/\d{4} \d{4}/);
 });
 
+async function addPendingKey(page: Page, mobile: boolean, secret: string) {
+  await navigate(page, '2FA');
+  if (mobile) await page.locator('.verification-add').click();
+  await page.getByText(testText('client.app.addManually'), { exact: true }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: testText('client.totpBinding.official') }).click();
+  await page.locator('#totp-account').fill('fixture@example.test');
+  await page.locator('#totp-secret').fill(secret);
+  await page.getByRole('button', { name: /^保\s*存$/ }).click();
+  await expect(page.getByText(testText('client.totpBinding.pending'), { exact: true })).toBeVisible();
+}
+
+async function expectBindingDecision(page: Page, bound: boolean) {
+  await expect(page.locator('.verification-card')).toHaveCount(1);
+  const badge = page.locator('.verification-binding');
+  if (bound) await expect(badge).toHaveText(testText('client.totpBinding.bound'));
+  else await expect(badge).toHaveCount(0);
+  await expect(page.getByText(testText('client.totpBinding.title'), { exact: true })).toHaveCount(0);
+}
+
 for (const bind of [true, false]) {
   const decision = bind ? 'bind' : 'keep separate';
-  test(`2FA after ChatGPT authorization can ${decision} without reloading`, async ({ page, request }, info) => {
+  test(`2FA after ChatGPT authorization remembers “${decision}” across reloads`, async ({ page, request }, info) => {
     const mobile = info.project.name !== 'desktop';
     let polls = 0;
     let writes = 0;
+    let reads = 0;
     page.on('request', req => {
       if (req.url().endsWith('/sync/accounts/oauth/test/poll')) polls++;
+      if (req.method() === 'GET' && req.url().endsWith('/new-codex/details')) reads++;
       if (req.method() === 'PATCH' && req.url().endsWith('/details')) writes++;
     });
-    const secret = 'JBSWY3DPEHPK3PXP';
+    const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
     const initial = await page.evaluate(() => performance.timeOrigin);
-    await navigate(page, '2FA');
-    if (mobile) await page.locator('.verification-add').click();
-    await page.getByText(testText('client.app.addManually'), { exact: true }).filter({ visible: true }).click();
-    await page.getByRole('button', { name: testText('client.totpBinding.official') }).click();
-    await page.locator('#totp-account').fill('fixture@example.test');
-    await page.locator('#totp-secret').fill(secret);
-    await page.getByRole('button', { name: /^保\s*存$/ }).click();
-    await expect(page.getByText(testText('client.totpBinding.pending'), { exact: true })).toBeVisible();
+    await addPendingKey(page, mobile, secret);
     await navigate(page, '账号');
     await page.locator('.official-account-add').click();
     await page.getByRole('menuitem', { name: 'Codex', exact: true }).click();
@@ -205,17 +219,24 @@ for (const bind of [true, false]) {
     const name = testText(bind ? 'client.totpBinding.confirm' : 'client.totpBinding.keep');
     await page.getByRole('button', { name, exact: true }).click();
     await expect(title).toHaveCount(0);
-    if (mobile) await navigate(page, '发现');
-    else await navigate(page, '2FA');
-    await expect(page.locator('.verification-card')).toHaveCount(1);
-    await expect(page.locator('.verification-binding')).toHaveCount(bind ? 1 : 0);
-    if (bind) await expect(page.locator('.verification-binding')).toHaveText(testText('client.totpBinding.bound'));
+    await navigate(page, mobile ? '发现' : '2FA');
+    await expectBindingDecision(page, bind);
     expect(await page.evaluate(() => performance.timeOrigin)).toBe(initial);
+
+    const previousReads = reads;
+    const refreshed = page.waitForResponse('**/sync/accounts/web-summary');
+    await page.reload();
+    await refreshed;
+    await navigate(page, '2FA');
+    await expectBindingDecision(page, bind);
+    if (!bind) expect(reads).toBe(previousReads);
     expect(polls).toBe(2);
     expect(writes).toBe(bind ? 1 : 0);
     const details = await request.get('http://127.0.0.1:1491/sync/accounts/new-codex/details');
-    expect(await details.json()).toMatchObject({ email: 'fixture@example.test', note: 'Original', expiresAt: '2030-01-01',
-      privateDetails: { alias: 'Example', password: 'demo', phoneNumber: '123', totpSecret: bind ? secret : '' } });
+    expect(await details.json()).toMatchObject({
+      email: 'fixture@example.test', note: 'Original', expiresAt: '2030-01-01',
+      privateDetails: { alias: 'Example', password: 'demo', phoneNumber: '123', totpSecret: bind ? secret : '' },
+    });
   });
 }
 
