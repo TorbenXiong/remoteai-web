@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { WebLocaleProvider } from '../src/i18n/WebLocaleProvider';
+import { ApplicationTypography } from '../../../shared/appearance/ApplicationTypography';
+import { GuiChatSettingsButton } from '../../../shared/conversation/GuiChatSettingsButton';
+import { ChatTurnSummary } from '../../../shared/remote-chat/views/ChatTurnSummary';
+import { imageSettingsFixture } from '../../../shared/remote-chat/testing/imageSettingsFixture';
+import { createGuiSettingsClient } from '../../../shared/remote-chat/guiSettings';
 import { ChatSettings } from '../../../shared/remote-chat/views/ChatSettings';
 import { ChatListButton } from '../../../shared/remote-chat/views/ChatListButton';
 import { ChatUsageContext } from '../../../shared/remote-chat/ChatUsageContext';
@@ -15,8 +21,13 @@ import '../../../shared/remote-chat/views/chat.css';
 const params = new URLSearchParams(location.search);
 initializeTheme();
 setInterfaceLanguage(params.get('language') ?? 'zh');
+const imageCount = Number(params.get('images'));
+const images = imageSettingsFixture(imageCount, !imageCount);
+const client = { ...createGuiSettingsClient(async () => { throw new Error('Unexpected operation'); }), images };
 const fixture = {
   ...settingsCardFixture,
+  models: params.has('textOnly') ? settingsCardFixture.models.map(model =>
+    ({ ...model, inputModalities: ['text'] })) : settingsCardFixture.models,
   readUsage: async () => ({ ...await settingsCardFixture.readUsage(),
     primaryRemainingPercent: Number(params.get('remaining') ?? 0) }),
   tokenUsage: { ...settingsCardFixture.tokenUsage,
@@ -25,7 +36,7 @@ const fixture = {
 
 function Harness() {
   const [selection, setSelection] = useState(initialSettings);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(!params.has('desktop') && !params.has('failure'));
   const [threadId, setThreadId] = useState(params.get('thread') ?? '');
   const settings = threadId ? { ...fixture, threadId, readUsage: readAccountUsage,
     connection: { ...fixture.connection, client: concurrentAccounts } } : fixture;
@@ -37,10 +48,16 @@ function Harness() {
       <ChatListButton client={settings.connection.client} active ready expanded={false} onClick={() => setOpen(true)} />
       {accountThreads.map(id => <button key={id} onClick={() => { setThreadId(id); setOpen(true); }}>{id}</button>)}
     </>}
+    {params.has('desktop') && <GuiChatSettingsButton active settings={client} textOnly={params.has('textOnly')} />}
+    {params.has('failure') && <ChatTurnSummary onOpen={() => {}} turn={{ id: 'done', status: 'completed',
+      items: [{ id: 'sample', type: 'imageGeneration', status: 'failed', imageFailure: 'limit' }] }} />}
     {open && <ChatSettings {...settings} selection={selection}
+      connection={params.has('images') ? { ...settings.connection, images } : settings.connection}
       updateSettings={async patch => setSelection(current => ({ ...current, ...patch }))}
       onClose={() => setOpen(false)} />}
   </main></ChatUsageContext.Provider>;
 }
 
-createRoot(document.getElementById('root')!).render(<Harness />);
+createRoot(document.getElementById('root')!).render(params.has('images')
+  ? <WebLocaleProvider><ApplicationTypography><Harness /></ApplicationTypography></WebLocaleProvider>
+  : <Harness />);

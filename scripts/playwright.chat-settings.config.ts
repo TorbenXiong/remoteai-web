@@ -7,7 +7,7 @@ const baseURL = `http://127.0.0.1:${port}/web/`;
 // These production-component fixtures need no desktop host or backend session.
 export default defineConfig({
   ...chatConfig,
-  testMatch: '**/chat-setting-segments.pw.ts',
+  testMatch: ['**/chat-setting-segments.pw.ts', '**/chat-image-accounts.pw.ts'],
   outputDir: '../../../.codex-tmp/chat-settings-card-web',
   reporter: [['list']],
   use: { ...chatConfig.use, baseURL },
