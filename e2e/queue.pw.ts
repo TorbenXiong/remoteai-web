@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { testText } from '../../../scripts/i18n-fixture.mjs';
+import { checkAgentHubConfig, configViews } from '../../../shared/testing/agentHubConfig.mts';
 import { openChatList, connect, send, state, fixtureUrl, operationCount, login, navigate } from './chat-helpers';
 
 test('shows local messages and clears the composer while acknowledgements are delayed', async ({ page, request }, info) => {
@@ -127,6 +128,28 @@ test('queues supplements on the PC, sends one immediately and restores the rest 
     await expect.poll(async () => (await state(request)).operations.filter((entry) => entry.operation === 'send')
       .at(-1)?.text).toBe('自动发送的后续消息');
   });
+
+for (const view of configViews) {
+  test(`desktop web Agent Hub Codex config uses the connected computer at ${view.width} ${view.mode}`,
+    async ({ page, request }, info) => {
+      test.skip(info.project.name !== 'desktop');
+      await request.post(fixtureUrl + '/test/reset');
+      await page.setViewportSize({ width: view.width, height: 900 });
+      await page.addInitScript(({ font, mode }) => {
+        localStorage.setItem('codex-switch.web.theme.v1', mode);
+        localStorage.setItem('codex-switch:global-font-size', String(font));
+      }, view);
+      // The standalone test workspace compiles the initial application on first navigation.
+      page.setDefaultNavigationTimeout(60_000);
+      await login(page);
+      await navigate(page, '聊天');
+      await page.getByRole('button', { name: 'Agent Hub 设置', exact: true }).click();
+      await checkAgentHubConfig(page, info, 'web-desktop');
+      const operations = (await state(request)).operations.filter(op => String(op.operation).startsWith('guiCodex'));
+      expect(operations.map(op => op.operation)).toContain('guiCodexConfigSave');
+      expect(operations.every(op => !('homeId' in op))).toBe(true);
+    });
+}
 
 test('desktop web changes the Agent Hub home on the connected computer', async ({ page, request }, info) => {
   test.skip(info.project.name !== 'desktop');
