@@ -14,6 +14,7 @@ import { sessionRecoveryJourney } from './chat-session-recovery';
 import { modelPickerJourney } from './chat-model-picker';
 import { chooseSetting, closeChatSettings, isDesktop } from './chat-settings';
 import { checkModelAvailability } from '../../desktop/e2e/model-availability-checks';
+import { checkModelRefresh } from '../../desktop/e2e/model-refresh-checks';
 
 test.beforeEach(async ({ page, request }, info) => {
   await page.route('https://fonts.googleapis.com/**', route => route.abort());
@@ -139,6 +140,22 @@ test('web desktop preserves an unavailable model and restores sending after acco
     });
     expect((await state(request)).composer.settings).toEqual(original.settings);
     expect(await operationCount(request, 'send')).toBe(0);
+  });
+
+test('restarts model refresh from a busy picker and preserves the list on timeout over relay',
+  async ({ page, request }, info) => {
+    await connect(page);
+    await checkModelRefresh(page, {
+      count: () => operationCount(request, 'modelsRefresh'),
+      delay: async milliseconds => {
+        await request.post(`${fixtureUrl}/test/settings-delay`, { data: { milliseconds } });
+      },
+      timeout: async () => {
+        await request.post(`${fixtureUrl}/test/composer`, { data: { catalogTimedOut: true } });
+      },
+      screenshot: name => screenshot(page, info, `model-refresh-${name}`),
+      openMobileSettings: isDesktop(page) ? undefined : () => openChatSettings(page),
+    });
   });
 
 test('refreshes an empty model catalog explicitly on mobile and desktop over relay',
