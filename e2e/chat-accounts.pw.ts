@@ -6,7 +6,7 @@ test('keeps chat usable after service takeover and recovers from incomplete acco
   page.on('pageerror', error => errors.push(error.message));
   let response: unknown = { accounts: [], providers: [], selection: null };
   await page.route('**/accounts-fixture.json', route => route.fulfill({ json: response }));
-  await page.goto('/web/e2e/chat-accounts-harness.html');
+  await page.goto('/web/e2e/chat-accounts-harness.html', { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.getByRole('button', { name: '打开聊天列表' }).click();
   await expect(page.getByRole('button', { name: '保留的聊天' })).toBeVisible();
   await page.getByRole('button', { name: '打开头像菜单' }).click();

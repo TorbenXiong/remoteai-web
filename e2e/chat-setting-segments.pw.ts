@@ -167,6 +167,69 @@ test('mobile usage meters retain quota thresholds and context uses the remaining
   }
 });
 
+test('mobile accounts and quota follow the selected conversation', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Phone settings');
+  await page.goto('e2e/chat-settings-harness.html?thread=alex', { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  const settings = page.locator('.chat-settings-mobile');
+  const account = settings.locator('.chat-account-identity');
+  const quota = settings.locator('.chat-usage-card-quota');
+  const credits = settings.locator('.chat-usage-credits strong');
+  const rows = page.locator('.chat-account-choices button');
+  const capture = async (name: string) => {
+    await page.screenshot({ path: info.outputPath('account-' + name + '.png'), animations: 'disabled' });
+  };
+  const change = async (id: string) => {
+    await page.locator('.adm-mask').last().click({ position: { x: 10, y: 10 } });
+    await expect(settings).toHaveCount(0);
+    await page.getByRole('button', { name: id, exact: true }).click();
+  };
+  await expect(account).toHaveText('alex@example.comproauto');
+  await expect(quota).toContainText('74%');
+  await expect(quota).toContainText('1,503.35 / 2,031.55 USD');
+  await expect(credits).toHaveText('123');
+  await expect(settings.locator('.chat-account-auto')).toHaveCSS('color', 'rgb(182, 75, 0)');
+  await capture('alex');
+  await change('robin');
+  await expect(page.locator('.chat-list-avatar')).toHaveText('ro');
+  await expect(account).toHaveText('robin@example.comfreeauto');
+  await expect(quota).toContainText('42%');
+  await expect(quota).toContainText('8.4 / 20 USD');
+  await expect(credits).toHaveText('78');
+  await expect(settings.locator('.chat-usage-card-summary')).toContainText('34K');
+  await capture('robin');
+  await account.click();
+  await expect(rows.locator('strong')).toHaveText(['alex@example.com', 'robin@example.com', 'Team API']);
+  await expect(page.locator('.chat-account-choices button[aria-pressed=true]:disabled')).toHaveCount(3);
+  await capture('pool');
+  await page.locator('.chat-picker-sheet input').fill('team');
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.adm-mask').last().click({ position: { x: 10, y: 10 } });
+  await expect(rows).toHaveCount(0);
+  await change('backup');
+  await expect(page.locator('.chat-list-avatar')).toHaveText('Te');
+  await expect(account).toHaveText('Team APIauto');
+  await expect(quota).toHaveText('API 4.5USD');
+  await expect(credits).toHaveText('—');
+  await capture('backup');
+  await change('legacy');
+  await expect(account).toHaveText('alex@example.compro');
+  await account.click();
+  await expect(rows).toHaveCount(8);
+  await expect(rows.nth(1)).toBeEnabled();
+  await expect(rows.first()).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('e2e/chat-settings-harness.html?thread=robin');
+  await page.evaluate(() => document.documentElement.style.setProperty('--app-font-scale', String(18 / 14)));
+  await expect(account).toHaveText('robin@example.comfreeauto');
+  await expect(account.locator('.chat-account-auto')).toHaveCSS('color', 'rgb(255, 171, 89)');
+  expect(await account.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await capture('robin-dark-large');
+  await account.click();
+  await expect(rows).toHaveCount(3);
+  await capture('pool-dark-large');
+});
+
 test('mobile cards fit all released languages and dark appearance', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'Card presentation is mobile only');
   for (const language of ['zh', 'en', 'ja', 'ru']) {
