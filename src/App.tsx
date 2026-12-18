@@ -350,7 +350,8 @@ function AppShell() {
   const discoveryUnread = lounge.state.unread + mailUnread;
   useAppBadge(unreadBadge.count, !desktopLayout);
   const [browserTabBarHost, setBrowserTabBarHost] = useState<HTMLDivElement | null>(null);
-  const browserReturnPage = page === 'browser' && (previousPage === 'mailbox' || previousPage === 'lounge')
+  const browserReturnPage = page === 'browser' &&
+    (previousPage === 'mailbox' || previousPage === 'lounge' || previousPage === 'notes')
     ? previousPage : undefined;
   const downloadsBack = useRef<'discover' | 'browser' | 'notes'>('discover');
   const openBrowserDownloads = useCallback(() => {
