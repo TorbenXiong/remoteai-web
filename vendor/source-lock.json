@@ -3,7 +3,7 @@
   "revision": "7b1a581d0c33b6111a3cf49879d0d562b5767d24",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "dc32893baad3b068da8df15e83b9b0894dd77c02"
+    "revision": "a1223b2d4163cbc6c113f1eea4190dd9d35ad976"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -63,7 +63,7 @@
     "apps/desktop/e2e/project-browser-touch.ts": "3472c558a7d07b2d7a0cc85068365a4ad9d7358d8209dc6c109147a1e78d77ee",
     "shared/remote-chat/bulkCipher.ts": "1ec89656be8b7572ac9285da1f8e800e364a8e893ff1fbbb88f1404c44c0c78e",
     "shared/remote-chat/bulkProtocol.ts": "16a0b0e980eebbd34acebe8c4f99aa0b86d375cd0858c5023351b942e9b54a16",
-    "shared/remote-chat/bulkTransport.ts": "cfb593b48b5aa9902a191d99c75da4eb6ba50f9703b8aa1d78a1c8fe06ef7091",
+    "shared/remote-chat/bulkTransport.ts": "61489ecea13353a7c87806e4d0e6935020fee77e4632adbda58136c0abe894c2",
     "shared/remote-chat/bulkLimits.ts": "86f65fa97bab6864cf48f732be7817504fedcb6a01b4f92d5f3418d1305d366e",
     "shared/remote-chat/downloadManifest.ts": "1e7a19b877a7dde693edb2457a509fcd52c7af684c80d443913b67b702c19ba9",
     "shared/remote-chat/bulkControl.ts": "a51f7c663fbebe3a69a86a9a034b333d43b29f7fbe130c911543fdf2ca8ebdf9",
@@ -853,7 +853,7 @@
     "shared/remote-chat/client/sessionRenewal.ts": "0dc909a4b7e111291e16d9e69d29de12149ab60fc00e9aaa33b59b531e5d8800",
     "shared/remote-chat/publicEndpointObserver.ts": "8e05c5aebd90446ff5050d9472a38ae5426a3089395f817cae8acb84bb2fdf08",
     "shared/remote-chat/client/bulkClient.ts": "a92ccb686347ad2b2d5cbaf9b922e739390db15f44c1708e19e98c78f50c5813",
-    "shared/remote-chat/fileRelay.ts": "7108c5faa5f8f3fc48ac7be4a1669ad8f08454e47a0713e019a1d3d74df68739",
+    "shared/remote-chat/fileRelay.ts": "f80e3d96de37b7c0c462cff26f9e519dd730fa71265d46a2ae89ef00844eab14",
     "shared/port-mapping/streamClient.ts": "a220503454505843772724150f0ec3626a4222bb30ca4a0f6937a93bba2f272a",
     "shared/remote-chat/nativePath.ts": "de3d65fb38a1028dd6a952a1bfea223fc028df0658ffc04aec0d48b85efffc09",
     "shared/remote-chat/packetCompression.ts": "9382b37db97e0e840546131b6b31b9fd24917dd71a547543818cd775df6de6e5",
@@ -916,7 +916,7 @@
     "shared/remote-chat/utf8.ts": "09b972bcd3da91c6a21bd4ed4cae46cfe05830c319cfc1622808769e29af8328",
     "shared/remote-chat/sendQueue.ts": "51cfd4d770712e8483c222d53311387ebb98352b6f65cdabba61a677354fecec",
     "shared/remote-chat/linkOptions.ts": "024270f40af9548880a42dbcfd10b034b652912843b12bbb5173e0dfb1a83244",
-    "shared/remote-chat/hotLink.ts": "0bd2267df5dc5f3329afd21e15cb855292e7f42927157d635737f0635b846d49",
+    "shared/remote-chat/hotLink.ts": "653333f2f04166563c5bea977273e38b393e5b742b61c90220e0d25cba9001b9",
     "apps/desktop/e2e/demo-gui-tools.ts": "71e114cb7de0aab9e7c7467e817adb752ab55ec88ef33646f8f4cb330d9f0e2b",
     "apps/desktop/src/pages/codexGui/sidebarBridge.ts": "46e67f89e562752238ffdfd5fbdf215a80f81f86a684939f6307c419d1edf280",
     "shared/remote-chat/historyNotification.ts": "7fd39c3247487833c8b714a128a575ba59c9c36505513f73994b941ca9290141",
