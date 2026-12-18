@@ -570,6 +570,7 @@ function AppShell() {
             onBack={() => dispatch(pageChanged('discover'))} />}
         {downloadScope && (page === 'mind-map' || suspended === 'mind-map') &&
           <MindMapPage key={'mind-map:' + mindMap.options.scope} library={mindMap} active={page === 'mind-map'}
+            mobile={!desktopLayout}
             downloadOwner={downloadScope} html={browserDocument(mapScriptUrl)}
             onBack={() => dispatch(pageChanged('discover'))} />}
         {session && mailbox && (page === 'mailbox' || suspended === 'mailbox' || browserReturnPage === 'mailbox') &&

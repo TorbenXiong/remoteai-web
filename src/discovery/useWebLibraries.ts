@@ -25,8 +25,7 @@ function useDirectory(scope: string, base: string, offline: string) {
     return {
       list: () => request(base, { cache: 'no-store' }),
       put: (id, change) => request(base + '/' + id, { method: 'PUT', body: JSON.stringify(change) }),
-      putTree: base === directoryPath
-        ? tree => request(base + '/tree', { method: 'PUT', body: JSON.stringify(tree) }) : undefined,
+      putTree: tree => request(base + '/tree', { method: 'PUT', body: JSON.stringify(tree) }),
     };
   }, [scope, base, offline]);
 }

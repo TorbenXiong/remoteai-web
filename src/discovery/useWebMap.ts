@@ -21,6 +21,9 @@ export function useWebMap(session: AuthSession | null, peers: LoungeAttachmentMa
     return {
       loadLimits: signal => request('/sync/mind-map/limits', { signal }),
       listFiles: () => request(catalogPath, {}),
+      putTree: tree => request(catalogPath + '/tree', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(tree),
+      }),
       exchange: ({ fileId, ...input }) => request(fileId ? catalogPath + '/' + fileId : '/sync/mind-map', {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) }),
     };
