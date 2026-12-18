@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "5239f525875599f463828593c9013ffeafbef208",
+  "revision": "1ba516bb1304e36538e405314a9aaadb3f4e056a",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "df8d7cd3e866c5a5a72da65e2eeb751fd88991b6"
+    "revision": "b70c54cd7ad7b5aadb6e1ed8a7b95ea1ad62adac"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "304f53e0bb7dbd9887212e6da79fd0f1407cd649"
+    "revision": "521bb71034bc43a51c20e53f20fe3db0c03a7fdf"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.124/remoteai-i18n-0.1.124.tgz",
   "workbookEditor": {
@@ -2498,8 +2498,8 @@
     "shared/conversation/ComputerUseSetupAlert.tsx": "43999a4ab2db903be7c6f6c8cf9d651e3ab4f129c83c24d93dccc319b8794b78",
     "shared/conversation/ComputerUseSetupAlert.module.less": "d40e8f5d082920d778bc1dae422f57fe7a92a4e88ef5899b40e0859fe710f03a",
     "shared/cli-gui/filePrompt.ts": "707237e546072ebcbcbe58848a40417adb4d80e3fd2e37e92bb3ac8597bf873a",
-    "shared/notes/editor.js": "3f554afa230378f42c41c8bdd2ed4338ebdd980af05a6c73b83e8c383e03ad83",
-    "shared/notes/editor.css": "cf730d0fb0400a88317bcbf7013ae34a9b2238f5db094859b2b97b0ea76b3909",
+    "shared/notes/editor.js": "c9f023cfb2a1d1fbe58c6bdc31dbe51490b960b9fde8da06d684fc93bed70f8d",
+    "shared/notes/editor.css": "95516d4978d8d6190339e1ad6edf9c85ffb0aea6a0e3aa0990176885d388d50e",
     "shared/notes/notesPlugin.ts": "dd403ce4c756ae42d28ec81de2ad398df6635d8407bcd84a62066c792f0716f2",
     "shared/notes/NotesPage.tsx": "d2d870bbec8968ed77c02be0d0afc5063e258037c36c55fbbd787da1f69a24a5",
     "shared/notes/model.ts": "bda69f4c4b1488f6383a8c302af29a5ed68c49511da3047d654b514c6aff9aa9",
