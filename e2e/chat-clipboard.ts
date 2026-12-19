@@ -32,7 +32,10 @@ export async function clipboardJourney(page: Page, request: APIRequestContext) {
   await input.press('Control+V');
   await expect(input).toHaveValue('前文图片说明\n后文');
   await expect(page.getByRole('img', { name: '待发送图片 2' })).toBeVisible();
-  await expect.poll(() => input.evaluate(node => node.selectionStart)).toBe(7);
+  const selection = () => input.evaluate(node => [node.selectionStart, node.selectionEnd]);
+  await expect.poll(selection).toEqual([7, 7]);
+  await page.screenshot({ path: `../../.codex-tmp/clipboard-insert-${page.viewportSize()?.width}.png`,
+    animations: 'disabled', caret: 'initial' });
   // A browser may only expose QQ's local image URL. Keep its text and report the missing image.
   await page.evaluate(async () => navigator.clipboard.write([new ClipboardItem({
     'text/plain': new Blob(['保留说明'], { type: 'text/plain' }),
@@ -40,6 +43,7 @@ export async function clipboardJourney(page: Page, request: APIRequestContext) {
   })]));
   await input.press('Control+V');
   await expect(input).toHaveValue('前文图片说明\n保留说明后文');
+  await expect.poll(selection).toEqual([11, 11]);
   await expect(page.getByRole('alert').filter({ hasText: '部分图片未能粘贴' })).toBeVisible();
   await input.fill('保留草稿和粘贴的文字');
   // Browser clipboard writers do not support arbitrary OS files; exercise the native paste-event payload.
@@ -53,8 +57,9 @@ export async function clipboardJourney(page: Page, request: APIRequestContext) {
     node.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
   }, image.toString('base64'));
   await expect(page.getByRole('img', { name: '待发送图片 3' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '移除附件：notes.txt' })).toBeVisible();
-  await expect(page.getByRole('button', { name: '移除sample.dat' })).toBeVisible();
+  for (const name of ['notes.txt', 'sample.dat']) {
+    await expect(page.getByRole('button', { name: `移除附件：${name}`, exact: true })).toBeVisible();
+  }
   await expect(input).toHaveValue('保留草稿和粘贴的文字');
   await page.getByRole('button', { name: '发送消息', exact: true }).click();
   await settled(page);

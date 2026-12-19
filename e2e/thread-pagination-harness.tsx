@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ChatController } from '../../../shared/remote-chat/client/controller';
+import { basicChatHandshake } from '../../../shared/remote-chat/testing/handshake';
 import type { GuiEvent } from '../../../shared/remote-chat/client/types';
 import { ChatThreads } from '../../../shared/remote-chat/views/ChatThreads';
 import { ChatSidebar } from '../../../shared/remote-chat/views/ChatSidebar';
@@ -18,8 +19,9 @@ function createController() {
       },
       stop() { window.removeEventListener('test-chat-event', receive); },
       async request<T>(method: string, body?: unknown): Promise<T> {
-        if (method === 'connect') return [] as T;
+        if (method === 'connect') return basicChatHandshake as T;
         const input = body as { operation: string; cursor?: string; archived?: boolean };
+        if (input.operation === 'queueRead') return { revision: 0, threads: {} } as T;
         if (input.operation !== 'list') return { data: [], nextCursor: null } as T;
         const query = new URLSearchParams({ cursor: input.cursor ?? '', archived: String(input.archived) });
         const response = await fetch(`/web/thread-page?${query}`);

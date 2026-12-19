@@ -124,9 +124,11 @@ async function preservePickerInBackground(page: Page) {
       document.dispatchEvent(new Event('visibilitychange'));
     }, visibility);
     await expect(picker).toBeVisible();
-    await expect(picker).toContainText(LONG_PROJECT_NAME);
+    await expect(picker.locator('.mobile-project-current strong')).toHaveText(`F:/projects/${LONG_PROJECT_NAME}`);
     await expect(picker.getByRole('button', { name: '使用此文件夹' })).toBeEnabled();
   }
+  await page.screenshot({ path: `../../.codex-tmp/project-restored-${page.viewportSize()?.width}.png`,
+    animations: 'disabled', caret: 'initial' });
 }
 
 async function switchExistingConversation(page: Page, request: APIRequestContext) {

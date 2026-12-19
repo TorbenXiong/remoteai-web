@@ -5,7 +5,8 @@ import { ApplicationTypography } from '../../../shared/appearance/ApplicationTyp
 import { WebLocaleProvider } from '../src/i18n/WebLocaleProvider';
 import { initializeTheme, useThemeMode } from '../src/theme/preference';
 import { ChatController } from '../../../shared/remote-chat/client/controller';
-import { historyDelta } from '../../../shared/remote-chat/historySync';
+import { basicChatHandshake } from '../../../shared/remote-chat/testing/handshake';
+import { pagedHistoryDelta } from '../../../shared/remote-chat/testing/history';
 import type { Thread } from '../../../shared/remote-chat/views/types';
 import { ChatThreads } from '../../../shared/remote-chat/views/ChatThreads';
 import { ChatSidebar } from '../../../shared/remote-chat/views/ChatSidebar';
@@ -22,8 +23,9 @@ function createController() {
   return new ChatController(events => ({
     start() { events.mode('relay'); events.ready(); }, stop() {},
     async request<T>(method: string, body?: unknown): Promise<T> {
-      if (method === 'connect') return [] as T;
+      if (method === 'connect') return basicChatHandshake as T;
       const input = body as { operation: string; threadId?: string };
+      if (input.operation === 'queueRead') return { revision: 0, threads: {} } as T;
       if (input.operation === 'models') return { data: [{ id: 'model', model: 'model', displayName: 'Model',
         supportedReasoningEfforts: [], defaultReasoningEffort: 'medium' }], nextCursor: null } as T;
       if (['list', 'rename', 'archive', 'unarchive', 'delete', 'threadPin', 'forkLatest', 'guiFileAction',
@@ -32,7 +34,7 @@ function createController() {
         if (!response.ok) throw new Error('操作未完成，请稍后重试。');
         return response.json();
       }
-      if (input.operation === 'syncHistory') return historyDelta({ id: input.threadId, preview: '', cwd: '/project',
+      if (input.operation === 'syncHistory') return pagedHistoryDelta({ id: input.threadId, preview: '', cwd: '/project',
         updatedAt: 1, turns: [] } as Thread) as T;
       return { data: [], nextCursor: null } as T;
     },

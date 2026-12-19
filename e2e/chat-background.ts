@@ -1,6 +1,5 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 import { connect, fixtureUrl, navigate, openChatList, operationCount, state } from './chat-helpers';
-import { isDesktop } from './chat-settings';
 
 export async function visibility(page: Page, visible: boolean) {
   await page.evaluate((visible) => {
@@ -12,8 +11,8 @@ export async function visibility(page: Page, visible: boolean) {
   }, visible);
 }
 
-async function expectConnections(request: APIRequestContext, total: number, active = 1) {
-  await expect.poll(async () => (await state(request)).connectedMobiles).toBe(active);
+async function expectConnections(request: APIRequestContext, total: number) {
+  await expect.poll(async () => (await state(request)).connectedMobiles).toBe(1);
   const current = await state(request);
   expect(current.mobileConnections).toBe(total);
   expect(current.errors).toEqual([]);
@@ -46,29 +45,22 @@ async function browserBackground(page: Page, request: APIRequestContext, connect
 
 async function internalPages(page: Page, request: APIRequestContext, connections: number, relay: boolean) {
   await page.getByRole('textbox', { name: '聊天消息' }).fill('切回来继续编辑');
-  // Accounts opens its own device session on first visit. Only desktop keeps it mounted after leaving.
-  const total = connections + 1;
-  const retained = isDesktop(page) ? 2 : 1;
   const accountReads = await operationCount(request, 'claudeAccounts');
   for (const label of ['账号', '设置']) {
     await navigate(page, label);
-    // Wait for relay negotiation before the fixture broadcasts events to both sessions.
+    // Exercise the account reader on the same authenticated device session as chat.
     if (label === '账号') {
       await expect.poll(() => operationCount(request, 'claudeAccounts'), { timeout: 16_000 })
         .toBeGreaterThan(accountReads);
-      // The v1 fixture disconnects the host if an RTC close races a relay request. Move only the new
-      // Accounts link to relay before mobile unmounts it, keeping the original chat on its direct link.
-      if (!relay && !isDesktop(page)) await request.post(`${fixtureUrl}/test/fallback`);
     }
     await completeInBackground(page, request);
-    await expectConnections(request, total, label === '账号' ? 2 : retained);
+    await expectConnections(request, connections);
     await navigate(page, '聊天');
     await expect(page.getByRole('status').filter({ hasText: relay ? 'Relay' : 'P2P' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: '聊天消息' })).toHaveValue('切回来继续编辑');
     await expect.poll(async () => (await state(request)).sidebar.readState['demo-chat']?.unread).toBe(false);
-    await expectConnections(request, total, retained);
+    await expectConnections(request, connections);
   }
-  return { total, retained };
 }
 
 export async function backgroundJourney(page: Page, request: APIRequestContext, relay: boolean) {
@@ -77,13 +69,13 @@ export async function backgroundJourney(page: Page, request: APIRequestContext, 
     .toBeVisible({ timeout: 16_000 });
   const connections = (await state(request)).mobileConnections;
   await browserBackground(page, request, connections);
-  const { total, retained } = await internalPages(page, request, connections, relay);
+  await internalPages(page, request, connections, relay);
   await visibility(page, false);
   await request.post(`${fixtureUrl}/test/disconnect`);
-  await expect.poll(async () => (await state(request)).mobileConnections).toBe(total + retained);
+  await expect.poll(async () => (await state(request)).mobileConnections).toBe(connections + 1);
   await expect(page.getByRole('status').filter({ hasText: relay ? 'Relay' : 'P2P' }))
     .toBeVisible({ timeout: 16_000 });
   await visibility(page, true);
   await expect(page.getByRole('textbox', { name: '聊天消息' })).toHaveValue('切回来继续编辑');
-  await expectConnections(request, total + retained, retained);
+  await expectConnections(request, connections + 1);
 }
