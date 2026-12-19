@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
 import { login, navigate, screenshot } from './chat-helpers';
 
-test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
 
 async function openDraft(page: Page, richText: boolean) {
   const sent: Array<{ body: string; attachments: Array<{ name: string }> }> = [];

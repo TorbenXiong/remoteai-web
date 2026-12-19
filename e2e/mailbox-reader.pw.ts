@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
 import { login, navigate } from './chat-helpers';
 
-test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
 
 test('opens the reader while the body is pending and respects the latest selection', async ({ page }, info) => {
   const desktop = info.project.name === 'desktop';
@@ -59,6 +59,12 @@ test('opens the reader while the body is pending and respects the latest selecti
   await expect(reader).toContainText('First letter body');
   await expect(reader.locator('.mail-body')).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
   await page.screenshot({ path: info.outputPath('mail-reader.png'), animations: 'disabled', caret: 'initial' });
+  // Check the browser mode independently of the caret's appearance.
+  const paragraph = reader.locator('.mail-body p');
+  await paragraph.click();
+  await paragraph.evaluate(node => window.getSelection()?.collapse(node.firstChild, 1));
+  await page.keyboard.press('ArrowRight');
+  expect(await page.evaluate(() => window.getSelection()?.focusOffset)).toBe(2);
   if (desktop) await expect(reader.locator('.mail-body')).toHaveCSS('user-select', 'text');
   await back.click();
   await expect(buttons.first()).toBeFocused();

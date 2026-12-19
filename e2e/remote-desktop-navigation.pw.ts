@@ -3,7 +3,7 @@ import type { desktopTest } from './remote-desktop-fixture';
 import { checkDesktopTabs, computers, connectCaptureHosts } from './remote-desktop-tab-checks';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
 
-test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
 
 declare global { interface Window { desktopTest: typeof desktopTest } }
 
