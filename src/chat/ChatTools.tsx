@@ -3,7 +3,8 @@ import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { WorkspaceDrawerContext, workspaceTabId } from '../../../../shared/chat/workspaceDrawer';
 import { useWorkspaceLauncher } from '../../../../shared/chat/workspaceLaunchers';
 import { Popover } from 'antd';
-import { FolderSearch, GitBranch, Monitor, SquareTerminal, Wrench } from 'lucide-react';
+import { FolderSearch, GitBranch, SquareTerminal, Wrench } from 'lucide-react';
+import { RemoteDesktopMenuIcon } from '../../../../shared/navigation/RemoteDesktopMenuIcon';
 import type { GuiToolsClient } from '../../../../shared/remote-chat/guiTools';
 import { useDesktopLauncher } from '../../../../shared/remote-desktop/useDesktopLauncher';
 import { useRetainedProjects } from '../../../../shared/remote-chat/useRetainedProjects';
@@ -63,7 +64,7 @@ export function ChatTools(props: Props) {
     git: git.projects.some(cwd => isOpen(workspaceTabId.git(cwd))),
     files: browsers.projects.some(cwd => isOpen(workspaceTabId.files(cwd))) };
   const items = [
-    { id: 'desktop' as const, icon: Monitor, label: t('client.remoteDesktop.remoteDesktop'),
+    { id: 'desktop' as const, icon: RemoteDesktopMenuIcon, label: t('client.remoteDesktop.remoteDesktop'),
       disabled: !props.connected && !opened.desktop, open: () => { hideTools(); desktop.open(); } },
     { id: 'terminal' as const, icon: SquareTerminal, label: t('client.projectBrowser.terminal'),
       disabled: !props.connected && !opened.terminal, open: () => { hideTools(); terminal.show(); } },

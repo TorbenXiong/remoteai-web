@@ -105,6 +105,11 @@ async function checkBlankDirectoryClick(page: Page, info: TestInfo, expect: type
 export async function checkDesktopTabs(page: Page, hosts: { office: Page; studio: Page },
   info: TestInfo, expect: typeof expectTest) {
   const viewer = page.locator('.rd-page');
+  const navigation = page.getByRole('navigation').filter({ has: page.getByRole('button', { name: /^下载/ }) });
+  await expect(navigation.getByRole('button', { name: '远程桌面', exact: true })
+    .locator('.lucide-remote-desktop-menu')).toBeVisible();
+  await expect(viewer.locator('.rd-device-icon > .lucide-monitor')).toHaveCount(computers.length);
+  await expect(viewer.locator('.lucide-remote-desktop-menu')).toHaveCount(0);
   const activeVideo = viewer.getByRole('tabpanel').locator('video');
   const waitForVideo = () => expect.poll(() => activeVideo.evaluate(video => video.videoWidth)).toBeGreaterThan(0);
   const sound = () => tabAudio(viewer);
@@ -142,7 +147,6 @@ export async function checkDesktopTabs(page: Page, hosts: { office: Page; studio
   expect(await frames(hosts.studio) - studioBefore).toBeGreaterThan(5);
   await page.screenshot({ path: info.outputPath('two-computers.png'), animations: 'disabled' });
 
-  const navigation = page.getByRole('navigation').filter({ has: page.getByRole('button', { name: /^下载/ }) });
   await navigation.getByRole('button', { name: /^下载/ }).click();
   await expect(viewer).toBeHidden();
   await expect.poll(sound).toEqual([false, false]);

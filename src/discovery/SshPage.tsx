@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronRight, Pencil, Plus, Terminal } from 'lucide-react';
+import { ChevronDown, ChevronRight, Pencil, Plus } from 'lucide-react';
 import { Button, Spin } from 'antd';
 import type { GuiToolsClient } from '../../../../shared/remote-chat/guiTools';
 import { sshLabel } from '../../../../shared/terminal/sshProfiles';
+import { SshIcon } from '../../../../shared/terminal/SshIcon';
 import { useSshDiscovery } from '../../../../shared/terminal/useSshDiscovery';
 import { SshQuickConnectDialog } from '../../../../shared/terminal/SshQuickConnectDialog';
 import { SshConnectionDialog } from '../../../../shared/terminal/SshConnectionDialog';
@@ -47,7 +48,7 @@ export function SshPage({ client, connected, deviceName, devices, chooseDevice, 
       {saved.profiles.map(item => <div key={item.id} className="discovery-ssh-card">
         <button type="button" className="discovery-ssh-connection"
         disabled={saved.loading || !!saved.error} onClick={() => choose(item)}>
-        <Terminal size={24} aria-hidden="true" /><span><strong>{item.name || sshLabel(item)}</strong>
+        <SshIcon size={24} aria-hidden="true" /><span><strong>{item.name || sshLabel(item)}</strong>
           {!!item.name && <small>{sshLabel(item)}</small>}</span><ChevronRight size={20} aria-hidden="true" />
         </button>
         <button type="button" className="discovery-ssh-edit"

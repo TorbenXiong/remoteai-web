@@ -56,7 +56,8 @@ import { useWebsiteDownloads } from './downloads/useWebsiteDownloads';
 import { useMailDownloads } from './downloads/useMailDownloads';
 import { BrowserNavigationProvider } from '../../../shared/browser/BrowserNavigationProvider';
 import { RetainedView } from '../../../shared/RetainedView';
-import { Globe, Monitor } from 'lucide-react';
+import { Globe } from 'lucide-react';
+import { RemoteDesktopMenuIcon } from '../../../shared/navigation/RemoteDesktopMenuIcon';
 import { LoungeAvatar } from '../../../shared/lounge/LoungeAvatar';
 import { accountLabel } from '../../../shared/lounge/accountLabel';
 import { downloadOwner } from '../../../shared/downloads/manager';
@@ -492,7 +493,7 @@ function AppShell() {
   const mailBadgePage = pins.pinned.includes('mailbox') ? 'mailbox' : 'discover';
   const sidebarItems = [
     ...navItems.filter(item => item.key !== 'browser' || pins.pinned.includes('browser')),
-    { key: 'remote-desktop', label: t('client.remoteDesktop.remoteDesktop'), icon: Monitor },
+    { key: 'remote-desktop', label: t('client.remoteDesktop.remoteDesktop'), icon: RemoteDesktopMenuIcon },
     ...pinnedTools.filter(item => item.key !== 'downloads'),
     { key: 'lounge', label: t('client.lounge.title'), icon: MessageSquare },
     ...pinnedTools.filter(item => item.key === 'downloads'),
