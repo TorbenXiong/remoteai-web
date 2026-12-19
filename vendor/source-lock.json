@@ -3,7 +3,7 @@
   "revision": "1a8642a21d990f709a7b740acb0111187521f05d",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "361e8da572de7af1993a8567c7df9c889aeb2138"
+    "revision": "d93e140dbd6c79804d8c41984104a0f71aed62e3"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -946,7 +946,7 @@
     "shared/provider-market/i18n.ts": "99dda5e97e45baf4e6a78c6db8ecf6df1dae0d66356af9647cfe4264dd9413b2",
     "shared/file-preview/workspace/preview.module.less": "cb6540884f0b71ddc91bc2bb2bea29d45e0c2a4d243c9670391c8959c74bc9b9",
     "shared/remote-chat/views/remoteFilePreview.css": "fabb7a21c444c886f938711c288702b314d08dcc3e4ca38bbb198229cf700080",
-    "shared/provider-market/ProviderBrowser.tsx": "32b71483f6951bdc7ca1a17db29f2c9912b675b09ab03c24b432d7618ac47f57",
+    "shared/provider-market/ProviderBrowser.tsx": "daa984c8433da63c90a86fb9480a0fc4914a6ed7da993e980e56849beec835bf",
     "shared/file-preview/workspace/ManagedBrowserSurface.tsx": "afe0401a4f16d5d73f4743b9a2a1ea0bffd333211f559ed07043e5ca9059b2ae",
     "shared/remote-chat/views/ChatBinaryFilePreview.tsx": "63382060e456bb4d523f289e1df1eb760bc7af1cae8945f6e0c14421966f9fc5",
     "shared/remote-chat/filePreview.ts": "8d369c8a09c5a195afe36a072b33eba610baf26717f370c0a7911d6457314096",
