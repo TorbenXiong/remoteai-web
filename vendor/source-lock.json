@@ -3,7 +3,7 @@
   "revision": "7b1a581d0c33b6111a3cf49879d0d562b5767d24",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "5ff383c6cb170d49d88253be382a5a941e3b516c"
+    "revision": "4aeee3bfc837828cd6e61f9846d027ef6ed1ac89"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1712,7 +1712,7 @@
     "shared/project-browser/treeMenuNavigation.ts": "5189dbb54ca8a7df844032b3be56aad2cff5575ee79fc33a4d40979286498e51",
     "shared/project-browser/treeSearch.css": "8691d1f31bffe22c54373bf10f8c785699ea25160300d2c39870500363ffed05",
     "shared/remote-chat/acknowledgements.ts": "7525d3653d2885c0a3c6a66cdd70245c151b441c760f0e2943a178643f3c08f4",
-    "shared/remote-chat/multipathChannel.ts": "6e7b883ab9359ae1dff61a5a9f459e4ae4249c3c457741577a737360b5323769",
+    "shared/remote-chat/multipathChannel.ts": "e7628a022666cbf9b40ef53145fbccf01a5a7787ae3beb201e96c39e63e58b7d",
     "shared/remote-chat/nativePathRecovery.ts": "cacc6948e62496e4a997d8290ed74d25427ce34a27eecc38962d83817b139bdc",
     "shared/chat/useDiffPagination.ts": "6c6155bcb7edcf9ec3d811717d7581a9bb97def3c43ae867f929e08881b53c8f",
     "shared/file-preview/workspace/fileLanguages.ts": "63dd42c83cd94cc87eba1450561847acf1429641a54dbfd86252f8890cab7f2e",
