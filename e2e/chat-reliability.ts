@@ -24,8 +24,8 @@ export async function reliabilityJourney(page: Page, request: APIRequestContext,
   await expect(panel.getByText('连接正常，可以发送任务', { exact: true })).toBeVisible();
   await expect(panel.getByText('本机公网 IP 和端口', { exact: true })).toBeVisible();
   await expect(panel.getByText('电脑公网 IP 和端口', { exact: true })).toBeVisible();
-  await screenshot(page, info, 'connection-health');
-  await page.getByRole('button', { name: '关闭', exact: true }).last().click();
+  await screenshot(page, info, 'connection-health', 'initial');
+  await checkAttempts(page, info, relay);
   await send(page, 'approval accept');
   await expect(page.getByRole('button', { name: '允许这一次' })).toBeVisible();
   await expect(page.locator('.chat-task-status')).toHaveCount(0);
@@ -38,12 +38,7 @@ export async function reliabilityJourney(page: Page, request: APIRequestContext,
   await expect(page.locator('.chat-task-status')).toHaveCount(0);
   await request.post(`${fixtureUrl}/test/connection-block`, { data: { blocked: true } });
   try {
-    await expect(page.locator('.chat-task-status')).toContainText('任务状态待更新');
-    await page.locator('.chat-connection-status').click();
-    await expect(page.getByRole('listitem', { name: '连接线路 · 待确认', exact: true })).toBeVisible();
-    await expect(page.locator('.connection-health-summary')).not.toHaveClass(/health-ok/);
-    await screenshot(page, info, 'connection-recovery');
-    await page.getByRole('button', { name: '关闭', exact: true }).last().click();
+    await checkRecovery(page, info);
   } finally {
     await request.post(`${fixtureUrl}/test/connection-block`, { data: { blocked: false } });
   }
@@ -52,4 +47,57 @@ export async function reliabilityJourney(page: Page, request: APIRequestContext,
   await page.getByRole('button', { name: '允许这一次' }).click();
   await settled(page);
   await expect(page.locator('.chat-task-status')).toHaveCount(0);
+}
+
+async function checkRecovery(page: Page, info: TestInfo) {
+  await expect(page.locator('.chat-task-status')).toContainText('任务状态待更新');
+  await page.locator('.chat-connection-status').click();
+  await expect(page.getByRole('listitem', { name: '连接线路 · 待确认', exact: true })).toBeVisible();
+  await expect(page.locator('.connection-health-summary')).not.toHaveClass(/health-ok/);
+  const entry = page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' });
+  await entry.click({ trial: true });
+  await screenshot(page, info, 'connection-recovery', 'initial');
+  await entry.click();
+  const log = page.getByRole('region', { name: '连接尝试日志' });
+  await expect(log).toContainText('开始尝试直连');
+  await expect(log).toContainText(/连接已中断|连接失败|正在重新连接/);
+  await expect(log.locator('[data-path=relay] dd').first()).toHaveText(/^wss?:\/\/[^/]+:\d+$/);
+  await screenshot(page, info, 'connection-interrupted', 'initial');
+  await page.getByRole('button', { name: '关闭', exact: true }).last().click();
+}
+
+async function checkAttempts(page: Page, info: TestInfo, relay: boolean) {
+  const entry = page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' });
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await expect(entry).toHaveCSS('caret-color', transparent);
+  await entry.click();
+  const log = page.getByRole('region', { name: '连接尝试日志' });
+  await expect(log).toContainText('开始尝试直连');
+  await expect(log).toContainText('开始连接中转服务器');
+  await expect(log.locator('[data-path=relay] dd').first()).toHaveText(/^wss?:\/\/[^/]+:\d+$/);
+  if (relay) {
+    // Either side can request fallback first. Only locally initiated requests appear in this log.
+    await expect(log).toContainText('无法与电脑建立直连');
+    await expect(log.locator('[data-path=relay]').first()).toContainText('已连接');
+  } else {
+    const connected = log.locator('[data-path=direct]').filter({ hasText: /已连接|直连地址已更新/ }).first();
+    await expect(connected.locator('dd')).toHaveCount(2);
+    await expect(connected.locator('dd').first()).toContainText('UDP');
+  }
+  const address = log.locator('dd').first();
+  await expect(address).toHaveCSS('caret-color', transparent);
+  await expect(address).toHaveCSS('user-select', 'text');
+  await screenshot(page, info, 'connection-attempts', 'initial');
+  await address.selectText();
+  expect(await address.evaluate(() => window.getSelection()?.toString())).toBe(await address.textContent());
+  await page.getByRole('button', { name: '返回上一层' }).click();
+  await expect(entry).toBeFocused();
+  await page.getByRole('button', { name: '关闭', exact: true }).last().click();
+  const input = page.getByRole('textbox', { name: '聊天消息', exact: true });
+  await input.fill('检查输入光标');
+  await input.press('ArrowLeft');
+  await expect(input).toBeFocused();
+  await expect(input).not.toHaveCSS('caret-color', transparent);
+  await page.screenshot({ path: info.outputPath('connection-composer.png'), animations: 'disabled', caret: 'initial',
+    style: 'textarea, [contenteditable] { caret-animation: manual; }' });
 }

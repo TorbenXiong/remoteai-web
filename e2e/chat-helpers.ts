@@ -73,10 +73,10 @@ export async function openChatSettings(page: Page) {
     window.visualViewport.dispatchEvent(new Event('resize'));
   });
 }
-export async function screenshot(page: Page, info: TestInfo, name: string) {
+export async function screenshot(page: Page, info: TestInfo, name: string, caret: 'hide' | 'initial' = 'hide') {
   await expect(page.locator('.adm-toast-mask')).toHaveCount(0);
   const path = info.outputPath(`${name}.png`);
-  await page.screenshot({ path, animations: 'disabled' });
+  await page.screenshot({ path, animations: 'disabled', caret });
   await info.attach(name, { path, contentType: 'image/png' });
 }
 

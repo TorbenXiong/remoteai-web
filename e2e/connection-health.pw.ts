@@ -1,4 +1,84 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+async function scrollToStartOfHistory(page: Page, log: Locator, mobile: boolean) {
+  if (!mobile) {
+    await log.hover();
+    await page.mouse.wheel(0, 5000);
+    return;
+  }
+  const cdp = await page.context().newCDPSession(page);
+  const { x, y, width, height } = (await log.boundingBox())!;
+  const point = (fraction: number) => ({ x: x + width / 2, y: y + height * fraction });
+  try {
+    for (let swipe = 0; swipe < 9; swipe++) {
+      if (await log.evaluate(node => node.scrollTop + node.clientHeight >= node.scrollHeight - 1)) return;
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(.9)] });
+      for (const fraction of [.75, .5, .25, .1]) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [point(fraction)] });
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    }
+  } finally { await cdp.detach(); }
+}
+
+for (const dark of [false, true]) for (const font of [14, 20]) {
+  const theme = dark ? 'dark' : 'light';
+  test(`connection attempts wrap IPv6 and update live in ${theme} at ${font}`, async ({ page }, info) => {
+    const mobile = info.project.name === 'mobile';
+    if (mobile) await page.setViewportSize({ width: 393, height: 873 });
+    else if (font > 14) await page.setViewportSize({ width: 920, height: 740 });
+    await page.goto(`e2e/connection-health-harness.html?direct&font=${font}${dark ? '&dark' : ''}`);
+    const entry = page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' });
+    await entry.scrollIntoViewIfNeeded();
+    const capture = (name: string) => page.screenshot({
+      path: info.outputPath(name + '.png'), animations: 'disabled', caret: 'initial',
+    });
+    await capture('health');
+    await entry.click();
+    const log = page.getByRole('region', { name: '连接尝试日志' });
+    await expect(log).toContainText('暂无连接尝试记录');
+    expect(await log.evaluate(node => node.scrollHeight <= node.clientHeight)).toBe(true);
+    await capture('empty');
+    await page.evaluate(() => (window as Window & { addHistory(): void }).addHistory());
+    await expect(log.locator('li').first()).toContainText('已切换到此线路');
+    await expect(log).toContainText('第 4 次连接此地址失败');
+    await expect(log).toContainText('[2001:db8:1234:5678:abcd:ef01:2345:6789]:65535 · TCP');
+    await expect(log).not.toContainText('private');
+    expect(await log.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    expect(await log.evaluate(node => node.scrollHeight > node.clientHeight)).toBe(true);
+    expect(await log.evaluate(node => getComputedStyle(node, '::-webkit-scrollbar').width)).toBe('8px');
+    await capture('all');
+    await scrollToStartOfHistory(page, log, mobile);
+    await expect(log.locator('li').last()).toBeInViewport({ ratio: 1 });
+    await capture('last');
+    await page.getByRole('button', { name: 'Relay', exact: true }).click();
+    await expect(log.locator('li')).toHaveCount(2);
+    await expect(log).toContainText('wss://example.test:9443');
+    expect(await log.evaluate(node => node.scrollHeight <= node.clientHeight)).toBe(true);
+    await capture('relay');
+    await page.getByRole('button', { name: 'P2P', exact: true }).click();
+    await expect(log).not.toContainText('wss://');
+    await expect(log.locator('li').first()).toBeInViewport({ ratio: 1 });
+    await capture('p2p');
+    await page.getByRole('button', { name: '返回上一层' }).click();
+    await expect(entry).toBeFocused();
+  });
+}
+
+test('translates existing attempt messages on language switch while offline', async ({ page, context }) => {
+  await page.goto('e2e/connection-health-harness.html');
+  await page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' }).click();
+  await context.setOffline(true);
+  await page.evaluate(() => {
+    const fixture = window as Window & { addHistory(): void; setLanguage(value: string): void };
+    fixture.addHistory();
+    fixture.setLanguage('en');
+  });
+  const log = page.getByRole('region', { name: 'Connection attempts' });
+  await expect(log).toContainText('Connecting to the relay server');
+  await expect(log).toContainText('wss://example.test:9443');
+  await expect(log).not.toContainText('client.connectionAttempts.');
+});
 
 test('shows both public endpoints, wraps IPv6 and clears addresses on reconnect', async ({ page }, info) => {
   if (info.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
