@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
 import { login, navigate } from './chat-helpers';
+
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
 
 test('opens the reader while the body is pending and respects the latest selection', async ({ page }, info) => {
   const desktop = info.project.name === 'desktop';
@@ -31,13 +34,16 @@ test('opens the reader while the body is pending and respects the latest selecti
   const buttons = box.locator('.mail-row');
   const reader = box.locator('.mail-reader');
   const back = box.getByRole('button', { name: '返回', exact: true });
+  const sender = buttons.first().getByText(rows[0].from, { exact: true });
+  await expect(buttons.first()).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
+  await expect(sender).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('.adm-toast-mask')).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('mail-list.png'), animations: 'disabled', caret: 'initial' });
   if (desktop) {
     await expect(box.locator('.mail-heading')).toHaveCount(0);
     await expect(box.getByRole('heading', { level: 1 })).toHaveText('收件箱');
     await expect(box.getByRole('heading', { level: 1 })).toHaveCSS('cursor', 'default');
     await expect(buttons.first().locator('.mail-summary-subject')).toHaveCSS('user-select', 'none');
-    await expect(buttons.first()).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
-    const sender = buttons.first().getByText(rows[0].from, { exact: true });
     await expect(sender).toHaveCSS('cursor', 'text');
     const bounds = await sender.boundingBox();
     if (!bounds) throw new Error('Sender is not visible');
@@ -51,6 +57,8 @@ test('opens the reader while the body is pending and respects the latest selecti
   }
   await buttons.first().click();
   await expect(reader).toContainText('First letter body');
+  await expect(reader.locator('.mail-body')).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
+  await page.screenshot({ path: info.outputPath('mail-reader.png'), animations: 'disabled', caret: 'initial' });
   if (desktop) await expect(reader.locator('.mail-body')).toHaveCSS('user-select', 'text');
   await back.click();
   await expect(buttons.first()).toBeFocused();

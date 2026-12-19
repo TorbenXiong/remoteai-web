@@ -3,7 +3,7 @@
   "revision": "7b1a581d0c33b6111a3cf49879d0d562b5767d24",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "a1223b2d4163cbc6c113f1eea4190dd9d35ad976"
+    "revision": "d6e58ab2c2b0eb99d6c445cf7dfa06b8878c837e"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -55,7 +55,7 @@
     "shared/localization/testLocale.ts": "6ca4daa3a6a5d9442013a8b5861803edfafebf20d2bd875d6a2608158dc53e35",
     "apps/desktop/e2e/browser-chrome-checks.ts": "fa6e849fb44f9d95d53f0e970260170e36078382c2a0efb6f749e08e02d94452",
     "apps/desktop/e2e/browser-loading-checks.ts": "5f4de7daccff9a8ba701c9fc451b67a078c780e8beb6dd9f1cec909efe3fa759",
-    "shared/appearance/ApplicationTypography.tsx": "330285d301442e3bb33557bb54862ad36619b26d59a0e989f52865475f6ce86e",
+    "shared/appearance/ApplicationTypography.tsx": "b3c0234e43b9464f7f2fbaf7c3a8930534db093b0b0310b70967c4063f533ab4",
     "shared/remote-chat/views/ChatDetailsWorkspace.tsx": "323f193387deba4d2df31d9432104acb596a9550ad2254877c3a19879f04aa97",
     "shared/remote-chat/views/ChatMarkdown.tsx": "b6ab45ccba65a09ec25f4d7a12a959eb5edd19bb8dd4f15cdbb5c2bf39cb8af2",
     "shared/localization/browserLanguage.ts": "890f9fc9442e132ff333e4321070b6071269dafed72c85c1641a2da01caa566b",
@@ -2382,7 +2382,7 @@
     "shared/mailbox/MailForms.tsx": "fd64d67f7b11ef741e52572ec61d44b717aea72b512c5b071ad7a59e1795bb68",
     "shared/mailbox/useMailbox.ts": "6ec6e4c0f80a97d69ce156237230f46bd3f85cd72d767373cece238ddac49c45",
     "shared/mailbox/MailChoice.tsx": "f365bcd8f560deffed00a45f986f8dd8b891452c9beeb3dc07dea83226e1899c",
-    "shared/mailbox/mailbox.less": "7ed2b7a8fe15b15ea2e8664c9039b7a618149139e68789f1b18f69fec9f53a00",
+    "shared/mailbox/mailbox.less": "c6ff470c24096ec718c192fc3519b74d3ee1bc1d6a0b8e6bb098ceb48a0d3cf6",
     "shared/mailbox/store.ts": "2282343f2714e89c1a571f4d29d77ba7cb2111c1cefc4d59ff7dd89151ddc262",
     "shared/mailbox/MailAccounts.tsx": "e133ec5dc67e7c9b6db69d8b5a713fea3e3b921ce1bb0a4eeb5ae12e8c2dd66f",
     "shared/mailbox/MailElements.tsx": "17b4c352e3e0caeb8621056fc20da54da18b68db90d9dad0977f4af6252acfd7",
@@ -2692,6 +2692,7 @@
     "shared/remote-chat/directRetry.ts": "5ff116b854d438b2919dfe2f5451a2074f2c840e5ea358a20e813ded77c16a54",
     "shared/remote-chat/client/session.ts": "46d75356dbf75a77572ecfb93c487c561ca6eab7e7cbe4f6fd629431642264d8",
     "shared/remote-chat/client/sessionClients.ts": "bc228ff5352bfbc0b859b80fc9a16d60014823119c4a3dd455fd830d90f281c1",
-    "shared/remote-chat/client/clientRequests.ts": "60e9133ddcf9f9e861edb54f956ae495aa4e0b9999f5d130cf37f63b0c9c0a94"
+    "shared/remote-chat/client/clientRequests.ts": "60e9133ddcf9f9e861edb54f956ae495aa4e0b9999f5d130cf37f63b0c9c0a94",
+    "shared/appearance/textCaret.css": "427718ac88219d4b590fdce9ed7df7e1e964e798b0c47262e1c25b9dbff9f39b"
   }
 }

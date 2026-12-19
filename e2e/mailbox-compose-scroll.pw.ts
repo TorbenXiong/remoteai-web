@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
+import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
 import { login, navigate, screenshot } from './chat-helpers';
+
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
 
 async function openDraft(page: Page, richText: boolean) {
   const sent: Array<{ body: string; attachments: Array<{ name: string }> }> = [];
@@ -19,6 +22,29 @@ async function openDraft(page: Page, richText: boolean) {
   await page.getByRole('button', { name: '写邮件', exact: true }).click();
   return sent;
 }
+
+test('only editable draft fields show a text caret', async ({ page }, info) => {
+  await openDraft(page, true);
+  const draft = page.locator('.mail-draft:visible');
+  const subject = draft.getByLabel('主题', { exact: true });
+  const body = draft.getByRole('textbox', { name: '正文', exact: true });
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await expect(draft.getByRole('button', { name: '发送', exact: true })).toHaveCSS('caret-color', transparent);
+  await expect(draft.locator('.mail-draft-account strong')).toHaveCSS('caret-color', transparent);
+  await subject.fill('Stats');
+  await subject.press('ArrowLeft');
+  await subject.press('u');
+  await expect(subject).toHaveValue('Status');
+  await expect(subject).not.toHaveCSS('caret-color', transparent);
+  await expect(page.locator('.adm-toast-mask')).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('mail-input.png'), animations: 'disabled', caret: 'initial',
+    style: 'input { caret-animation: manual; }' });
+  await body.click();
+  await expect(body).toBeFocused();
+  await expect(body).not.toHaveCSS('caret-color', transparent);
+  await body.pressSequentially('Hello');
+  await expect(body).toHaveText('Hello');
+});
 
 for (const theme of ['light', 'dark'] as const) {
   for (const size of [14, 18]) {
