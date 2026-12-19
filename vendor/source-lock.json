@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "d7c1b03b1fee4955f5eaafc00a66864600b3b50b",
+  "revision": "1a8642a21d990f709a7b740acb0111187521f05d",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "3e1a1b665efa4310b7b0bc100ddb1b288d6d93ee"
+    "revision": "361e8da572de7af1993a8567c7df9c889aeb2138"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -1962,7 +1962,7 @@
     "shared/browser/extensions/ExtensionMarket.tsx": "ea9fe981cd250edbd5ec6c8af94558a3fa4a2cd94d6f5445c59be3d060ea6fa7",
     "shared/chat/useComposerAutoFocus.ts": "c708d8c7150702e8dd55daea464698c5e7b444bf095bb4a3a3920aed465da577",
     "apps/desktop/e2e/browser-address-checks.ts": "ad61219ab24e9120761d94ece6da16673802c3d7427ae4cfa1b44a596e168581",
-    "shared/browser/useBrowserAddressInput.ts": "b807d9ed30928cc0607269d4783cf3717b428a78fc3d430da01b64673fe5ee71",
+    "shared/browser/useBrowserAddressInput.ts": "90e0d0f7d74a3d0f234dd9af2c267f4afe71ae0c0ae3513102df1af1d177da65",
     "shared/browser/extensions/BrowserSidePanel.tsx": "f9717a4be3576ac35b1d7d8000a3ed3113937afe48df355a34bdfc11de365442",
     "shared/browser/extensions/AssistantSettings.tsx": "7b95a8e2c686c18b9e9a0002c2a86d4a4ac6752e2feaa1818542adb622aa9930",
     "shared/browser/extensions/PanelSurface.tsx": "32155110c23389959e96d74aa6eaa02818c681e0a46a10491916750322d615b3",
@@ -1982,7 +1982,7 @@
     "shared/browser/BrowserToolbar.tsx": "9dc8dc673f66bee82f531f125d3d1ce5723f71f7f1dc88a04c59f33d6b146c4b",
     "shared/browser/BrowserAddressField.tsx": "b1f0533cfdd93cc82cd8282087870da406f5dcff6a119080cbb11748f7db051c",
     "shared/browser/useAddressSuggestions.ts": "9fb26000c0c755a560010fd143ff002264747e9db998d02c599567bc1ce75109",
-    "shared/browser/browserAddress.css": "0dc0d623472eedd77889896739c72fcf796edaf47c36c8e8e3a9f426c271b7f7",
+    "shared/browser/browserAddress.css": "b6e3b808d98d743ee950dab0f76dc8ab010d8eb56f64a8a4369d47c691a03133",
     "shared/browser/addressSuggestions.ts": "d78b951359c5ff9f9f62832ed8900c50778323dfbf09041f314b5b9701f2588c",
     "shared/remote-desktop/runtime.ts": "030bd4ea34578880860011cc18b054791e279a9def94360776225caeadaa1ebe",
     "shared/remote-desktop/adaptation.ts": "35b30be6def160608a682fb70c1b8c89758a48e266d9693ffa78443901d7da6a",
@@ -1992,7 +1992,7 @@
     "apps/desktop/src/remoteChat/syncProgress.ts": "f69e04085353889111f7b0e266f809ef9c21c446d9616fb5fddb840e5d6eaf3f",
     "apps/desktop/src/remoteChat/syncBridge.ts": "d0067454ea65442d8e9bf84bef16bf1adefad1146c3af81d57d1d98c4f929566",
     "shared/browser/overlays/BrowserOverlayProvider.tsx": "e0c5faadc60e804ccc040f8e25265726edf21e5a8c02c776bd9705c32a85f8d4",
-    "shared/browser/overlays/nativePopup.ts": "df958db94e1a5e2d6c1b06979f9f1072b0c24c6ddb94f58159813ff122d51054",
+    "shared/browser/overlays/nativePopup.ts": "92b72f54ff4cb812d9ac0e80a090c9f22a1c85a63e4f6ea9f0b506ceb16e5f34",
     "shared/browser/overlays/usePopupAnchor.ts": "a3d09dff749b6dce10ff4ecdfebc8ec73320c7d0829b5a129804db65e501bafe",
     "shared/browser/overlays/popupDocument.ts": "334e4e1097634089331e68a651c544390789a868b2c652a43e746571abdfe06e",
     "shared/browser/overlays/popupPlacement.ts": "b1aab02eafcc3a50ed736a835bb763e7beff7c35a78ae4ec4d74d00cf75c2185",
