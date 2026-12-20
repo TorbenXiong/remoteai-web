@@ -33,6 +33,10 @@ body { min-width: 320px; background: var(--canvas); -webkit-font-smoothing: anti
   /* Horizontal swipes belong to app navigation rather than browser history. */
   html:has(.app-shell) { overscroll-behavior-x: none; }
 }
+@media (pointer: coarse) and (max-width: 860px), (pointer: coarse) and (max-height: 450px) {
+  /* Keep the phone's connection notice stable as the status changes, up to the shared width limit. */
+  .rd-stage .rd-status-empty { width: 100%; }
+}
 button, input { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin: 0; }
