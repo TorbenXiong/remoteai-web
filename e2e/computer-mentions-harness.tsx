@@ -17,7 +17,7 @@ saveGlobalFontSize(params.has('large') ? 20 : 14);
 createRoot(document.getElementById('root')!).render(<ApplicationTypography><WebLocaleProvider>
   <main className="chat-page" style={{ display: 'flex', flexDirection: 'column', height: '100dvh' }}>
     <header style={{ padding: 28 }}>Remote AI Web · #@ Computers</header>
-    <section style={{ width: 'min(800px, calc(100% - 48px))', margin: 'auto auto 32px' }}>
+    <section style={{ width: 'min(800px, 100%)', margin: 'auto auto 32px' }}>
       <RemoteComputerComposerFixture />
     </section>
   </main>

@@ -1,6 +1,7 @@
 import { revokeMailPush } from './notifications/mailPush';
 import { remoteProviderCommand, type RemoteModelTarget } from '../../../shared/remote-chat/modelTarget';
 import { remoteControlCapabilities } from '../../../shared/realtime/remoteControlCapabilities';
+import { isAndroidDevice } from '../../../shared/remote-chat/devices';
 import { t } from '../../../shared/localization/browserClient';
 import { clearBrowserMailboxCache, mailboxCacheScope } from '../../../shared/mailbox/browserCache';
 import {
@@ -264,7 +265,7 @@ export async function logout(options: Pick<DeadlineRequestInit, 'signal' | 'time
 
 export async function fetchRemoteDevices() {
   const { devices } = await apiJson<{ devices: RemoteDevice[] }>('/devices');
-  return devices.map(normalizeRemoteDevice);
+  return devices.filter(device => !isAndroidDevice(device)).map(normalizeRemoteDevice);
 }
 
 export async function fetchDashboardData() {
@@ -295,10 +296,11 @@ export function parseDeviceStatusMessage(value: unknown): DeviceStatusSocketMess
   try {
     const message = JSON.parse(value) as DeviceStatusSocketMessage;
     if (message.type === "devices-snapshot" && Array.isArray(message.devices)) {
-      return { ...message, devices: message.devices.map(normalizeRemoteDevice) };
+      const desktops = message.devices.filter(device => !isAndroidDevice(device));
+      return { ...message, devices: desktops.map(normalizeRemoteDevice) };
     }
     if (message.type === "device-online" && message.device?.deviceId) {
-      return { ...message, device: normalizeRemoteDevice(message.device) };
+      return isAndroidDevice(message.device) ? null : { ...message, device: normalizeRemoteDevice(message.device) };
     }
     if (message.type === "device-offline" && message.deviceId) return message;
     if (message.type === "device-removed" && message.deviceId) return message;
