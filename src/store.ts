@@ -1,3 +1,4 @@
+import { isAndroidDevice } from '../../../shared/remote-chat/devices';
 import { t } from '../../../shared/localization/browserClient';
 import { assertUsageOwner, preserveLatestUsage, runRemoteUsage, usageOwner, usageUpdatedAt } from './accounts/remoteUsage';
 import { mergeRemoteModelState, remoteModelPath, type RemoteModelTarget } from '../../../shared/remote-chat/modelTarget';
@@ -36,6 +37,7 @@ interface DataState {
   accounts: AccountSummary[];
   providers: RemoteProviderSummary[];
   devices: RemoteDevice[];
+  phones: RemoteDevice[];
   profile: UserProfile | null;
   page: AppPage;
   previousPage?: AppPage;
@@ -219,7 +221,7 @@ const authSlice = createSlice({
 });
 
 const initialDataState: DataState = {
-  accounts: [], providers: [], devices: [], profile: null, page: "chat",
+  accounts: [], providers: [], devices: [], phones: [], profile: null, page: "chat",
   loading: false, refreshing: false, refreshingAccountId: null, deletingDeviceId: null,
   consumingQuota: false, accountDeviceId: null,
   switchingAccountId: null, switchingProvider: null, switchingOpenAiAuth: null,
@@ -239,13 +241,17 @@ const dataSlice = createSlice({
     deviceSocketMessage(state, action: PayloadAction<DeviceStatusSocketMessage>) {
       const message = action.payload;
       if (message.type === "devices-snapshot") {
-        state.devices = message.devices;
+        state.devices = message.devices.filter(device => !isAndroidDevice(device));
+        state.phones = message.devices.filter(isAndroidDevice);
       } else if (message.type === "device-online") {
-        state.devices = [message.device, ...state.devices.filter((item) => item.deviceId !== message.device.deviceId)];
+        const list = isAndroidDevice(message.device) ? 'phones' : 'devices';
+        state[list] = [message.device, ...state[list].filter(item => item.deviceId !== message.device.deviceId)];
       } else if (message.type === "device-removed") {
         state.devices = state.devices.filter((item) => item.deviceId !== message.deviceId);
+        state.phones = state.phones.filter(item => item.deviceId !== message.deviceId);
       } else {
-        state.devices = state.devices.map((item) => item.deviceId === message.deviceId
+        const list = state.phones.some(item => item.deviceId === message.deviceId) ? 'phones' : 'devices';
+        state[list] = state[list].map((item) => item.deviceId === message.deviceId
           ? { ...item, online: false, lastSeenAt: message.lastSeenAt }
           : item);
       }

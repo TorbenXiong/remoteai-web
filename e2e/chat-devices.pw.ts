@@ -1,8 +1,15 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { computers, provideComputers, swipeUpList } from './chat-device-fixture';
+import { createRequire } from 'node:module';
+import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
+import { checkAccountPhoneMenu, checkPickerCaret, scrollPicker, waitForPicker }
+  from '../../../shared/testing/phonePicker.mts';
 import { dragSheet } from './sheet-drag';
 import { connect, fixtureUrl, login, navigate, openChatList, openChatSettings, operationCount,
-  screenshot, state } from './chat-helpers';
+  screenshot, send, settled, state } from './chat-helpers';
+
+const { androidDeviceFixtures }: typeof import('../../../shared/testing/remoteComputers') =
+  createRequire(import.meta.url)('../../../shared/testing/remoteComputers');
 
 const STORAGE_PREFIX = 'codex-switch.web.last-connected-device.v1';
 const COMPUTER = 'computer';
@@ -31,7 +38,9 @@ async function chooseComputer(page: Page) {
   await page.getByRole('button', { name: '我的工作电脑 在线', exact: true }).click();
 }
 
-test.beforeEach(async ({ request }) => {
+test.beforeEach(async ({ request, page }) => {
+  // On a cold standalone build Vite may still be compiling the first navigation.
+  page.setDefaultNavigationTimeout(90_000);
   await request.post(`${fixtureUrl}/test/reset`);
 });
 
@@ -87,6 +96,163 @@ for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) 
     await expect(sheet).toHaveCount(0);
   });
 }
+
+async function checkPhoneDrafts(page: Page, request: APIRequestContext,
+  capture: (name: string) => Promise<unknown>) {
+  const draft = page.getByRole('textbox', { name: '聊天消息' });
+  const open = page.getByRole('button', { name: '选择电脑', exact: true });
+  const offline = async () => {
+    await open.click();
+    await page.getByRole('button', { name: '为 备用手机 选择操作电脑' }).click();
+    await page.getByRole('button', { name: '我的工作电脑 在线' }).click();
+    await connectedTo(page, '备用手机 · 我的工作电脑');
+  };
+  await draft.fill('普通电脑草稿');
+  await offline();
+  await expect(draft).toHaveValue('');
+  await send(page, '手机草稿');
+  await expect(page.getByText(/手机已离线，可查看历史对话/).first()).toBeVisible();
+  await expect(draft).toHaveValue('手机草稿');
+  await capture('offline');
+  await chooseComputer(page);
+  await connectedTo(page, '我的工作电脑');
+  await expect(draft).toHaveValue('普通电脑草稿');
+  await offline();
+  await expect(draft).toHaveValue('手机草稿');
+  await capture('draft');
+  expect(await operationCount(request, 'start')).toBe(0);
+  expect(await operationCount(request, 'send')).toBe(0);
+  await chooseComputer(page);
+  await connectedTo(page, '我的工作电脑');
+  await draft.fill('');
+}
+
+const phoneTest = test.extend({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
+phoneTest.describe('device picker', () => {
+  const cases = [{ font: 14, transportVersion: 2 }, { font: 18, transportVersion: 1 }];
+  for (const mode of ['light', 'dark'] as const) for (const { font, transportVersion } of cases) {
+    phoneTest(`phone workspace scopes web history ${mode} ${font}`, async ({ page, request }, info) => {
+      const reset = await request.post(`${fixtureUrl}/test/reset`, { data: { phoneChats: true, transportVersion } });
+      expect(reset.ok()).toBe(true);
+      const mobile = info.project.name === 'mobile';
+      await page.emulateMedia({ colorScheme: mode });
+      if (!mobile && font > 14) await page.setViewportSize({ width: 950, height: 780 });
+      await page.addInitScript(size => localStorage.setItem('codex-switch:global-font-size', String(size)), font);
+      const [spare, host, laptop] = computers();
+      const phones = androidDeviceFixtures.map(item => ({ ...host, ...item }));
+      let devices = [host, { ...laptop, platform: 'darwin' }, { ...spare, name: '备用电脑' }, ...phones];
+      const publish = await provideComputers(page, () => devices);
+      await login(page);
+      await connect(page);
+      await connectedTo(page, host.name);
+      const capture = (label: string) => screenshot(page, info, 'web-' + info.project.name + '-' + label, 'initial');
+      const open = page.getByRole('button', { name: '选择电脑', exact: true });
+      const exerciseSend = mode === 'light' && font === 14;
+      if (exerciseSend) await checkPhoneDrafts(page, request, capture);
+      if (mobile) {
+        await openChatSettings(page);
+        await page.getByRole('button', { name: '切换电脑', exact: true }).click();
+      } else await open.click();
+      const sheet = page.locator('.chat-device-picker:visible');
+      const pixel = sheet.getByRole('button', { name: '为 Pixel 9 选择操作电脑' });
+      await waitForPicker(pixel);
+      await capture('devices');
+      if (!mobile) await checkPickerCaret(pixel, sheet.getByRole('textbox', { name: '搜索电脑或手机' }));
+      await pixel.click();
+      const back = sheet.getByRole('button', { name: '返回', exact: true });
+      await expect(back).toBeVisible();
+      await expect(sheet.getByRole('button', { name: /备用电脑 离线/ })).toBeDisabled();
+      await expect(sheet.getByRole('button', { name: /选择操作电脑/ })).toHaveCount(0);
+      await capture('operators');
+      await back.click();
+      await pixel.click();
+      devices = devices.concat(Array.from({ length: 22 }, (_, index) =>
+        ({ ...host, name: '工作电脑 ' + (index + 1), deviceId: 'pc-' + index })));
+      publish();
+      const last = sheet.getByRole('button', { name: /工作电脑 22 在线/ });
+      await expect(last).toBeAttached();
+      if (mobile) {
+        const viewport = sheet.locator('.adaptive-sheet-content');
+        await expect(async () => {
+          await swipeUpList(viewport);
+          await expect(last).toBeInViewport({ timeout: 500 });
+        }).toPass({ timeout: 12_000 });
+      } else {
+        await scrollPicker(page, sheet.locator('.ant-modal-body'));
+        await expect(last).toBeInViewport();
+      }
+      await capture('overflow');
+      devices = devices.slice(0, 3 + phones.length);
+      publish();
+      await sheet.getByRole('button', { name: '我的工作电脑 在线' }).click();
+      await connectedTo(page, 'Pixel 9 · 我的工作电脑');
+      if (mobile) await capture('chat');
+      await openChatList(page);
+      await expect(page.getByText('Pixel 9 · 设备记录', { exact: true }).first()).toBeVisible();
+      await expect(page.getByText('随身手机 · 设备记录', { exact: true })).toHaveCount(0);
+      await capture('history');
+      if (mobile) {
+        await page.getByText('Pixel 9 · 设备记录', { exact: true }).first().click();
+        await expect(page.getByText('帮我整理今天的工作计划。').first()).toBeVisible();
+        await capture('conversation');
+        await open.click();
+        await waitForPicker(pixel);
+        await expect(pixel).toHaveAttribute('aria-pressed', 'true');
+        await capture('selected');
+        await sheet.getByRole('button', { name: /为 随身手机 选择操作电脑/ }).click();
+        await sheet.getByRole('button', { name: '我的工作电脑 在线' }).click();
+      } else {
+        await page.getByRole('button', { name: /^切换主机：/ }).click();
+        const menu = page.getByRole('menu', { name: '主机列表' });
+        await waitForPicker(menu.getByRole('menuitem', { name: /为 随身手机 选择操作电脑/ }));
+        await capture('host-menu');
+        await scrollPicker(page, menu);
+        await capture('host-last');
+        await menu.getByRole('menuitem', { name: /为 随身手机 选择操作电脑/ }).click();
+        const operators = page.getByRole('menu', { name: '选择操作电脑' });
+        await expect(operators.getByRole('menuitemradio', { name: /备用电脑/ })).toBeDisabled();
+        await capture('host-operators');
+        await operators.getByRole('menuitemradio', { name: /我的工作电脑/ }).click();
+      }
+      await connectedTo(page, '随身手机 · 我的工作电脑');
+      await openChatList(page);
+      await expect(page.getByText('随身手机 · 设备记录', { exact: true }).first()).toBeVisible();
+      await expect(page.getByText('Pixel 9 · 设备记录', { exact: true })).toHaveCount(0);
+      await capture('second');
+      if (mobile) await page.getByText('随身手机 · 设备记录', { exact: true }).first().click();
+      if (exerciseSend) {
+        devices = devices.filter(item => item.deviceId !== host.deviceId);
+        publish();
+        await expect(open).toHaveText('选择电脑，开始聊天');
+        await expect(page.getByText('随身手机 · 设备记录', { exact: true })).toHaveCount(0);
+        devices.unshift(host);
+        publish();
+        await connectedTo(page, '随身手机 · 我的工作电脑');
+        await send(page, '查询手机电量');
+        await settled(page);
+        await capture('sent');
+      }
+      await open.click();
+      await sheet.getByRole('button', { name: '我的工作电脑 在线' }).click();
+      await connectedTo(page, host.name);
+      await openChatList(page);
+      await expect(page.getByText(/ · 设备记录$/)).toHaveCount(0);
+      await expect(page.getByText('手机新聊天', { exact: true })).toHaveCount(0);
+      await expect(page.getByText('移动端聊天体验', { exact: true }).first()).toBeVisible();
+      await capture('ordinary');
+      if (!mobile) await checkAccountPhoneMenu(page, capture);
+      const { operations } = await state(request);
+      // Reconnecting the same operator and switching back must never replay a pending send.
+      expect(operations.filter(item => item.operation === 'start'))
+        .toMatchObject(exerciseSend ? [{ phone: { deviceId: 'phone-basic', name: '随身手机' } }] : []);
+      expect(operations.filter(item => item.operation === 'send'))
+        .toMatchObject(exerciseSend ? [{ text: '查询手机电量' }] : []);
+      const requests = operations.filter(item => item.operation === 'chatDirectory');
+      expect(requests.map(item => (item.query as { phoneId?: string }).phoneId))
+        .toEqual(expect.arrayContaining(['phone-adb', 'phone-basic', undefined]));
+    });
+  }
+});
 
 test('account management follows the computer selected in chat', async ({ page }) => {
   await provideComputers(page, computers);

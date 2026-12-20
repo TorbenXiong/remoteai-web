@@ -263,15 +263,15 @@ export async function logout(options: Pick<DeadlineRequestInit, 'signal' | 'time
   }
 }
 
-export async function fetchRemoteDevices() {
+export async function fetchRemoteDevices(includePhones = false) {
   const { devices } = await apiJson<{ devices: RemoteDevice[] }>('/devices');
-  return devices.filter(device => !isAndroidDevice(device)).map(normalizeRemoteDevice);
+  return devices.filter(device => includePhones || !isAndroidDevice(device)).map(normalizeRemoteDevice);
 }
 
 export async function fetchDashboardData() {
   const [{ accounts }, devices, { providers }, profile] = await Promise.all([
     apiJson<{ accounts: AccountSummary[] }>("/sync/accounts/web-summary"),
-    fetchRemoteDevices(),
+    fetchRemoteDevices(true),
     apiJson<{ providers: RemoteProviderSummary[] }>("/devices/providers?includeAggregates=true"),
     apiJson<UserProfile>("/auth/me"),
   ]);
@@ -279,7 +279,8 @@ export async function fetchDashboardData() {
     ...provider,
     group: typeof provider.group === "string" ? provider.group : "",
   }));
-  return { accounts, devices, providers: normalizedProviders, profile };
+  return { accounts, devices: devices.filter(device => !isAndroidDevice(device)),
+    phones: devices.filter(isAndroidDevice), providers: normalizedProviders, profile };
 }
 
 export function deviceStatusWebSocketUrl(baseUrl: string) {
@@ -291,16 +292,17 @@ export function deviceStatusWebSocketUrl(baseUrl: string) {
   return url.toString();
 }
 
-export function parseDeviceStatusMessage(value: unknown): DeviceStatusSocketMessage | null {
+export function parseDeviceStatusMessage(value: unknown, includePhones = false): DeviceStatusSocketMessage | null {
   if (typeof value !== "string") return null;
   try {
     const message = JSON.parse(value) as DeviceStatusSocketMessage;
     if (message.type === "devices-snapshot" && Array.isArray(message.devices)) {
-      const desktops = message.devices.filter(device => !isAndroidDevice(device));
+      const desktops = message.devices.filter(device => includePhones || !isAndroidDevice(device));
       return { ...message, devices: desktops.map(normalizeRemoteDevice) };
     }
     if (message.type === "device-online" && message.device?.deviceId) {
-      return isAndroidDevice(message.device) ? null : { ...message, device: normalizeRemoteDevice(message.device) };
+      if (!includePhones && isAndroidDevice(message.device)) return null;
+      return { ...message, device: normalizeRemoteDevice(message.device) };
     }
     if (message.type === "device-offline" && message.deviceId) return message;
     if (message.type === "device-removed" && message.deviceId) return message;

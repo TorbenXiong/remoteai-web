@@ -21,7 +21,7 @@ export function useComputerListRefresh(): ComputerListRefresh {
     setLoading(true);
     setError('');
     try {
-      const devices = await fetchRemoteDevices();
+      const devices = await fetchRemoteDevices(true);
       if (mounted.current) dispatch(deviceSocketMessage({ type: 'devices-snapshot', devices }));
     } catch {
       if (mounted.current) setError(t("client.workspaceActions.couldNotLoadTheComputerListPleaseTryAgain"));

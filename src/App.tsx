@@ -334,7 +334,8 @@ function AppShell() {
   const downloadScope = session ? downloadOwner(session) : undefined;
   const { notes, boards, workbooks } = useWebLibraries(session, lounge.controller.attachments, downloadScope ?? '');
   const mindMap = useWebMap(session, lounge.controller.attachments);
-  const { page, previousPage, profile, accounts, devices, refreshing, error } = useAppSelector((state) => state.data);
+  const { page, previousPage, profile, accounts, devices, phones, refreshing, error }
+    = useAppSelector((state) => state.data);
   const [desktopDeviceId, setDesktopDeviceId] = useState<string>();
   useEffect(() => { setDesktopDeviceId(undefined); }, [page, session?.baseUrl, session?.email]);
   useSyncDownloadAccount(session ? downloadOwner(session) : '');
@@ -393,7 +394,7 @@ function AppShell() {
         return JSON.stringify({ type: 'subscribe-devices', accessToken: latest.accessToken });
       },
       message: data => {
-        const message = parseDeviceStatusMessage(data);
+        const message = parseDeviceStatusMessage(data, true);
         if (message) dispatch(deviceSocketMessage(message));
         return message?.type === 'devices-snapshot';
       },
@@ -554,7 +555,8 @@ function AppShell() {
             { month: "long", day: "numeric", weekday: "short" }).format(new Date())}</span></div></header>}
       <main className="main-content">
         <PrimaryPagePager page={page} onChange={selectTab} pages={{
-          chat: session && <ChatPage key={session.baseUrl + session.email} session={session} devices={devices}
+          chat: session && <ChatPage key={session.baseUrl + session.email} phones={phones}
+            session={session} devices={devices}
             focusMode={{ focused: chatFocused, onToggleFocus: () => setChatFocused(value => !value) }}
             reportChatUnread={unreadBadge.reportChatUnread}
             hideCompanionPet={page === 'remote-desktop'}

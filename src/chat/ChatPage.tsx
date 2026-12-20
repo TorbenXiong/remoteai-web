@@ -15,6 +15,9 @@ import { remotePortSource } from '../../../../shared/port-manager/protocol';
 import { SshPage } from '../discovery/SshPage';
 import { RetainedView } from '../../../../shared/RetainedView';
 import { ChatTools } from './ChatTools';
+import { chatPhones, currentPhone, chatStorageId, type ChatComputer } from '../../../../shared/remote-chat/devices';
+import type { ChooseDevice } from '../../../../shared/remote-chat/useDeviceMenu';
+import { useChatTarget } from '../../../../shared/remote-chat/useChatTarget';
 import { useChat } from './useChat';
 import { useReportChatUnread } from '../../../../shared/notifications/useUnreadBadge';
 import type { ReportChatUnread } from '../../../../shared/notifications/unreadBadge';
@@ -43,6 +46,7 @@ interface PetThreadRequest { deviceId: string; threadId: string; requestId: stri
 type ReportPetComputer = (deviceId: string, computer?: PetComputer) => void;
 
 interface Props {
+  phones?: ChatComputer[]; phone?: ChatComputer;
   focusMode: GuiFocusMode;
   reportChatUnread?: ReportChatUnread;
   session: AuthSession; devices: RemoteDevice[]; active: boolean; openAccounts?: () => void;
@@ -56,7 +60,7 @@ interface Props {
   acceptBrowserAnnotation?: boolean;
 }
 
-export function ChatPage({ session, devices, active, openAccounts, deviceDesktop, focusMode,
+export function ChatPage({ session, devices, phones: targets = [], active, openAccounts, deviceDesktop, focusMode,
   tokenSummary, closeTokenSummary, filesBack, portsBack, sshDiscovery, closeSshDiscovery,
   acceptDownload, acceptBrowserAnnotation, reportChatUnread, hideCompanionPet }: Props) {
   useLanguage();
@@ -65,9 +69,14 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
   const deviceRefresh = useComputerListRefresh();
   const [lastConnectedDeviceId] = useState(() => loadLastConnectedDevice(session));
   const [deviceId, setDeviceId] = useState<string | null>(null);
-  const device = devices.find((entry) => entry.deviceId === deviceId)
-    ?? devices.find((entry) => entry.deviceId === lastConnectedDeviceId && entry.online)
-    ?? devices.find((entry) => entry.online);
+  const phones = chatPhones(targets);
+  const [selection, setSelection] = useState<ChatComputer>();
+  // A removed operator must show the existing empty picker until it returns or the user chooses another.
+  const fallback = selection ? undefined
+    : devices.find(entry => entry.deviceId === lastConnectedDeviceId && entry.online)
+    ?? devices.find(entry => entry.online);
+  const device = devices.find(entry => entry.deviceId === deviceId) ?? fallback;
+  const phone = device ? currentPhone(phones, selection) : undefined;
   useEffect(() => {
     if (device && deviceId !== device.deviceId) setDeviceId(device.deviceId);
   }, [deviceId, device?.deviceId]);
@@ -91,6 +100,7 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
     });
   }, []);
   const openPetThread = (id: string, threadId: string) => {
+    setSelection(undefined);
     setPetThread({ deviceId: id, threadId, requestId: String(++petRequestId.current) });
     setDeviceId(id);
     dispatch(pageChanged('chat'));
@@ -99,7 +109,10 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
   const retained = useRetainedChatDevices({ scope, devices, selectedId: device?.deviceId,
     requestedId: deviceDesktop?.deviceId ?? hosts.requestedId });
   const chats = device ? retained : [...retained, undefined];
-  const chooseDevice = (id: string) => {
+  const chooseDevice: ChooseDevice = (id, target) => {
+    const host = devices.find(entry => entry.deviceId === id);
+    if (target && (!host?.online || !phones.some(item => item.deviceId === target.deviceId))) return;
+    setSelection(target);
     setPetThread(undefined);
     setDeviceId(id);
   };
@@ -116,7 +129,8 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
       const selected = chatDevice?.deviceId === device?.deviceId;
       return <div className="chat-device-session" hidden={!selected || (desktop && sshDiscovery)}
         key={JSON.stringify([scope, chatDevice?.deviceId])}>
-        <WebChat session={session} device={chatDevice} devices={devices} selected={selected} reportHost={hosts.report}
+        <WebChat phones={phones} phone={phone} session={session} device={chatDevice} devices={devices}
+          selected={selected} reportHost={hosts.report}
           focusMode={focusMode}
           reportChatUnread={reportChatUnread}
           reportPetComputer={showPet ? reportPetComputer : undefined}
@@ -136,11 +150,13 @@ export function ChatPage({ session, devices, active, openAccounts, deviceDesktop
 }
 
 function WebChat({ session, device, selected, reportHost, reportPetComputer, requestedThread, ...props }: Props & {
-  device?: RemoteDevice; selected: boolean; reportHost: ReportSshHost; chooseDevice: (id: string) => void;
+  device?: RemoteDevice; selected: boolean; reportHost: ReportSshHost; chooseDevice: ChooseDevice;
   deviceRefresh: ComputerListRefresh;
   reportPetComputer?: ReportPetComputer; requestedThread?: PetThreadRequest;
 }) {
-  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), selected && Boolean(device));
+  const target = useChatTarget(selected && Boolean(device), props.phone);
+  const { phone } = target;
+  const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), target);
   const dispatch = useAppDispatch();
   useReportChatUnread({ deviceId: device?.deviceId ?? '', sidebar: chat.state.sidebar,
     report: props.reportChatUnread });
@@ -185,15 +201,16 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
       scope={JSON.stringify([session.baseUrl, session.email, device?.deviceId ?? ''])}
       deviceName={device?.name} onClose={props.closeTokenSummary} />}
     <div hidden={showTool} style={{ display: showTool ? 'none' : 'contents' }}>
-    <ConnectedChat {...props} requestedThread={requestedThread}
+    <ConnectedChat {...props} phone={phone} requestedThread={requestedThread}
     renderHistory={selected} active={props.active && !showTool}
     chat={chat} device={device} email={session.email}
     cliVersion={installer.version}
     onWorkspaceChange={setWorkspaceCwd}
     composerHeader={desktop && <RemoteGuiProject state={chat.state} controller={chat.controller}
       active={props.active && chat.foreground} computers={{ ...props.deviceRefresh, allowLocal: false,
-        current: device ?? null, devices: props.devices, authenticated: true, login: () => {},
-        choose: selected => { if (selected) props.chooseDevice(selected.deviceId); } }} />}
+        current: device ?? null, devices: props.devices, phones: props.phones, phone,
+        authenticated: true, login: () => {},
+        choose: (selected, target) => { if (selected) props.chooseDevice(selected.deviceId, target); } }} />}
     sidebarNavigation={desktop && device && <ConversationSync session={session} devices={props.devices}
       deviceId={device.deviceId} active={props.active && chat.foreground}
       onSynced={() => { void chat.controller.list(); }} />}
@@ -205,7 +222,7 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
         connected={chat.state.ready} deviceName={device?.name}
         cwd={cwd} />
     </div>}
-    scope={JSON.stringify([session.baseUrl, session.email, device?.deviceId ?? ''])} />
+    scope={chatStorageId(JSON.stringify([session.baseUrl, session.email, device?.deviceId ?? '']), phone)} />
     </div>
   </TerminalWorkspaceProvider>;
 }
