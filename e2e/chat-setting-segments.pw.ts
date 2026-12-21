@@ -167,6 +167,75 @@ test('mobile usage meters retain quota thresholds and context uses the remaining
   }
 });
 
+test('mobile quota help stays beside USD and expands below the meter', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Phone settings');
+  const quota = page.locator('.chat-usage-card-quota');
+  const help = quota.getByRole('button', { name: '预估额度说明' });
+  const note = quota.getByRole('status');
+  for (const [width, scale, mode] of [
+    [393, 1, 'light'], [393, 1.3, 'dark'], [320, 1.3, 'dark'], [320, 24 / 14, 'light'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 873 });
+    await page.emulateMedia({ colorScheme: mode });
+    await page.goto('e2e/chat-settings-harness.html?thread=alex&images=3',
+      { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    await expect(quota).toContainText('1,503.35 / 2,031.55 USD');
+    await page.evaluate(value => document.documentElement.style.setProperty('--app-font-scale', String(value)), scale);
+    await expect(help).toHaveAttribute('aria-expanded', 'false');
+    await expect(note).toHaveCount(0);
+    await expect(help).toBeInViewport({ ratio: 1 });
+    const amount = quota.locator('.chat-usage-card-amount');
+    const end = await amount.evaluate(el => {
+      const range = document.createRange();
+      const text = el.lastChild!;
+      range.setStart(text, text.textContent!.length - 3);
+      range.setEnd(text, text.textContent!.length);
+      const box = range.getBoundingClientRect();
+      return { x: box.right, y: box.y + box.height / 2 };
+    });
+    const icon = (await help.locator('svg').boundingBox())!;
+    expect(icon.x - end.x).toBeGreaterThanOrEqual(0);
+    expect(icon.x - end.x).toBeLessThan(7);
+    expect(Math.abs(icon.y + icon.height / 2 - end.y)).toBeLessThan(3);
+    const shot = (state: string) => page.screenshot({
+      path: info.outputPath(`quota-${mode}-${width}-${state}.png`), animations: 'disabled', caret: 'initial',
+    });
+    await shot('closed');
+    await help.tap();
+    await expect(help).toHaveAttribute('aria-expanded', 'true');
+    await expect(note).toHaveText('已用额度不超过总额度的 10% 时，预估结果可能有偏差。');
+    const bar = (await quota.getByRole('progressbar').boundingBox())!;
+    expect((await note.boundingBox())!.y).toBeGreaterThan(bar.y + bar.height);
+    // The extended touch target uses the card padding. Neither the text nor the card should scroll sideways.
+    for (const node of [amount, note, page.locator('.chat-usage-card')]) {
+      expect(await node.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    await shot('open');
+    await help.tap();
+    await expect(note).toHaveCount(0);
+  }
+});
+
+test('mobile quota help works offline in the selected language', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'Phone settings');
+  for (const [language, label, text] of [
+    ['en', 'About quota estimates', '10% or less'],
+    ['ja', '利用枠の推定について', '10% 以下'],
+    ['ru', 'Об оценке лимита', 'не более 10%'],
+    ['unknown', '预估额度说明', '不超过总额度的 10%'],
+  ]) {
+    await page.goto(`e2e/chat-settings-harness.html?language=${language}&remaining=90`,
+      { waitUntil: 'domcontentloaded', timeout: 60_000 });
+    const quota = page.locator('.chat-usage-card-quota');
+    await expect(quota).toContainText('90%');
+    await page.context().setOffline(true);
+    try {
+      await quota.getByRole('button', { name: label }).tap();
+      await expect(quota.getByRole('status')).toContainText(text);
+    } finally { await page.context().setOffline(false); }
+  }
+});
+
 test('mobile accounts and quota follow the selected conversation', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'Phone settings');
   await page.goto('e2e/chat-settings-harness.html?thread=alex', { waitUntil: 'domcontentloaded', timeout: 60_000 });
@@ -210,6 +279,7 @@ test('mobile accounts and quota follow the selected conversation', async ({ page
   await expect(page.locator('.chat-list-avatar')).toHaveText('Te');
   await expect(account).toHaveText('Team APIauto');
   await expect(quota).toHaveText('API 4.5USD');
+  await expect(quota.getByRole('button')).toHaveCount(0);
   await expect(credits).toHaveText('—');
   await capture('backup');
   await change('legacy');
