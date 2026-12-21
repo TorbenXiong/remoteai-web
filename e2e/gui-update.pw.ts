@@ -33,6 +33,37 @@ test('avatar update checks, confirms and follows installation on the selected co
   await expect(page.getByRole('button', { name: '安装更新', exact: true })).toBeDisabled();
 });
 
+test('explains a pinned CLI and keeps mobile update actions disabled', async ({ page }, info) => {
+  await openUpdate(page, 'pinned');
+  await expect(page.getByText('v0.155.0', { exact: true })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('版本已固定');
+  await expect(page.getByRole('button', { name: '检查更新', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: '安装更新', exact: true })).toBeDisabled();
+  const back = page.getByRole('button', { name: '返回上一层', exact: true });
+  await back.click({ trial: true });
+  await expect(page.locator('.desktop-version')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.chat-gui-update')).toHaveCSS('opacity', '1');
+  await page.screenshot({ path: info.outputPath('gui-update-pinned.png'), animations: 'disabled', caret: 'initial' });
+  if (info.project.name === 'mobile') {
+    const sheet = page.locator('.mobile-popup.chat-gui-update');
+    const label = await sheet.locator('dt').boundingBox();
+    const version = await sheet.locator('dd').boundingBox();
+    expect(version!.x).toBeCloseTo(label!.x);
+    expect(version!.y).toBeGreaterThan(label!.y + label!.height);
+    await page.evaluate(() => document.documentElement.style.setProperty('--app-font-scale', '1.3'));
+    await expect(sheet.locator('dd')).toHaveCSS('font-size', '20.8px');
+    await expect(sheet.getByRole('status')).toBeInViewport({ ratio: 1 });
+    expect(await sheet.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await page.screenshot({
+      path: info.outputPath('gui-update-pinned-large.png'), animations: 'disabled', caret: 'initial',
+    });
+  }
+  await back.click();
+  await expect(page.getByRole('button', { name: '更新 Codex GUI', exact: true })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('gui-update-back.png'), animations: 'disabled', caret: 'initial' });
+  expect(await installs(page)).toHaveLength(0);
+});
+
 for (const mode of ['offline', 'running', 'unsupported']) {
   test(`blocks unsafe or unnecessary installation: ${mode}`, async ({ page }) => {
     await openUpdate(page, mode);
