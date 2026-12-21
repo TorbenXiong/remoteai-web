@@ -8,6 +8,8 @@ import { ChatDetailsWorkspace } from '../../../shared/remote-chat/views/ChatDeta
 import { ChatFileContext } from '../../../shared/remote-chat/views/ChatFileLink';
 import { ChatImageContext } from '../../../shared/remote-chat/views/ChatImage';
 import { ChatMarkdown } from '../../../shared/remote-chat/views/ChatMarkdown';
+import { ChatMessages } from '../../../shared/remote-chat/views/ChatMessages';
+import type { Thread } from '../../../shared/remote-chat/views/types';
 import { setLanguage } from '../../../shared/localization/browserLanguage';
 import { WebLocaleProvider } from '../src/i18n/WebLocaleProvider';
 import { initializeTheme } from '../src/theme/preference';
@@ -35,6 +37,13 @@ const context = { threadId: 'fixture', ready: true,
   client: { open: async () => { throw new Error('Unavailable fixture file'); },
     read: async () => { throw new Error('Unavailable fixture file'); }, close: async () => {} },
 };
+const reply = new URLSearchParams(location.search).get('reply');
+const thread: Thread | null = reply ? { id: 'fixture', cwd: '', preview: '', updatedAt: 1,
+  turns: [{ id: 'turn', status: 'completed', items: [
+    { id: 'question', type: 'userMessage', text: '请根据周报生成 12 月绩效表。' },
+    { id: 'answer', type: 'agentMessage', phase: 'final_answer', text: reply },
+  ] }] } : null;
+if (reply) files['D:/项目资料/周报/填写说明.md'] = '# 填写说明\n\n已保留原表结构和格式。';
 const images = { threadId: 'fixture', ready: true, load: async (_thread: string, source: string) => {
   const path = source.startsWith('file:') ? decodeURIComponent(new URL(source).pathname).slice(1) : source;
   const screenshots = ['C:/fixture/报告/备注/第01页 截图.png', 'C:/fixture/报告/图片/第02页.png'];
@@ -54,11 +63,14 @@ function Fixture() {
         <main className="chat-page" hidden={browser} style={{ flex: 1, minHeight: 0 }}>
           <ChatFileContext.Provider value={context}><ChatImageContext.Provider value={images}>
             <ChatDetailsWorkspace selected="fixture" active={!browser} enabled={false}>
-              <div className="chat-conversation" style={{ padding: 16 }}><ChatMarkdown text={
+              {thread ? <div className="chat-conversation">
+                <header className="chat-header"><h2>12 月绩效表</h2></header>
+                <ChatMessages thread={thread} />
+              </div> : <div className="chat-conversation" style={{ padding: 16 }}><ChatMarkdown text={
                 Object.keys(files).map(path =>
                   `[${path.split('/').at(-1)}](${path}${path.endsWith('文件清单.ts') ? '#L79' : ''})`).join('\n\n')
                 + `\n\n[下载文件.zip](C:/fixture/下载文件.zip)\n\n[网页链接](${location.origin}/preview-site/page)`
-                + `\n\n![图片菜单](${location.origin}/preview-site/image.svg)`} /></div>
+                + `\n\n![图片菜单](${location.origin}/preview-site/image.svg)`} /></div>}
             </ChatDetailsWorkspace>
           </ChatImageContext.Provider></ChatFileContext.Provider>
         </main>

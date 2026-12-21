@@ -8,6 +8,38 @@ async function setPreviewAppearance(page: Page, enlarged: boolean) {
   }, enlarged);
 }
 
+for (const enlarged of [false, true]) test(`phone opens a cited workbook ${enlarged}`, async ({ page }, info) => {
+  await setPreviewAppearance(page, enlarged);
+  const name = '月度绩效系数打分表（2025版） -12月.xlsx';
+  const path = `D:/项目资料/周报/1.绩效/${name}`;
+  const reply = '已生成 **2026 年 12 月绩效表**，并填写了 2027 年 1 月工作计划。\n\n'
+    + `:codex-file-citation{path="${path}" artifact_kind="workbook" purpose="output"}\n\n`
+    + '已保留原表结构和格式，领导评分留空待评。\n\n'
+    + '另附 :codex-file-citation{path="D:/项目资料/周报/填写说明.md" purpose="output"}。';
+  await page.goto(`e2e/mobile-chat-browser-harness.html?${new URLSearchParams({ reply })}`);
+  const mode = enlarged ? 'dark-20px' : 'light-14px';
+  const file = page.getByRole('button', { name, exact: true });
+  await expect(file).toBeVisible();
+  await expect(file).toHaveCSS('text-decoration-line', 'underline');
+  expect(await file.evaluate(node => getComputedStyle(node).fontSize ===
+    getComputedStyle(node.closest('p')!).fontSize)).toBe(true);
+  const markdown = page.locator('.chat-assistant-message .chat-markdown');
+  await expect(markdown).not.toContainText('codex-file-citation');
+  expect(await markdown.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-reply.png`), caret: 'initial' });
+  await file.tap();
+  const card = page.locator('.resource-download-card');
+  await expect(card).toContainText(name);
+  await expect(card.getByRole('button', { name: '下载', exact: true })).toBeEnabled();
+  await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-actions.png`), caret: 'initial' });
+  await page.locator('nav').getByRole('button', { name: '聊天', exact: true }).tap();
+  await page.getByRole('button', { name: '填写说明.md', exact: true }).tap();
+  await expect(page.locator('.browser-tab-selected').getByRole('heading', { name: '填写说明' })).toBeVisible();
+  await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-markdown.png`), caret: 'initial' });
+  await page.locator('nav').getByRole('button', { name: '聊天', exact: true }).tap();
+  await expect(file).toBeVisible();
+});
+
 for (const enlarged of [false, true]) test(`document tabs use the phone preview actions ${enlarged}`, async ({
   page,
 }, info) => {
