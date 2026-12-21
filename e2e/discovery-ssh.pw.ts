@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { connect, fixtureUrl, login, navigate, operationCount, screenshot, state } from './chat-helpers';
 import { testText } from '../../../scripts/i18n-fixture.mjs';
-import { computers, provideComputers } from './chat-device-fixture';
+import { computers, devicePicker, provideComputers } from './chat-device-fixture';
+import { openDeviceDisconnect } from '../../../shared/testing/phonePicker.mts';
 import { mockDiscoverySshStore } from './discovery-ssh-store';
 
 test('desktop sidebar opens saved SSH sessions independently of the chat terminal', async ({ page, request }, info) => {
@@ -72,6 +73,17 @@ test('desktop sidebar opens saved SSH sessions independently of the chat termina
   await expect(workspace.getByRole('tab')).toHaveCount(0);
   expect(await operationCount(request, 'guiTerminalOpen')).toBe(0);
   expect(await operationCount(request, 'guiTerminalSshOpen')).toBe(1);
+
+  // A finished SSH launch must not automatically reopen a host released from the Agent Hub picker.
+  await navigate(page, '聊天');
+  const { open, workstation, other } = devicePicker(page);
+  await open.click();
+  const clients = () => state(request).then(result => result.connectedMobiles);
+  await expect.poll(clients).toBe(2);
+  await (await openDeviceDisconnect(other, 'click')).click();
+  await expect.poll(clients).toBe(1);
+  await expect(other).toHaveAttribute('data-device-link', 'false');
+  await expect(workstation).toHaveAttribute('data-device-link', 'true');
 });
 
 test('saved SSH connections open directly from mobile Discover', async ({ page, request }, info) => {

@@ -1,4 +1,6 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
+import { openDeviceDisconnect, waitForPicker } from '../../../shared/testing/phonePicker.mts';
+import { state } from './chat-helpers';
 import type { RemoteDevice } from '../src/types';
 
 const COMPUTER = 'computer';
@@ -22,6 +24,62 @@ export async function provideComputers(page: Page, devices: () => RemoteDevice[]
     socket.onMessage(() => publish());
   });
   return () => publish();
+}
+
+export function devicePicker(page: Page) {
+  const open = page.getByRole('button', { name: '选择电脑', exact: true });
+  const sheet = page.locator('.chat-device-picker:visible');
+  const workstation = sheet.getByRole('button', { name: '我的工作电脑 在线' });
+  const other = sheet.getByRole('button', { name: '另一台电脑 在线' });
+  const phone = sheet.getByRole('button', { name: '为 Pixel 9 选择操作电脑' });
+  return { open, sheet, workstation, other, phone };
+}
+
+export async function connectedTo(page: Page, name: string) {
+  await expect(page.getByRole('button', { name: '选择电脑', exact: true })).toContainText(name);
+  await expect(page.getByRole('status').filter({ hasText: /P2P|Relay/ })).toBeVisible({ timeout: 20_000 });
+}
+
+export async function chooseLaptop(page: Page) {
+  await page.getByRole('button', { name: '选择电脑', exact: true }).click();
+  await page.getByRole('button', { name: '另一台电脑 在线', exact: true }).click();
+}
+
+export async function checkHostDisconnects(page: Page, request: APIRequestContext, mobile: boolean,
+  capture: (label: string) => Promise<unknown>) {
+  const [, , laptop] = computers();
+  const { open, sheet, workstation, other, phone } = devicePicker(page);
+  const connections = () => state(request).then(snapshot => snapshot.connectedMobiles);
+  await chooseLaptop(page);
+  await connectedTo(page, laptop.name);
+  await expect.poll(connections).toBe(2);
+  const draft = page.getByRole('textbox', { name: '聊天消息' });
+  await draft.fill('保留当前对话草稿');
+  await open.click();
+  await waitForPicker(workstation);
+  await expect(other).toHaveAttribute('data-device-link', 'true');
+  await expect(phone).toHaveAttribute('data-device-link', 'false');
+  const release = await openDeviceDisconnect(workstation, mobile ? 'click' : 'touch');
+  await capture('background-menu');
+  await release.click();
+  await expect.poll(connections).toBe(1);
+  await expect(workstation).toHaveAttribute('data-device-link', 'false');
+  await expect(other).toHaveAttribute('data-device-link', 'true');
+  await expect(draft).toHaveValue('保留当前对话草稿');
+  await capture('disconnected');
+  const disconnect = await openDeviceDisconnect(other, mobile ? 'touch' : 'keyboard');
+  await capture('current-menu');
+  await disconnect.click();
+  await expect.poll(connections).toBe(0);
+  await expect(open).toHaveText('选择电脑，开始聊天');
+  await open.click();
+  await waitForPicker(workstation);
+  await expect(sheet.locator('[data-device-link="true"]')).toHaveCount(0);
+  await capture('idle');
+  await other.click();
+  await connectedTo(page, laptop.name);
+  await expect.poll(connections).toBe(1);
+  await expect(draft).toHaveValue('保留当前对话草稿');
 }
 
 export async function swipeUpList(viewport: Locator) {

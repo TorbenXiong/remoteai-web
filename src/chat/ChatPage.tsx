@@ -18,6 +18,8 @@ import { ChatTools } from './ChatTools';
 import { chatPhones, currentPhone, chatStorageId, type ChatComputer } from '../../../../shared/remote-chat/devices';
 import type { ChooseDevice } from '../../../../shared/remote-chat/useDeviceMenu';
 import { useChatTarget } from '../../../../shared/remote-chat/useChatTarget';
+import { ChatConnections, useDeviceConnections, useRemoteDeviceConnection }
+  from '../../../../shared/remote-chat/deviceConnections';
 import { useChat } from './useChat';
 import { useReportChatUnread } from '../../../../shared/notifications/useUnreadBadge';
 import type { ReportChatUnread } from '../../../../shared/notifications/unreadBadge';
@@ -68,11 +70,12 @@ export function ChatPage({ session, devices, phones: targets = [], active, openA
   const dispatch = useAppDispatch();
   const deviceRefresh = useComputerListRefresh();
   const [lastConnectedDeviceId] = useState(() => loadLastConnectedDevice(session));
-  const [deviceId, setDeviceId] = useState<string | null>(null);
+  // Undefined allows the initial automatic choice. Null keeps a manual disconnect idle.
+  const [deviceId, setDeviceId] = useState<string | null>();
   const phones = chatPhones(targets);
   const [selection, setSelection] = useState<ChatComputer>();
   // A removed operator must show the existing empty picker until it returns or the user chooses another.
-  const fallback = selection ? undefined
+  const fallback = selection || deviceId === null ? undefined
     : devices.find(entry => entry.deviceId === lastConnectedDeviceId && entry.online)
     ?? devices.find(entry => entry.online);
   const device = devices.find(entry => entry.deviceId === deviceId) ?? fallback;
@@ -85,6 +88,7 @@ export function ChatPage({ session, devices, phones: targets = [], active, openA
   }, [dispatch, device?.deviceId]);
   useChatViewport(active);
   const scope = JSON.stringify([session.baseUrl, session.email]);
+  const links = useDeviceConnections(scope, devices);
   const desktop = useDesktopLayout();
   const petEnabled = useCompanionPetEnabled();
   useBrowserPetShortcut(desktop && !hideCompanionPet && !deviceDesktop);
@@ -106,9 +110,18 @@ export function ChatPage({ session, devices, phones: targets = [], active, openA
     dispatch(pageChanged('chat'));
   };
   const hosts = useSshHosts(scope);
-  const retained = useRetainedChatDevices({ scope, devices, selectedId: device?.deviceId,
+  const { chats: retained, release } = useRetainedChatDevices({ scope, devices, selectedId: device?.deviceId,
     requestedId: deviceDesktop?.deviceId ?? hosts.requestedId });
   const chats = device ? retained : [...retained, undefined];
+  const disconnect = (id: string) => {
+    if (id === device?.deviceId) {
+      setDeviceId(null);
+      setSelection(undefined);
+      setPetThread(undefined);
+    }
+    if (deviceDesktop?.deviceId === id) deviceDesktop.close();
+    release(id);
+  };
   const chooseDevice: ChooseDevice = (id, target) => {
     const host = devices.find(entry => entry.deviceId === id);
     if (target && (!host?.online || !phones.some(item => item.deviceId === target.deviceId))) return;
@@ -125,12 +138,13 @@ export function ChatPage({ session, devices, phones: targets = [], active, openA
           directory={{ devices, get: hosts.get, request: hosts.request, refresh: deviceRefresh }} />
       </Suspense>
     </RetainedView>}
+    <ChatConnections.Provider value={links}>
     {chats.map(chatDevice => {
       const selected = chatDevice?.deviceId === device?.deviceId;
       return <div className="chat-device-session" hidden={!selected || (desktop && sshDiscovery)}
         key={JSON.stringify([scope, chatDevice?.deviceId])}>
         <WebChat phones={phones} phone={phone} session={session} device={chatDevice} devices={devices}
-          selected={selected} reportHost={hosts.report}
+          selected={selected} reportHost={hosts.report} disconnect={disconnect}
           focusMode={focusMode}
           reportChatUnread={reportChatUnread}
           reportPetComputer={showPet ? reportPetComputer : undefined}
@@ -146,15 +160,18 @@ export function ChatPage({ session, devices, phones: targets = [], active, openA
           active={active && selected} chooseDevice={chooseDevice} deviceRefresh={deviceRefresh} />
       </div>;
     })}
+    </ChatConnections.Provider>
   </section>;
 }
 
-function WebChat({ session, device, selected, reportHost, reportPetComputer, requestedThread, ...props }: Props & {
+function WebChat({ session, device, selected, reportHost, reportPetComputer, requestedThread, disconnect,
+  ...props }: Props & {
+  disconnect: (id: string) => void;
   device?: RemoteDevice; selected: boolean; reportHost: ReportSshHost; chooseDevice: ChooseDevice;
   deviceRefresh: ComputerListRefresh;
   reportPetComputer?: ReportPetComputer; requestedThread?: PetThreadRequest;
 }) {
-  const target = useChatTarget(selected && Boolean(device), props.phone);
+  const target = useChatTarget(selected && Boolean(device), props.phone, device?.deviceId);
   const { phone } = target;
   const chat = useChat(session, device?.deviceId ?? '', props.active && Boolean(device), target);
   const dispatch = useAppDispatch();
@@ -163,6 +180,8 @@ function WebChat({ session, device, selected, reportHost, reportPetComputer, req
   const desktop = useDesktopLayout();
   const terminalApi = useMemo(() => remoteTerminalApi(chat.controller.guiTools.terminal), [chat.controller]);
   const id = device?.deviceId ?? '';
+  useRemoteDeviceConnection({ hostId: id, mode: chat.state.mode, target,
+    disconnect: () => disconnect(id), chooseHost: () => props.chooseDevice(id) });
   useEffect(() => {
     if (!id || !device?.online || !reportPetComputer) return;
     reportPetComputer(id, { deviceId: id, name: device.name, controller: chat.controller });

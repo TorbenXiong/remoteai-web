@@ -1,9 +1,10 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { computers, provideComputers, swipeUpList } from './chat-device-fixture';
+import { checkHostDisconnects, chooseLaptop, computers, connectedTo, devicePicker, provideComputers, swipeUpList }
+  from './chat-device-fixture';
 import { createRequire } from 'node:module';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
-import { checkAccountPhoneMenu, checkPickerCaret, scrollPicker, waitForPicker }
-  from '../../../shared/testing/phonePicker.mts';
+import { checkAccountPhoneMenu, checkPickerCaret, checkUnlinkedDevice, openDeviceDisconnect,
+  scrollPicker, waitForPicker } from '../../../shared/testing/phonePicker.mts';
 import { dragSheet } from './sheet-drag';
 import { connect, fixtureUrl, login, navigate, openChatList, openChatSettings, operationCount,
   screenshot, send, settled, state } from './chat-helpers';
@@ -21,16 +22,6 @@ async function rememberedComputer(page: Page) {
     const key = `${prefix}.${encodeURIComponent(`${session.baseUrl}|${session.email.toLowerCase()}`)}`;
     return localStorage.getItem(key);
   }, STORAGE_PREFIX);
-}
-
-async function connectedTo(page: Page, name: string) {
-  await expect(page.getByRole('button', { name: '选择电脑', exact: true })).toContainText(name);
-  await expect(page.getByRole('status').filter({ hasText: /P2P|Relay/ })).toBeVisible({ timeout: 20_000 });
-}
-
-async function chooseLaptop(page: Page) {
-  await page.getByRole('button', { name: '选择电脑', exact: true }).click();
-  await page.getByRole('button', { name: '另一台电脑 在线', exact: true }).click();
 }
 
 async function chooseComputer(page: Page) {
@@ -128,6 +119,43 @@ async function checkPhoneDrafts(page: Page, request: APIRequestContext,
 }
 
 const phoneTest = test.extend({ launchOptions: testBrowserLaunchOptions({ args: ['--enable-caret-browsing'] }) });
+for (const mode of ['light', 'dark'] as const) {
+  phoneTest(`device links release only the chosen AgentHub connection in ${mode}`, async ({ page, request }, info) => {
+    const mobile = info.project.name === 'mobile';
+    await page.emulateMedia({ colorScheme: mode });
+    if (mode === 'dark') {
+      await page.addInitScript(() => localStorage.setItem('codex-switch:global-font-size', '18'));
+      if (!mobile) await page.setViewportSize({ width: 950, height: 780 });
+    }
+    const reset = await request.post(`${fixtureUrl}/test/reset`, { data: { phoneChats: true, transportVersion: 2 } });
+    expect(reset.ok()).toBe(true);
+    const [spare, host, laptop] = computers();
+    const phones = androidDeviceFixtures.map(item => ({ ...host, ...item }));
+    await provideComputers(page, () => [host, { ...laptop, platform: 'darwin' }, spare, ...phones]);
+    await login(page);
+    await connect(page);
+    await connectedTo(page, host.name);
+    const capture = (label: string) => screenshot(page, info, `${info.project.name}-${mode}-${label}`, 'initial');
+    const { open, workstation, other, phone } = devicePicker(page);
+    await open.click();
+    await waitForPicker(workstation);
+    await expect(workstation).toHaveAttribute('data-device-link', 'true');
+    await expect(phone).toHaveAttribute('data-device-link', 'false');
+    await checkUnlinkedDevice(other);
+    await capture('devices');
+    await phone.click();
+    await workstation.click();
+    await connectedTo(page, 'Pixel 9 · 我的工作电脑');
+    await open.click();
+    await waitForPicker(phone);
+    const detach = await openDeviceDisconnect(phone, mobile ? 'touch' : 'click');
+    await capture('phone-menu');
+    await detach.click();
+    await connectedTo(page, host.name);
+    await checkHostDisconnects(page, request, mobile, capture);
+  });
+}
+
 phoneTest.describe('device picker', () => {
   const cases = [{ font: 14, transportVersion: 2 }, { font: 18, transportVersion: 1 }];
   for (const mode of ['light', 'dark'] as const) for (const { font, transportVersion } of cases) {
