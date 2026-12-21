@@ -74,6 +74,8 @@ async function checkAttempts(page: Page, info: TestInfo, relay: boolean) {
   const log = page.getByRole('region', { name: '连接尝试日志' });
   await expect(log).toContainText('开始尝试直连');
   await expect(log).toContainText('开始连接中转服务器');
+  await expect(log.locator('[data-path=relay] .connection-attempt-path').first()).toHaveText('Relay · WebSocket');
+  await expect(log.locator('[data-path=direct] .connection-attempt-path').first()).toHaveText('P2P · WebRTC');
   await expect(log.locator('[data-path=relay] dd').first()).toHaveText(/^wss?:\/\/[^/]+:\d+$/);
   if (relay) {
     // Either side can request fallback first. Only locally initiated requests appear in this log.

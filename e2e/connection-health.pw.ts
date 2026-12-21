@@ -1,4 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
+
+test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
 
 async function scrollToStartOfHistory(page: Page, log: Locator, mobile: boolean) {
   if (!mobile) {
@@ -41,6 +44,14 @@ for (const dark of [false, true]) for (const font of [14, 20]) {
     await capture('empty');
     await page.evaluate(() => (window as Window & { addHistory(): void }).addHistory());
     await expect(log.locator('li').first()).toContainText('已切换到此线路');
+    const badges = log.locator('.connection-attempt-path');
+    await expect(badges.first()).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
+    await expect(badges.first()).toHaveText('P2P · EasyTier');
+    await expect(badges.nth(1)).toHaveText('P2P · WebRTC');
+    expect(await badges.evaluateAll(items => items.every(item => {
+      const bounds = item.parentElement!.getBoundingClientRect();
+      return item.getBoundingClientRect().right <= bounds.right + 1 && item.scrollWidth <= item.clientWidth;
+    }))).toBe(true);
     await expect(log).toContainText('正在测试地址是否可达');
     await expect(log).toContainText('此地址连接失败');
     await expect(log).toContainText('[2001:db8:1234:5678:abcd:ef01:2345:6789]:65535 · TCP');
@@ -53,12 +64,14 @@ for (const dark of [false, true]) for (const font of [14, 20]) {
     await expect(log.locator('li').last()).toBeInViewport({ ratio: 1 });
     await capture('last');
     await page.getByRole('button', { name: 'Relay', exact: true }).click();
-    await expect(log.locator('li')).toHaveCount(2);
+    await expect(badges).toHaveText(['Relay · WebSocket', 'Relay · WebSocket']);
     await expect(log).toContainText('wss://example.test:9443');
     expect(await log.evaluate(node => node.scrollHeight <= node.clientHeight)).toBe(true);
     await capture('relay');
     await page.getByRole('button', { name: 'P2P', exact: true }).click();
     await expect(log).not.toContainText('wss://');
+    await expect(badges.first()).toHaveText('P2P · EasyTier');
+    await expect(badges.last()).toHaveText('P2P · WebRTC');
     await expect(log.locator('li').first()).toBeInViewport({ ratio: 1 });
     await capture('p2p');
     await page.getByRole('button', { name: '返回上一层' }).click();
@@ -77,6 +90,7 @@ test('translates existing attempt messages on language switch while offline', as
   });
   const log = page.getByRole('region', { name: 'Connection attempts' });
   await expect(log).toContainText('Connecting to the relay server');
+  for (const label of ['P2P · WebRTC', 'P2P · EasyTier', 'Relay · WebSocket']) await expect(log).toContainText(label);
   await expect(log).toContainText('wss://example.test:9443');
   await expect(log).not.toContainText('client.connectionAttempts.');
 });

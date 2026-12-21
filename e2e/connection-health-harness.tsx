@@ -27,7 +27,7 @@ function addHistory() {
     attempts.addressAttempt({ kind: 'unreachable', endpoints });
   }
   attempts.mode('direct', { local: { host: '192.168.1.4', port: 45678, protocol: 'udp' },
-    remote: { ...address, protocol: 'udp' } });
+    remote: { ...address, protocol: 'udp' } }, 'mesh');
 }
 
 Object.assign(window, { addHistory, setLanguage });
