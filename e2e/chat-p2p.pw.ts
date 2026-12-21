@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
-import { checkP2pSettings, p2pViews, prepareP2pView } from '../../../shared/testing/agentHubP2p.mts';
+import { checkP2pRetry, checkP2pSettings, p2pViews, prepareP2pView } from '../../../shared/testing/agentHubP2p.mts';
 
 test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
+
+test('Web P2P can still edit addresses and retry a failed server lookup', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Agent Hub desktop preferences');
+  await prepareP2pView(page, p2pViews[0]);
+  await page.goto('e2e/chat-settings-harness.html?p2p=3&retry&desktop', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Agent Hub 设置' }).click();
+  await checkP2pRetry(page, 'web');
+});
 
 for (const view of p2pViews) {
   test('Web P2P ' + (view.dark ? 'dark' : 'light') + ' ' + view.font, async ({ page }, info) => {

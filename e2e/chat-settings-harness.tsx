@@ -24,7 +24,7 @@ initializeTheme();
 setInterfaceLanguage(params.get('language') ?? 'zh');
 const imageCount = Number(params.get('images'));
 const images = imageSettingsFixture(imageCount, !imageCount);
-const pc = p2pFixture(true, Number(params.get('p2p') ?? 3));
+const pc = p2pFixture(true, Number(params.get('p2p') ?? 3), params.has('retry'));
 const client = { ...createGuiSettingsClient(<T,>(body: object) => pc.request<T>(body)), images };
 const fixture = {
   ...settingsCardFixture,
