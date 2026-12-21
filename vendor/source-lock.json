@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "76bc10e6eb21e2924da65622191d36e3a2b53a38",
+  "revision": "7597d2cff2f004bd2273ba49aa21aea97ae23d2b",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "57bcc1a3df0c182a247bd0764ca6fc10aefe36f2"
+    "revision": "62973fc747459a092c029023844d4c89366fb9ad"
   },
   "retainedTestSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -22,7 +22,7 @@
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
-    "revision": "495f13df12aefeef58fad0a29e7747ceaa353ec9"
+    "revision": "2b1a91dc45bcc2879e40e9a87e997015cd36d5fc"
   },
   "i18n": "https://github.com/piperhex/remoteai-i18n/releases/download/i18n-v0.1.149/remoteai-i18n-0.1.149.tgz",
   "workbookEditor": {
@@ -929,8 +929,8 @@
     "shared/theme/themeModeTabs.css": "27a1092026d135a503eb24352c0166a2180b5b08d368bb58c16c393fb800e12a",
     "shared/remote-chat/utf8.ts": "09b972bcd3da91c6a21bd4ed4cae46cfe05830c319cfc1622808769e29af8328",
     "shared/remote-chat/sendQueue.ts": "51cfd4d770712e8483c222d53311387ebb98352b6f65cdabba61a677354fecec",
-    "shared/remote-chat/linkOptions.ts": "90704388f7bddd52856fc0bda54b156416dbff83114619ce5a930562b28bb0ac",
-    "shared/remote-chat/hotLink.ts": "06deceaaebc66185d9481dd07c68d22cfe637675f83da11e398826819e25cc89",
+    "shared/remote-chat/linkOptions.ts": "62fd116001feffbcd5e9958ce1190162ebbce26f5631c1c6f1660c4fe1539f10",
+    "shared/remote-chat/hotLink.ts": "8f9de8709f4bcb9fb49206d7ccc32089488081d9e92597193628a5b290074838",
     "apps/desktop/e2e/demo-gui-tools.ts": "71e114cb7de0aab9e7c7467e817adb752ab55ec88ef33646f8f4cb330d9f0e2b",
     "apps/desktop/src/pages/codexGui/sidebarBridge.ts": "4d6284a9b673827920e8e7278fe468ebfcbff7a4c70d6a60aa876d096c33431e",
     "shared/remote-chat/historyNotification.ts": "7fd39c3247487833c8b714a128a575ba59c9c36505513f73994b941ca9290141",
@@ -1427,7 +1427,7 @@
     "shared/lounge/directPermission.ts": "e334bcd1a0df5c1a0938929c712593e957070c3cadc3f3c42d7b4edc36eb56d3",
     "shared/lounge/avatarCache.ts": "1fc751ff3cdfef5d412cc04b6540ad1016047094d81e298717cb97e3a6b4503c",
     "shared/lounge/syncArchive.ts": "2bf56b0fd07922dc1a38af144b5a8b32b44acd38363125e5281186f3920e0cc8",
-    "shared/lounge/attachmentConnection.ts": "4d33bff09ab1cee2e9a700dcdc598d815fd7b89f3124966cdb1a58403ce8a558",
+    "shared/lounge/attachmentConnection.ts": "ee3308879278786521dd3d9c609c50a9e48acd544c47f3a96aeae2fc61b780cf",
     "shared/lounge/syncExchange.ts": "9bb6f3c72d6c199623d56648526f02741b2733b4c0c089fcdd4ad8026f576c1a",
     "shared/lounge/syncAccess.ts": "3bffe2eab141dba67b39624ba7e63434a97291b180a9e727b112d3b095164f95",
     "shared/project-browser/useProjectTree.ts": "97fcd6af0dc613aad00269285202c6eec3f6ddfb2324f23de8ece196f01f95c1",
@@ -2747,6 +2747,7 @@
     "shared/file-preview/readPreviewBlob.ts": "c0d4b6018aec8d103579bba1dd69ca845605babe9286de7f924e21f7c4e6a60d",
     "shared/file-preview/workbookPreview.css": "eeac042867e4796afffb77623684c78497987d92fdc84a0b7310e289ec96e850",
     "shared/lounge/imageTransfer.ts": "096cb6feb32854a00854cac993c5d6ca8d64300417bbd7a16d08ca9780db6a58",
-    "shared/lounge/useLoungeImageTransfer.ts": "49e59db892996aaf32cf52bc5ef448232509351a84cd2917fc2290c691364722"
+    "shared/lounge/useLoungeImageTransfer.ts": "49e59db892996aaf32cf52bc5ef448232509351a84cd2917fc2290c691364722",
+    "shared/remote-chat/linkHealth.ts": "647b5d0187fea6076cfac7edfef5105b8fdf4d6bab9ad4d47461afc17ff29780"
   }
 }
