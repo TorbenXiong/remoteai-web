@@ -88,14 +88,14 @@ test('shows only task issues and connection health over relay', async ({ page, r
 test('shows only task issues and connection health over direct', async ({ page, request }, info) => {
   await reliabilityJourney(page, request, info);
 });
-test('connects independently over WebRTC without advertising native TCP', async ({ page }) => {
+test('connects independently over WebRTC without the retired TCP handshake field', async ({ page }) => {
   const capabilities: boolean[] = [];
   page.on('websocket', socket => {
     if (!socket.url().endsWith('/device-chat')) return;
     socket.on('framesent', ({ payload }) => {
       if (typeof payload !== 'string') return;
-      const frame = JSON.parse(payload) as { type?: string; tcpPunch?: boolean };
-      if (frame.type === 'authenticate') capabilities.push(frame.tcpPunch === true);
+      const frame = JSON.parse(payload) as { type?: string };
+      if (frame.type === 'authenticate') capabilities.push('tcpPunch' in frame);
     });
   });
   await page.reload();

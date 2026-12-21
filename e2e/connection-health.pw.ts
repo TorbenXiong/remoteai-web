@@ -41,7 +41,8 @@ for (const dark of [false, true]) for (const font of [14, 20]) {
     await capture('empty');
     await page.evaluate(() => (window as Window & { addHistory(): void }).addHistory());
     await expect(log.locator('li').first()).toContainText('已切换到此线路');
-    await expect(log).toContainText('第 4 次连接此地址失败');
+    await expect(log).toContainText('正在测试地址是否可达');
+    await expect(log).toContainText('此地址连接失败');
     await expect(log).toContainText('[2001:db8:1234:5678:abcd:ef01:2345:6789]:65535 · TCP');
     await expect(log).not.toContainText('private');
     expect(await log.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);

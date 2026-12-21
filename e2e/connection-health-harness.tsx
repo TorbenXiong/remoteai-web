@@ -21,9 +21,10 @@ function addHistory() {
   attempts.openRelay('wss://example.test:9443/device-chat?token=private');
   attempts.beginDirect();
   attempts.mode('relay');
-  for (let attempt = 1; attempt <= 4; attempt++) {
-    attempts.addressAttempt({ kind: 'dial', address, attempt });
-    attempts.addressAttempt({ kind: 'dialFailed', address, attempt });
+  for (let offset = 0; offset < 4; offset++) {
+    const endpoints = { remote: { ...address, port: address.port - offset } };
+    attempts.addressAttempt({ kind: 'checking', endpoints });
+    attempts.addressAttempt({ kind: 'unreachable', endpoints });
   }
   attempts.mode('direct', { local: { host: '192.168.1.4', port: 45678, protocol: 'udp' },
     remote: { ...address, protocol: 'udp' } });
