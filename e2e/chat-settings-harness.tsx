@@ -5,6 +5,7 @@ import { ApplicationTypography } from '../../../shared/appearance/ApplicationTyp
 import { GuiChatSettingsButton } from '../../../shared/conversation/GuiChatSettingsButton';
 import { ChatTurnSummary } from '../../../shared/remote-chat/views/ChatTurnSummary';
 import { imageSettingsFixture } from '../../../shared/remote-chat/testing/imageSettingsFixture';
+import { p2pFixture } from '../../../shared/remote-chat/testing/p2pFixture';
 import { createGuiSettingsClient } from '../../../shared/remote-chat/guiSettings';
 import { ChatSettings } from '../../../shared/remote-chat/views/ChatSettings';
 import { ChatListButton } from '../../../shared/remote-chat/views/ChatListButton';
@@ -23,7 +24,8 @@ initializeTheme();
 setInterfaceLanguage(params.get('language') ?? 'zh');
 const imageCount = Number(params.get('images'));
 const images = imageSettingsFixture(imageCount, !imageCount);
-const client = { ...createGuiSettingsClient(async () => { throw new Error('Unexpected operation'); }), images };
+const pc = p2pFixture(true, Number(params.get('p2p') ?? 3));
+const client = { ...createGuiSettingsClient(<T,>(body: object) => pc.request<T>(body)), images };
 const fixture = {
   ...settingsCardFixture,
   models: params.has('textOnly') ? settingsCardFixture.models.map(model =>
@@ -58,6 +60,6 @@ function Harness() {
   </main></ChatUsageContext.Provider>;
 }
 
-createRoot(document.getElementById('root')!).render(params.has('images')
+createRoot(document.getElementById('root')!).render(params.has('images') || params.has('p2p')
   ? <WebLocaleProvider><ApplicationTypography><Harness /></ApplicationTypography></WebLocaleProvider>
   : <Harness />);

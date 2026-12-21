@@ -27,7 +27,7 @@ export default defineConfig({
     '**/preview-downloads.pw.ts', '**/chat-steering.pw.ts', '**/tablet-layout.pw.ts', '**/chat-accounts.pw.ts',
     '**/tool-details.pw.ts', '**/virtual-command-output.pw.ts',
     '**/chat-sidebar-resize.pw.ts', '**/chat-setting-segments.pw.ts', '**/chat-image-accounts.pw.ts',
-    '**/chat-browser-retention.pw.ts'],
+    '**/chat-browser-retention.pw.ts', '**/chat-p2p.pw.ts'],
   workers: 1, timeout: 150_000,
   outputDir: '../../../.codex-tmp/h5-chat-playwright',
   reporter: [['list'], ['html', { outputFolder: '../../../.codex-tmp/h5-chat-report', open: 'never' }]],
