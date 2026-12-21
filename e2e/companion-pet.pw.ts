@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import path from 'node:path';
+import { longPress } from '../../desktop/e2e/project-browser-touch';
 import { computers, provideComputers } from './chat-device-fixture';
 import { connect, fixtureUrl, login, navigate, operationCount, screenshot, state } from './chat-helpers';
 import { PET_USAGE_READ, PET_USAGE_REFRESH } from '../../../shared/companionPet/usage';
@@ -74,6 +75,87 @@ test('pet menu and keyboard shortcut share the desktop web visibility setting', 
   await settings.getByRole('button', { name: /清\s*除/ }).click();
   await page.keyboard.press('Control+Alt+KeyP');
   await expect(enabled).not.toBeChecked();
+});
+
+test('desktop pet remembers reminders and shows the custom message after one minute', async ({ page, request }, info) => {
+  test.skip(info.project.name !== 'desktop');
+  test.slow();
+  page.setDefaultNavigationTimeout(150_000);
+  await request.post(fixtureUrl + '/test/reset');
+  await login(page);
+  const settings = await petSettings(page);
+  await settings.getByRole('switch', { name: '显示宠物' }).click();
+  const enabled = settings.getByRole('switch', { name: '时间提醒' });
+  const interval = settings.getByRole('spinbutton', { name: '间隔分钟' });
+  const message = settings.getByRole('textbox', { name: '消息内容' });
+  const text = '起来站一站，喝口水吧！';
+  await expect(enabled).not.toBeChecked();
+  await enabled.click();
+  await expect(interval).toHaveValue('45');
+  await message.fill(text);
+  await interval.fill('60');
+  await page.keyboard.press('Escape');
+  await expect(settings).toBeHidden();
+  await page.reload();
+  await petSettings(page);
+  await expect(enabled).toBeChecked();
+  await expect(interval).toHaveValue('60');
+  await expect(message).toHaveValue(text);
+  await loadedBuiltinSprite(page);
+  await screenshot(page, info, 'web-desktop-pet-reminder-settings');
+
+  const started = Date.now();
+  await interval.fill('1');
+  await interval.press('Tab');
+  await expect(interval).toHaveValue('1');
+  await page.keyboard.press('Escape');
+  await expect(settings).toBeHidden();
+  await navigate(page, '聊天');
+  const reminder = page.locator('.companion-pet-reminder');
+  const bell = page.locator('button.companion-pet-reminder-bell');
+  await expect(reminder).toBeVisible({ timeout: 75_000 });
+  expect(Date.now() - started).toBeGreaterThanOrEqual(59_000);
+  await expect(bell).toBeHidden();
+  await expect(reminder).toContainText(text);
+  await expect(reminder).toBeInViewport({ ratio: 1 });
+  await screenshot(page, info, 'web-desktop-pet-reminder-due');
+  await expect(bell).toBeVisible({ timeout: 35_000 });
+  expect(Date.now() - started).toBeGreaterThanOrEqual(89_000);
+  await expect(reminder).toBeHidden();
+  await expect(bell).toBeInViewport({ ratio: 1 });
+  await screenshot(page, info, 'web-desktop-pet-reminder-bell');
+  await bell.hover();
+  await expect(reminder).toBeVisible();
+  await expect(reminder).toContainText(text);
+  await screenshot(page, info, 'web-desktop-pet-reminder-hover');
+  await page.mouse.move(2, 2);
+  await expect(reminder).toBeHidden();
+  await expect(bell).toBeVisible();
+  await bell.click();
+  await expect(bell).toBeHidden();
+  await expect(reminder).toBeHidden();
+
+  await expect(reminder).toBeVisible({ timeout: 45_000 });
+  await expect(reminder).toContainText(text);
+  await reminder.getByRole('button', { name: '关闭' }).click();
+  await expect(reminder).toBeHidden();
+  await expect(bell).toBeHidden();
+
+  const trigger = page.locator(dock);
+  const menuToggle = page.getByRole('menuitemcheckbox', { name: '时间提醒' });
+  await trigger.click({ button: 'right' });
+  await expect(menuToggle).toBeChecked();
+  await screenshot(page, info, 'web-desktop-pet-reminder-menu');
+  await page.keyboard.press('Escape');
+  await expect(menuToggle).toBeHidden();
+  await longPress(page, trigger, '宠物');
+  await expect(menuToggle).toBeChecked();
+  await screenshot(page, info, 'web-desktop-pet-reminder-touch-menu');
+  await menuToggle.click();
+  await expect(menuToggle).toBeHidden();
+  await petSettings(page);
+  await expect(enabled).not.toBeChecked();
+  await expect(settings.getByRole('switch', { name: '显示宠物' })).toBeChecked();
 });
 
 async function verifyCompanionVisibility(page: Page) {
