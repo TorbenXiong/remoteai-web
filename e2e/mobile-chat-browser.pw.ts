@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 
 async function setPreviewAppearance(page: Page, enlarged: boolean) {
   await page.setViewportSize({ width: enlarged ? 360 : 390, height: 844 });
@@ -10,6 +11,8 @@ async function setPreviewAppearance(page: Page, enlarged: boolean) {
 
 for (const enlarged of [false, true]) test(`phone opens a cited workbook ${enlarged}`, async ({ page }, info) => {
   await setPreviewAppearance(page, enlarged);
+  const workbook = readFileSync(new URL('../../desktop/e2e/fixtures/regional-sales.xlsx', import.meta.url));
+  await page.route('**/workbook-fixture.xlsx', route => route.fulfill({ body: workbook }));
   const name = '月度绩效系数打分表（2025版） -12月.xlsx';
   const path = `D:/项目资料/周报/1.绩效/${name}`;
   const reply = '已生成 **2026 年 12 月绩效表**，并填写了 2027 年 1 月工作计划。\n\n'
@@ -28,10 +31,77 @@ for (const enlarged of [false, true]) test(`phone opens a cited workbook ${enlar
   expect(await markdown.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-reply.png`), caret: 'initial' });
   await file.tap();
-  const card = page.locator('.resource-download-card');
-  await expect(card).toContainText(name);
-  await expect(card.getByRole('button', { name: '下载', exact: true })).toBeEnabled();
-  await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-actions.png`), caret: 'initial' });
+  const capture = (state: string) => page.screenshot({
+    path: info.outputPath(`phone-${mode}-citation-${state}.png`), caret: 'initial', animations: 'disabled',
+  });
+  const preview = page.frameLocator('.workbook-preview iframe');
+  await expect(preview.locator('.title.preview')).toContainText(name, { timeout: 20000 });
+  await expect(preview.locator('.xst-tab')).toHaveText(['区域销售', '季度汇总']);
+  await expect(preview.locator('xlsx-editor')).toHaveJSProperty('readOnly', true);
+  await capture('preview');
+  await preview.locator('.xst-tab').last().tap();
+  await expect(preview.locator('.xst-active')).toHaveText('季度汇总');
+  await capture('summary');
+  await page.locator('nav').getByRole('button', { name: '表格', exact: true }).tap();
+  const recent = page.getByRole('treeitem', { name });
+  const folder = page.getByRole('treeitem', { name: '最近打开' });
+  await expect(recent).toBeVisible();
+  await capture('recent');
+  const row = recent.locator('.notes-row');
+  const bounds = (await row.boundingBox())!;
+  const touch = { pointerType: 'touch', pointerId: 1, button: 0, isPrimary: true,
+    clientX: bounds.x + 12, clientY: bounds.y + 12 };
+  await row.dispatchEvent('pointerdown', touch);
+  const remove = page.getByRole('menuitem', { name: '从最近打开中移除' });
+  await remove.click({ trial: true });
+  await row.dispatchEvent('pointerup', touch);
+  await capture('recent-long-press');
+  await page.keyboard.press('Escape');
+  await expect(remove).toBeHidden();
+  await recent.locator('.notes-row').tap();
+  const editor = page.frameLocator('.workbook-page iframe');
+  await expect(editor.locator('.xst-tab')).toHaveText(['区域销售', '季度汇总'], { timeout: 15000 });
+  await capture('reopened');
+  await editor.getByRole('button', { name: '返回工作簿列表' }).tap();
+  await folder.getByRole('button', { name: '清空最近打开' }).tap();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('原文件会保留');
+  const clear = dialog.getByRole('button', { name: '清空最近打开' });
+  await clear.click({ trial: true });
+  await expect(dialog).not.toHaveClass(/ant-zoom-(appear|enter)/);
+  await expect(dialog).toHaveCSS('opacity', '1');
+  await expect(dialog).toHaveCSS('transform', 'none');
+  await expect(dialog).toBeInViewport({ ratio: 1 });
+  await expect(clear).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await page.screenshot({ path: info.outputPath(`phone-${mode}-citation-confirm.png`), caret: 'initial' });
+  await dialog.getByRole('button', { name: '取消' }).tap();
+  await expect(recent).toBeVisible();
+  await folder.getByRole('button', { name: '清空最近打开' }).tap();
+  await clear.tap();
+  await expect(folder).toHaveCount(0);
+  await expect(dialog).toBeHidden();
+  await capture('cleared');
+  await page.locator('nav').getByRole('button', { name: '聊天', exact: true }).tap();
+  await file.tap();
+  const selected = page.locator('.browser-tab-selected').frameLocator('.workbook-preview iframe');
+  await expect(selected.locator('.xst-active')).toHaveText('区域销售', { timeout: 20000 });
+  await page.locator('nav').getByRole('button', { name: '表格', exact: true }).tap();
+  await recent.locator('.notes-row').tap();
+  await editor.getByRole('button', { name: '保存为可编辑副本' }).tap();
+  await expect(editor.locator('xlsx-editor')).toHaveJSProperty('readOnly', false);
+  await expect(editor.locator('.xve-ribbon')).toBeVisible();
+  await capture('copy');
+  await editor.getByRole('button', { name: '返回工作簿列表' }).tap();
+  const copy = page.getByRole('treeitem', { name: name.replace('.xlsx', '（副本）') });
+  await expect(copy).toBeVisible();
+  await recent.getByRole('button', { name: '从最近打开中移除' }).tap();
+  await expect(folder).toHaveCount(0);
+  await expect(copy).toBeVisible();
+  await capture('copy-list');
+  await copy.locator('.notes-row').tap();
+  await expect(editor.locator('.xst-tab')).toHaveText(['区域销售', '季度汇总']);
+  await expect(editor.locator('xlsx-editor')).toHaveJSProperty('readOnly', false);
+  await editor.getByRole('button', { name: '返回工作簿列表' }).tap();
   await page.locator('nav').getByRole('button', { name: '聊天', exact: true }).tap();
   await page.getByRole('button', { name: '填写说明.md', exact: true }).tap();
   await expect(page.locator('.browser-tab-selected').getByRole('heading', { name: '填写说明' })).toBeVisible();

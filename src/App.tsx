@@ -43,6 +43,7 @@ import { useWebLounge } from './lounge/useWebLounge';
 import { BoardsPage } from '../../../shared/boards/BoardsPage';
 import { NotesPage } from '../../../shared/notes/NotesPage';
 import { WorkbooksPage } from '../../../shared/workbooks/WorkbooksPage';
+import { RecentWorkbooksContext } from '../../../shared/workbooks/useWorkbookPreview';
 import { useWebLibraries } from './discovery/useWebLibraries';
 import { useWebMap } from './discovery/useWebMap';
 import { browserDocument } from '@remoteai/mind-elixir/browser.js';
@@ -501,6 +502,7 @@ function AppShell() {
   ] as const;
   return <ExtensionMarketContext.Provider value={session?.baseUrl}><BookmarkProvider scope={session ? JSON.stringify([session.baseUrl, session.email]) : 'guest'}
     channel={session ? lounge.controller.bookmarks : undefined}>
+    <RecentWorkbooksContext.Provider value={workbooks.recents}>
     <BrowserNavigationProvider downloadOwner={downloadScope} onOpen={() => dispatch(pageChanged('browser'))}>
     <DownloadedFileProvider owner={downloadScope ?? ''}><div className={shellClass}>
     {downloadScope && <InstallerReadyPrompt owner={downloadScope} />}
@@ -633,7 +635,8 @@ function AppShell() {
         </button>)}
       </div><SafeArea position="bottom" />
     </div>
-  </div></DownloadedFileProvider></BrowserNavigationProvider></BookmarkProvider></ExtensionMarketContext.Provider>;
+  </div></DownloadedFileProvider></BrowserNavigationProvider></RecentWorkbooksContext.Provider>
+  </BookmarkProvider></ExtensionMarketContext.Provider>;
 }
 
 export default function App() {

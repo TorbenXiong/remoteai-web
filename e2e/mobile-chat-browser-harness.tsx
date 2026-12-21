@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { fromByteArray } from 'base64-js';
+import { localBrowserWorkbooks } from '../../../shared/workbooks/useBrowserWorkbooks';
+import { WorkbooksPage } from '../../../shared/workbooks/WorkbooksPage';
+import { RecentWorkbooksContext } from '../../../shared/workbooks/useWorkbookPreview';
+import type { FileRead } from '../../../shared/remote-chat/fileDownload';
+import { workbookMime } from '../../../shared/workbooks/format';
 import { ApplicationTypography } from '../../../shared/appearance/ApplicationTypography';
 import { BrowserNavigationProvider } from '../../../shared/browser/BrowserNavigationProvider';
 import { BrowserPage } from '../../../shared/browser/BrowserPage';
@@ -30,12 +36,20 @@ const files: Record<string, string> = {
     ...Array.from({ length: 180 }, (_, i) => `  { id: ${i + 1}, path: "src/components/Document${i + 1}.tsx" },`),
     '];'].join('\n'),
 };
+const transfers = new Map<string, Uint8Array>();
 const context = { threadId: 'fixture', ready: true,
   load: async (_thread: string, path: string) => ({
     path: path.endsWith('图文.md') ? 'C:/fixture/报告/备注/图文.md' : path, text: files[path],
   }),
-  client: { open: async () => { throw new Error('Unavailable fixture file'); },
-    read: async () => { throw new Error('Unavailable fixture file'); }, close: async () => {} },
+  client: { open: async (_thread: string, path: string) => {
+    if (!path.endsWith('.xlsx')) throw new Error('Unavailable fixture file');
+    const id = crypto.randomUUID();
+    const bytes = new Uint8Array(await (await fetch('/workbook-fixture.xlsx')).arrayBuffer());
+    transfers.set(id, bytes);
+    return { id, name: path.split('/').at(-1)!, mimeType: workbookMime, size: bytes.byteLength };
+  }, read: async ({ id, offset, length }: FileRead) => ({ offset,
+    data: fromByteArray(transfers.get(id)!.subarray(offset, offset + length)) }),
+  close: async (_thread: string, id: string) => { transfers.delete(id); } },
 };
 const reply = new URLSearchParams(location.search).get('reply');
 const thread: Thread | null = reply ? { id: 'fixture', cwd: '', preview: '', updatedAt: 1,
@@ -57,10 +71,13 @@ const images = { threadId: 'fixture', ready: true, load: async (_thread: string,
 bindBrowserDownloads(context.client);
 function Fixture() {
   const [browser, setBrowser] = useState(false);
+  const [discover, setDiscover] = useState(false);
+  const [library] = useState(() => localBrowserWorkbooks('phone', 'phone'));
   return <ApplicationTypography><WebLocaleProvider><BookmarkProvider scope="chat-browser-fixture">
+    <RecentWorkbooksContext.Provider value={library.recents}>
     <BrowserNavigationProvider onOpen={() => setBrowser(true)}>
       <div style={{ height: '100dvh', display: 'flex', flexDirection: 'column' }}>
-        <main className="chat-page" hidden={browser} style={{ flex: 1, minHeight: 0 }}>
+        <main className="chat-page" hidden={browser || discover} style={{ flex: 1, minHeight: 0 }}>
           <ChatFileContext.Provider value={context}><ChatImageContext.Provider value={images}>
             <ChatDetailsWorkspace selected="fixture" active={!browser} enabled={false}>
               {thread ? <div className="chat-conversation">
@@ -74,12 +91,16 @@ function Fixture() {
             </ChatDetailsWorkspace>
           </ChatImageContext.Provider></ChatFileContext.Provider>
         </main>
-        <BrowserPage language="zh" active={browser} onClose={() => setBrowser(false)} />
+        <BrowserPage language="zh" active={browser && !discover} onClose={() => setBrowser(false)} />
+        {discover && <WorkbooksPage library={library} mobile onBack={() => setDiscover(false)} />}
         <nav style={{ display: 'flex', justifyContent: 'space-around', padding: 12 }}>
-          <button onClick={() => setBrowser(false)}>聊天</button><button onClick={() => setBrowser(true)}>浏览器</button>
+          <button onClick={() => { setDiscover(false); setBrowser(false); }}>聊天</button>
+          {thread && <button onClick={() => setDiscover(true)}>表格</button>}
+          <button onClick={() => { setDiscover(false); setBrowser(true); }}>浏览器</button>
         </nav>
       </div>
     </BrowserNavigationProvider>
+    </RecentWorkbooksContext.Provider>
   </BookmarkProvider></WebLocaleProvider></ApplicationTypography>;
 }
 createRoot(document.getElementById('root')!).render(<Fixture />);
