@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/piperhex/remoteai",
-  "revision": "4b0403c7da14980c59304cbb02576c48ec06a210",
+  "revision": "cb33f2399b6be1f960216de1e547b096b84042cb",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "c0b7c612edbc2c164f0d60938545b11e6a993060"
+    "revision": "4a9aa5adb2a5e5eb1471ad43f08b7bacd848d53e"
   },
   "retainedDesktopSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -2042,7 +2042,7 @@
     "shared/chat/DownloadedFileContext.tsx": "3bd3cab8a0cbebb578bf3f88d11d8d7a7af4a64cedd1db3841695aa66ac1a157",
     "shared/downloads/previewCompletedDownload.ts": "70ff3bf69592febff9829fcbf81b9240de89f640d1c901c1c6c0455d103200fd",
     "shared/remote-desktop/useScreenPowerStatus.ts": "f8d47478ccb479c80fb358a511e1265a73f112255cf6bc8ba1eb3cb778cd8462",
-    "shared/remote-chat/client/residentHistory.ts": "1f5d0b525ec26e15de931d73293f8cb257dcaa8a699f95573f716a0609d2dfe1",
+    "shared/remote-chat/client/residentHistory.ts": "ef56cd50a6a49b8551ae5bf38020a69a24c6fbb627c8be64dacb216a9a0b2110",
     "shared/chat/useDeferredDetails.ts": "2b9e440e190dcfa0ea847d849c96f177641152923c0b09899e46817796b189e5",
     "shared/chat/historyBudget.ts": "09aee770b3cca870f710b127694517b69f893046c0f3b2177fcb3985acbe6c65",
     "shared/browser/useMobileBrowserRenderers.ts": "fca1b769e5811c611f6216fd33228c95e71104358b0cafbe7a6295b186fb4efe",
@@ -2757,6 +2757,6 @@
     "shared/cli/useCliVersions.ts": "ebdbc8ede59dbbed65e89171ac4ed9aabcd28cfee54b702d08f3035ed43a828e",
     "shared/conversation/CliVersionControls.module.less": "1b2909a73ed50f50f55ed9fc0486afc9712f655c57f1953f6072b80e5088dc67",
     "shared/remote-chat/views/chatGuiUpdate.less": "70b89bb618483ca6a14c60a3479eae5a39946573f9527fd4aa0f0fe07bca55b8",
-    "shared/remote-chat/client/readingWindow.ts": "d387b6e9592eb0ca37117d59eb6f5370c86ef6f2497ebfc3367f7355fd5cab0a"
+    "shared/remote-chat/client/readingWindow.ts": "6c22801a04a08759db4adda39cdff05ab77f8ef1eee5a0bbc45fb6f95cd8f2b8"
   }
 }
