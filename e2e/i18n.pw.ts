@@ -1,10 +1,13 @@
 import { openLanguageSettings, languageControl, languageOption, expectSelectedLanguage } from './language-settings';
 import { expect, test, type Page } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
 import { navigate } from './chat-helpers';
 import type { MessageKey } from '@remoteai/i18n';
 import { clientMessages, testText } from '../../../scripts/i18n-fixture.mjs';
 
 const LANGUAGE_KEY = 'codex-switch.web.language.v1';
+const browserClient = '/web/@fs/'
+  + fileURLToPath(new URL('../../../shared/localization/browserClient.ts', import.meta.url)).replaceAll('\\', '/');
 
 async function signIn(page: Page) {
   await page.goto('./');
@@ -45,7 +48,8 @@ test('Chinese default, immediate English switch, persistence and switching back'
   await navigate(page, 'Devices');
   await expect(page.getByRole('heading', { name: 'Devices', exact: true })).toBeVisible();
   await page.getByRole('button', { name: /More actions for/ }).last().click();
-  await page.getByRole('menuitem', { name: 'Remove device', exact: true }).click();
+  const actionRole = info.project.use.isMobile ? 'button' : 'menuitem';
+  await page.getByRole(actionRole, { name: 'Remove device', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   await navigate(page, '2FA');
@@ -96,16 +100,15 @@ test('translations keep placeholders intact and leave unknown content unchanged'
     expect(placeholders(translated), source).toEqual(placeholders(chinese[source]));
   }
   await page.goto('./');
-  const rendered = await page.evaluate(async () => {
-    const module = '/web/src/i18n/index.ts';
-    const { displayText, setLanguage, t }: typeof import('../../../shared/localization/browserClient') = await import(module);
+  const rendered = await page.evaluate(async url => {
+    const { displayText, setLanguage, t }: typeof import('../../../shared/localization/browserClient') = await import(url);
     setLanguage('en');
     const message = t('client.app.willReappearWhenItSignsInToTheDesktopApp', { value1: '我的电脑 {value1}' });
     const title = displayText('A user-supplied title');
     const property = displayText('toString');
     setLanguage('zh');
     return { message, title, property, language: t('client.settings.language') };
-  });
+  }, browserClient);
   expect(rendered.message).toContain('我的电脑 {value1}');
   expect(rendered.title).toBe('A user-supplied title');
   expect(rendered.property).toBe('toString');
