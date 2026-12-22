@@ -1,5 +1,13 @@
-import { expect, type Page, type APIRequestContext, type TestInfo } from '@playwright/test';
+import { expect, type Locator, type Page, type APIRequestContext, type TestInfo } from '@playwright/test';
 import { connect, send, settled, screenshot, fixtureUrl } from './chat-helpers';
+
+async function checkTransport(panel: Locator, relay: boolean) {
+  const transport = panel.locator('.connection-health-direct h3 .connection-health-transport');
+  if (relay) return expect(transport).toHaveCount(0);
+  await expect(transport).toHaveText('WebRTC');
+  await transport.evaluate(node => node.scrollIntoView({ block: 'center' }));
+  await expect(transport).toBeInViewport({ ratio: 1 });
+}
 
 export async function reliabilityJourney(page: Page, request: APIRequestContext, info: TestInfo) {
   await connect(page);
@@ -24,6 +32,7 @@ export async function reliabilityJourney(page: Page, request: APIRequestContext,
   await expect(panel.getByText('连接正常，可以发送任务', { exact: true })).toBeVisible();
   await expect(panel.getByText('本机公网 IP 和端口', { exact: true })).toBeVisible();
   await expect(panel.getByText('电脑公网 IP 和端口', { exact: true })).toBeVisible();
+  await checkTransport(panel, relay);
   await screenshot(page, info, 'connection-health', 'initial');
   await checkAttempts(page, info, relay);
   await send(page, 'approval accept');
@@ -54,6 +63,7 @@ async function checkRecovery(page: Page, info: TestInfo) {
   await page.locator('.chat-connection-status').click();
   await expect(page.getByRole('listitem', { name: '连接线路 · 待确认', exact: true })).toBeVisible();
   await expect(page.locator('.connection-health-summary')).not.toHaveClass(/health-ok/);
+  await expect(page.locator('.connection-health-transport')).toHaveCount(0);
   const entry = page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' });
   await entry.click({ trial: true });
   await screenshot(page, info, 'connection-recovery', 'initial');

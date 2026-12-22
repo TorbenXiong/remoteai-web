@@ -1,5 +1,8 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
+import type { connectionHealthFixture } from './connection-health-harness';
+
+declare global { interface Window { connectionHealthFixture: typeof connectionHealthFixture } }
 
 test.use({ launchOptions: testBrowserLaunchOptions({ args: ['--blink-settings=caretBrowsingEnabled=true'] }) });
 
@@ -42,7 +45,7 @@ for (const dark of [false, true]) for (const font of [14, 20]) {
     await expect(log).toContainText('暂无连接尝试记录');
     expect(await log.evaluate(node => node.scrollHeight <= node.clientHeight)).toBe(true);
     await capture('empty');
-    await page.evaluate(() => (window as Window & { addHistory(): void }).addHistory());
+    await page.evaluate(() => window.connectionHealthFixture.addHistory());
     await expect(log.locator('li').first()).toContainText('已切换到此线路');
     const badges = log.locator('.connection-attempt-path');
     await expect(badges.first()).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
@@ -76,6 +79,33 @@ for (const dark of [false, true]) for (const font of [14, 20]) {
     await capture('p2p');
     await page.getByRole('button', { name: '返回上一层' }).click();
     await expect(entry).toBeFocused();
+    await expect(page.locator('.connection-health-transport')).toHaveText('EasyTier');
+  });
+
+  test(`current P2P transport follows the selected path in ${theme} at ${font}`, async ({ page }, info) => {
+    const mobile = info.project.name === 'mobile';
+    if (mobile) await page.setViewportSize({ width: 393, height: 873 });
+    else if (font > 14) await page.setViewportSize({ width: 920, height: 740 });
+    await page.goto(`e2e/connection-health-harness.html?direct&font=${font}${dark ? '&dark' : ''}`);
+    const direct = page.getByRole('region', { name: '当前 P2P 连接' });
+    const badge = direct.locator('h3 .connection-health-transport');
+    await expect(direct).toBeVisible();
+    await expect(badge).toHaveCount(0);
+    for (const [transport, name] of [['rtc', 'WebRTC'], ['mesh', 'EasyTier']] as const) {
+      await page.evaluate(value => window.connectionHealthFixture.selectTransport(value), transport);
+      await expect(badge).toHaveText(name);
+      await expect(badge).toHaveCSS('caret-color', 'rgba(0, 0, 0, 0)');
+      await direct.evaluate(node => node.scrollIntoView({ block: 'center' }));
+      await expect(badge).toBeInViewport({ ratio: 1 });
+      expect(await badge.evaluate(node => {
+        const heading = node.parentElement!;
+        return node.scrollWidth <= node.clientWidth && heading.scrollWidth <= heading.clientWidth
+          && node.getBoundingClientRect().left > heading.getBoundingClientRect().left;
+      })).toBe(true);
+      await page.screenshot({ path: info.outputPath(name + '.png'), animations: 'disabled', caret: 'initial' });
+    }
+    await page.getByRole('button', { name: '关闭', exact: true }).click();
+    await expect(page.locator('.connection-health-transport')).toHaveCount(0);
   });
 }
 
@@ -84,9 +114,8 @@ test('translates existing attempt messages on language switch while offline', as
   await page.getByRole('button', { name: 'Relay 和 P2P 尝试日志' }).click();
   await context.setOffline(true);
   await page.evaluate(() => {
-    const fixture = window as Window & { addHistory(): void; setLanguage(value: string): void };
-    fixture.addHistory();
-    fixture.setLanguage('en');
+    window.connectionHealthFixture.addHistory();
+    window.connectionHealthFixture.setLanguage('en');
   });
   const log = page.getByRole('region', { name: 'Connection attempts' });
   await expect(log).toContainText('Connecting to the relay server');
@@ -130,11 +159,24 @@ test('shows the selected P2P endpoints separately and hides them on relay', asyn
   await expect(page.locator('.connection-health-public')).toContainText('203.0.113.8:42123 · UDP');
 });
 
-test('does not replace unavailable P2P addresses with discovered public candidates', async ({ page }) => {
-  await page.goto('e2e/connection-health-harness.html?direct=1&unknown=1');
+test('keeps the selected transport visible without addresses across languages', async ({ page }, info) => {
+  if (info.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('e2e/connection-health-harness.html?direct&unknown&font=24');
   const direct = page.getByRole('region', { name: '当前 P2P 连接' });
   await expect(direct.getByText('暂无法获取', { exact: true })).toHaveCount(2);
   await expect(direct).not.toContainText('203.0.113.8');
+  await page.evaluate(() => window.connectionHealthFixture.selectTransport('mesh'));
+  await page.context().setOffline(true);
+  const heading = page.locator('.connection-health-direct h3');
+  const badge = heading.locator('.connection-health-transport');
+  for (const locale of ['en', 'ja', 'ru', 'zh'] as const) {
+    await page.evaluate(value => window.connectionHealthFixture.setLanguage(value), locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', new RegExp('^' + locale));
+    await expect(badge).toHaveText('EasyTier');
+    expect(await heading.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+  }
+  await heading.evaluate(node => node.scrollIntoView({ block: 'center' }));
+  await page.screenshot({ path: info.outputPath('large-unknown.png'), animations: 'disabled', caret: 'initial' });
 });
 
 test('shows the peer-confirmed public mapping for the current P2P connection', async ({ page }, info) => {
