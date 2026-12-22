@@ -3,7 +3,7 @@
   "revision": "4b0403c7da14980c59304cbb02576c48ec06a210",
   "sharedSource": {
     "repository": "https://github.com/piperhex/remoteai-shared",
-    "revision": "e3d3f4fe5e857e6024dcf2da997094ef8cabfd37"
+    "revision": "c0b7c612edbc2c164f0d60938545b11e6a993060"
   },
   "retainedDesktopSources": {
     "repository": "https://github.com/piperhex/remoteai",
@@ -1399,7 +1399,7 @@
     "shared/project-browser/browserFullscreen.tsx": "4c0856e1fea97124fe97ea93b182b1508da24fd10015acf57974d37c7d69bc73",
     "shared/file-preview/usePreviewFile.ts": "cbf6c53e2723d808081151d9c08e876a94da332ee9eec020db2bb6f6f9dff805",
     "shared/file-preview/workspace/PreviewContent.tsx": "2173903dbc193b4ec3a2ae3293a8a2530a95d6663158276136cb3c76244cec6b",
-    "shared/file-preview/BrowserMarkdown.tsx": "569ee0c6f3b62ba569985d8c2dc90519687fe758d571b01e676ee7a4c70b47bb",
+    "shared/file-preview/BrowserMarkdown.tsx": "357bc45676424fb57f94d749fa19a86a2fde7d6016092fd021de62c4e947574e",
     "shared/file-preview/browserFilePreview.css": "836caefa39a6c4129121e09bf91b1c5f8d3e9510965e9cb3630cfd71ecfae024",
     "shared/conversation/MessageEditorImages.tsx": "5fff7452b421c9329a6c84ca4080e5f349b3b28e533ca260d4a61b24e5f60a85",
     "shared/conversation/useMessageEditDraft.ts": "07421f3cab5f77cfc2d03c922b5a3fcc69e6f423de10d1bcaf1349e479e82be5",
@@ -1705,7 +1705,7 @@
     "shared/project-browser/tabCommands.ts": "d6fa56cc9d12b9b9b84dbb8f28e84a581087095c2ce458c8a118ef8275afd831",
     "shared/project-browser/browserFullscreen.css": "e41346c11b03af67279f2fb993cc3d4ffa2758d6057e9e1baee7adbe0015c418",
     "shared/file-preview/workspace/PreviewCode.tsx": "dd39066f62c017f0f0fda2b53e47a5eb5df8c33071abf6837eadd5b18c373fe1",
-    "shared/file-preview/workspace/PreviewMarkdown.tsx": "c87f9b8415fba4cbf3b260ed67029ec81acbc9bcaff56a38fc6ea6afdc74b6a9",
+    "shared/file-preview/workspace/PreviewMarkdown.tsx": "7371c2991036f502df9078c06ffbb4fce63b9930f99f3ed78162a3580c841a04",
     "shared/file-preview/workspace/ResourceHtmlPreview.tsx": "2d388ceddf69a57fb725e035f24435de8ce4fb85e707709e1980f10c96c42a55",
     "shared/file-preview/PdfUrlPreview.tsx": "859d4c90cf78b5f947e061eb39622f5362ad5cfcc09392986317106ad43de584",
     "shared/file-preview/BrowserPreviewImage.tsx": "0046954d01444a2af15ab62116e537a0bbe99921523f04524ad30dab1bd04279",
