@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "3919899f34d2eade689abe87dbb9788b8b838ef0",
+  "revision": "76898aa3ed3d79c4cad742734391dfdd8c1a7111",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "e9bf1366cbdfed4089033c1bce96b6ead347c0fd"
+    "revision": "a5380a0e259dc81e331fedf18eae7d1e975761df"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -678,7 +678,7 @@
     "shared/downloads/countIcon.css": "d1e5a5b89f7647d0c15ee756e3bc5559d3cb484c6e37ea28bd4ac6eb4889d121",
     "shared/lounge/names.ts": "778bd95737e23505bf77424829c150d99fcdc0f7b8e806955fefe20d7af51482",
     "shared/lounge/types.ts": "33dd28fa09801a60b785da4546fa7245b17aaa8823441bc5d65670217e433280",
-    "shared/lounge/LoungeComposer.tsx": "ea6b1c9a4ac7d0402b9b7f7503c3012ca5b217b40d54e3f15ceb93829eae1956",
+    "shared/lounge/LoungeComposer.tsx": "0d7f036cc693fefed780158cddc796097c23ed4a484cdd1a05e04ed0f065652f",
     "shared/lounge/LoungeModeration.tsx": "203cf136f8de41f32bbe9dc66f52216ff9836cbad1f3b80dc11021ce211eca54",
     "shared/lounge/LoungeSender.tsx": "1eac0fc848075a0130f35bd66442e45cedd2c03b3a6c1ec7ad7c6d9c8619f937",
     "shared/lounge/LoungeAvatarSettings.tsx": "413f5c50cd646388c738170b23fd17aa6090631af118a086c0b8551f9aabb836",
@@ -690,7 +690,7 @@
     "shared/lounge/LoungeNewChat.tsx": "30b01ac7802976144fcf968172662c27108a0a07e8dfb9d0c479ef8fd2401732",
     "shared/lounge/LoungeBlockDialog.tsx": "4b63b05e500e2451f89ac1ed8fd954f5f03c24200c732316c952433994c5ebd4",
     "shared/lounge/contacts.ts": "0e714ae8250c1a2fe0869e445515e39985b55209e7a21ba71d13dfa4f918f61b",
-    "shared/lounge/lounge.css": "dcee42e8f0116362e5a6b5040b28d71fcbde228c1c3f1d13e04b2af5edf49fc4",
+    "shared/lounge/lounge.css": "3b8937cd7d46a9bbc362ee5fdc1557ea9e2ec59f08c00406a10ed43dee985520",
     "shared/lounge/people.css": "a9ed447b6eee847456c80b381beae7aab9cbd151e49482ea4ce8cb44448a54dd",
     "shared/lounge/MobileLoungePage.tsx": "65c12a4ccc68b4ab3193196a328debf6ca0499dfe41a4e29358265c4bf3f1801",
     "shared/lounge/archive.ts": "bef1a5a1cdfcc725d011aacb66b3cac33b2e9222fd7e051433daa3e178b05b34",
@@ -1218,7 +1218,7 @@
     "shared/lounge/images.ts": "181d1aedd310feaef4d98d562e627d3b96e955786092d8f92988a4ac03e2c255",
     "shared/lounge/LoungeEmojiPicker.tsx": "4a5d52a072194d5b785aba14f6f896960f1a2295c9941141cb7a810a99bbd944",
     "shared/lounge/LoungeReplyPreview.tsx": "67241287249bc76d93be9227733552acbc954efbc48c28ef70ae337c02fa63f9",
-    "shared/lounge/useComposerDraft.ts": "0727b3c3ab5c2a434360ed5f67e3d3028ba8752b2f8ab45124ec7ac224b38708",
+    "shared/lounge/useComposerDraft.ts": "71bb138e192da2592febfe70f83b3d1fceebe16d9f04d22517e6f03bfe605ffc",
     "shared/lounge/MobileLoungeSheet.tsx": "e7a6567057ee4f8173d582a96bd46c8bc300d27bb062a6972d9f4835e8b077b4",
     "shared/lounge/MobileLoungeEmojiPanel.tsx": "8992a91ecfa88ba80ddfcc3d11e40470c3aed52d93f2545e53e68bf4ceba0fbd",
     "shared/lounge/emoji.ts": "1ae0508bfb7e9e034643ed944198136cc64287734d37b84d8b0ed81617cf8656",
