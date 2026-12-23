@@ -3,7 +3,7 @@ import { checkHostDisconnects, chooseLaptop, computers, connectedTo, devicePicke
   from './chat-device-fixture';
 import { createRequire } from 'node:module';
 import { testBrowserLaunchOptions } from '../../../scripts/test-browser.mjs';
-import { checkAccountPhoneMenu, checkPickerCaret, checkUnlinkedDevice, openDeviceDisconnect,
+import { checkAccountPhoneMenu, checkDeviceLinks, checkPickerCaret, checkUnlinkedDevice, openDeviceDisconnect,
   scrollPicker, waitForPicker } from '../../../shared/testing/phonePicker.mts';
 import { dragSheet } from './sheet-drag';
 import { connect, fixtureUrl, login, navigate, openChatList, openChatSettings, operationCount,
@@ -72,7 +72,8 @@ for (const mode of ['light', 'dark'] as const) for (const fontSize of [14, 18]) 
       ...Array.from({ length: 18 }, (_, i) => ({ ...devices[1], name: `工作电脑 ${i + 1}`, deviceId: `pc-${i}` }))];
     publish();
     await expect(names.last()).toHaveText(laptop.name);
-    await expect(names.first()).toHaveText('备用电脑');
+    await expect(names.first()).toHaveText(workstation.name);
+    await expect(names.nth(1)).toHaveText('备用电脑');
     expect(await viewport.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
     await expect(async () => {
       await swipeUpList(viewport);
@@ -136,10 +137,10 @@ for (const mode of ['light', 'dark'] as const) {
     await connect(page);
     await connectedTo(page, host.name);
     const capture = (label: string) => screenshot(page, info, `${info.project.name}-${mode}-${label}`, 'initial');
-    const { open, workstation, other, phone } = devicePicker(page);
+    const { open, sheet, workstation, other, phone } = devicePicker(page);
     await open.click();
     await waitForPicker(workstation);
-    await expect(workstation).toHaveAttribute('data-device-link', 'true');
+    await checkDeviceLinks(sheet, [host.name]);
     await expect(phone).toHaveAttribute('data-device-link', 'false');
     await checkUnlinkedDevice(other);
     await capture('devices');
@@ -148,6 +149,8 @@ for (const mode of ['light', 'dark'] as const) {
     await connectedTo(page, 'Pixel 9 · 我的工作电脑');
     await open.click();
     await waitForPicker(phone);
+    await checkDeviceLinks(sheet, ['Pixel 9', host.name]);
+    await capture('connected');
     const detach = await openDeviceDisconnect(phone, mobile ? 'touch' : 'click');
     await capture('phone-menu');
     await detach.click();

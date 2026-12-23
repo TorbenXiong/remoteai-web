@@ -41,12 +41,15 @@ function Harness() {
       const installing = !!started && !installed;
       const release = checked && !installed ? { version: '0.156.0', size: 100 } : null;
       return { version: installed ? '0.156.0' : '0.155.0', release, installing, error: '',
+        policy: mode === 'pinned' ? { mode: 'pinned', version: '0.155.0' } : undefined,
         progress: installing ? { downloaded: 50, total: 100, phase: 'downloading' } : null } as T;
     });
   });
   return <main className="chat-page" style={{ padding: 20 }}>
-    <button onClick={() => setConnected(value => !value)}>切换连接</button>
-    <button onClick={() => setRunning(value => !value)}>切换任务</button>
+    {mode !== 'pinned' && <>
+      <button onClick={() => setConnected(value => !value)}>切换连接</button>
+      <button onClick={() => setRunning(value => !value)}>切换任务</button>
+    </>}
     <output data-testid="operations" hidden>{JSON.stringify(operations)}</output>
     <ChatProfileMenu client={accounts} guiTools={tools} ready={connected} running={running}
       deviceName="我的电脑" email="test@example.test" chooseDevice={() => {}} />
