@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/TorbenXiong/remoteai",
-  "revision": "5f661a4f52c6abb96ba2a18542864181810b6ff1",
+  "revision": "a7cb2858efebe9eb7d4b05d2accfb30ec0ccf00d",
   "sharedSource": {
     "repository": "https://github.com/TorbenXiong/remoteai-shared",
-    "revision": "face6aeaed161eeeb87c1da48b1245c8fc3c87b9"
+    "revision": "bb39520e6e955f317c1ba8cf03db3f6d14f71be6"
   },
   "nativeSource": {
     "repository": "https://github.com/piperhex/remoteai-native.git",
@@ -179,7 +179,7 @@
     "shared/totp/TotpSyncSwitch.tsx": "6fa39ad826906051fa6aca4095f3822be55f7e95d9530f0dd23246e9fd5f2e4a",
     "shared/downloads/DownloadCountIcon.tsx": "4d81eecdb5fc97c698c938ec276edd6864e5e910d0dd1b62f83c9c3018964b84",
     "shared/navigation/discovery.ts": "8ea95b9d07fa1180cbae4e193d3bcfabfe4384e571320df74290e401fe8e140f",
-    "shared/lounge/LoungePage.tsx": "0377a0e0e8a3743d3f4b2d2578a7bf3b0aef5738804e5e3bfceeaae51bf66c19",
+    "shared/lounge/LoungePage.tsx": "670737a9433405f9fc22988f24dbac7494a607db550fa6c86e44eec940a5569c",
     "shared/lounge/LoungeIcon.tsx": "79132d775b5be9e122e30d6ecc0930bb04b8a939c58645071a1738c0a3162e74",
     "shared/lounge/LoungeAvatar.tsx": "9fd1efd47cd846360f73f27977a971d245e34071e53977d1157f0944d36c6c26",
     "shared/lounge/accountLabel.ts": "1a7df4efab4db98672a83c9760a49dc6331979ef723ded48f9f599feac3ad6b8",
@@ -2491,6 +2491,7 @@
     "shared/companionPet/usePetReminder.ts": "df4508a57169aafad2fd7bc982ca0374f987847d885065c9daaa636dd63e25e8",
     "shared/companionPet/petReminder.less": "ac4239ac9bf4e59090ff166122c8053bed6f735498f5bb864c395ebab1bdeba2",
     "shared/companionPet/PetReminderSettings.tsx": "82b28ffc8709e104d588201d1b45e8554d9b254612530d7e565f77e020c453ab",
-    "shared/companionPet/PetReminder.tsx": "40310588d4c676f0467f6ed257af0e17235ed1f7629f289f14d53afb11acd220"
+    "shared/companionPet/PetReminder.tsx": "40310588d4c676f0467f6ed257af0e17235ed1f7629f289f14d53afb11acd220",
+    "shared/lounge/useLoungeTimeLabels.ts": "4156f7902e43c1b230fe4efc07fd51b8f43287ef11e5c75d74149488091f226e"
   }
 }
