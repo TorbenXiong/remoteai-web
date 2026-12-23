@@ -1,5 +1,5 @@
 import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
-import { openDeviceDisconnect, waitForPicker } from '../../../shared/testing/phonePicker.mts';
+import { checkDeviceLinks, openDeviceDisconnect, waitForPicker } from '../../../shared/testing/phonePicker.mts';
 import { state } from './chat-helpers';
 import type { RemoteDevice } from '../src/types';
 
@@ -47,7 +47,7 @@ export async function chooseLaptop(page: Page) {
 
 export async function checkHostDisconnects(page: Page, request: APIRequestContext, mobile: boolean,
   capture: (label: string) => Promise<unknown>) {
-  const [, , laptop] = computers();
+  const [, host, laptop] = computers();
   const { open, sheet, workstation, other, phone } = devicePicker(page);
   const connections = () => state(request).then(snapshot => snapshot.connectedMobiles);
   await chooseLaptop(page);
@@ -57,14 +57,14 @@ export async function checkHostDisconnects(page: Page, request: APIRequestContex
   await draft.fill('保留当前对话草稿');
   await open.click();
   await waitForPicker(workstation);
-  await expect(other).toHaveAttribute('data-device-link', 'true');
+  await checkDeviceLinks(sheet, [host.name, laptop.name]);
   await expect(phone).toHaveAttribute('data-device-link', 'false');
   const release = await openDeviceDisconnect(workstation, mobile ? 'click' : 'touch');
   await capture('background-menu');
   await release.click();
   await expect.poll(connections).toBe(1);
   await expect(workstation).toHaveAttribute('data-device-link', 'false');
-  await expect(other).toHaveAttribute('data-device-link', 'true');
+  await checkDeviceLinks(sheet, [laptop.name]);
   await expect(draft).toHaveValue('保留当前对话草稿');
   await capture('disconnected');
   const disconnect = await openDeviceDisconnect(other, mobile ? 'touch' : 'keyboard');
