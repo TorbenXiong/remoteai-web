@@ -27,7 +27,8 @@ test.beforeEach(async ({ page, request }, info) => {
       } as unknown as typeof RTCPeerConnection;
     });
   }
-  await request.post(`${fixtureUrl}/test/reset`);
+  const dual = info.title.startsWith('shares two P2P connections');
+  await request.post(`${fixtureUrl}/test/reset`, dual ? { data: { transportVersion: 2 } } : {});
   await expect.poll(async () => (await state(request)).operations.length).toBe(0);
   await page.goto('./', { waitUntil: 'domcontentloaded' });
   await page.getByPlaceholder('name@example.com').fill('mobile-test@example.test');
@@ -87,6 +88,25 @@ test('shows only task issues and connection health over relay', async ({ page, r
 });
 test('shows only task issues and connection health over direct', async ({ page, request }, info) => {
   await reliabilityJourney(page, request, info);
+});
+test('shares two P2P connections and shows both measured paths', async ({ page }, info) => {
+  await connect(page);
+  const status = page.locator('.chat-connection-status:visible');
+  await expect(status).toContainText('P2P 2/2', { timeout: 30_000 });
+  await screenshot(page, info, 'dual-header', 'initial');
+  await status.click();
+  const direct = page.locator('.connection-health-direct');
+  await expect(direct.locator('h3')).toContainText('2/2');
+  await expect(direct.locator('.connection-health-path .connection-health-transport'))
+    .toHaveText(['WebRTC', 'WebRTC']);
+  await expect(direct.locator('.connection-health-path-rtt')).toHaveText([/^\d+ ms$/, /^\d+ ms$/]);
+  await expect(direct.locator('dd')).toHaveCount(4);
+  await expect(direct.locator('.connection-health-path-title').last()).toBeInViewport();
+  await screenshot(page, info, 'dual-health', 'initial');
+  await page.getByRole('button', { name: '关闭', exact: true }).last().click();
+  await send(page, 'dual-path-chat');
+  await settled(page);
+  await expect(status).toContainText('P2P 2/2');
 });
 test('connects independently over WebRTC without the retired TCP handshake field', async ({ page }) => {
   const capabilities: boolean[] = [];

@@ -41,7 +41,17 @@ function addHistory() {
   attempts.mode('direct', directEndpoints, 'mesh');
 }
 
-export const connectionHealthFixture = { addHistory, setLanguage, selectTransport };
+function dual(retry: boolean) {
+  attempts.setDirectPaths([
+    { id: 1, transport: 'rtc', state: 'connected', rttMs: 18, endpoints: directEndpoints },
+    { id: 2, transport: 'mesh', state: retry ? 'retry' : 'connected', rttMs: 31,
+      endpoints: { local: { ...address, port: 41325 }, remote: { ...address, host: '203.0.113.12' } } },
+  ]);
+}
+function outage() {
+  attempts.setDirectPaths([{ id: 1, transport: 'rtc', state: 'retry' }, { id: 2, transport: 'mesh', state: 'retry' }]);
+}
+export const connectionHealthFixture = { addHistory, setLanguage, selectTransport, dual, outage };
 Object.assign(window, { connectionHealthFixture });
 
 function Harness() {

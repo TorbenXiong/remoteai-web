@@ -29,6 +29,34 @@ async function scrollToStartOfHistory(page: Page, log: Locator, mobile: boolean)
 
 for (const dark of [false, true]) for (const font of [14, 20]) {
   const theme = dark ? 'dark' : 'light';
+  test(`dual P2P status updates in ${theme} at ${font}`, async ({ page }, info) => {
+    const mobile = info.project.name === 'mobile';
+    await page.setViewportSize(mobile ? { width: 393, height: 873 } : { width: 920, height: 820 });
+    await page.goto(`e2e/connection-health-harness.html?direct&font=${font}${dark ? '&dark' : ''}`);
+    const direct = page.locator('.connection-health-direct');
+    await expect(direct).toBeVisible();
+    for (const retry of [false, true]) {
+      await page.evaluate(value => window.connectionHealthFixture.dual(value), retry);
+      await expect(direct.locator('h3')).toContainText(retry ? '1/2' : '2/2');
+      const paths = direct.locator('.connection-health-path');
+      await expect(paths.locator('.connection-health-transport')).toHaveText(['WebRTC', 'EasyTier']);
+      await expect(paths.locator('.connection-health-path-status'))
+        .toHaveText(['已连接', retry ? '正在重新连接' : '已连接']);
+      await expect(paths.locator('.connection-health-path-rtt')).toHaveText(retry ? ['18 ms'] : ['18 ms', '31 ms']);
+      await expect(paths.locator('dd')).toHaveCount(retry ? 2 : 4);
+      await direct.evaluate(node => node.scrollIntoView({ block: 'center' }));
+      expect(await direct.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+      await page.screenshot({ path: info.outputPath(retry ? 'retry.png' : 'dual.png'),
+        animations: 'disabled', caret: 'initial' });
+    }
+    await page.evaluate(() => window.connectionHealthFixture.outage());
+    await page.getByRole('button', { name: '关闭', exact: true }).click();
+    await expect(page.locator('.connection-health-summary')).toContainText('已通过中转连接');
+    await expect(direct.locator('h3')).toContainText('0/2');
+    await expect(direct.locator('dd')).toHaveCount(0);
+    await expect(direct.locator('.connection-health-path-status')).toHaveText(['正在重新连接', '正在重新连接']);
+    await page.screenshot({ path: info.outputPath('outage.png'), animations: 'disabled', caret: 'initial' });
+  });
   test(`connection attempts wrap IPv6 and update live in ${theme} at ${font}`, async ({ page }, info) => {
     const mobile = info.project.name === 'mobile';
     if (mobile) await page.setViewportSize({ width: 393, height: 873 });
