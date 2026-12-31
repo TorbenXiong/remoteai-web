@@ -5,6 +5,7 @@ import type { LoungeReply } from './reply';
 import type { LoungeController } from './controller';
 import type { LoungeMessage } from './types';
 import { useQuotedMessage } from './useQuotedMessage';
+import { loungeTimeOptions } from './clock';
 
 interface Props { reply: LoungeReply; cancel?: () => void; controller?: LoungeController;
   locate?: (reference: LoungeReply) => void }
@@ -24,8 +25,9 @@ function ReplyCard({ reply, cancel, locate, original }: Props & { original?: Lou
     <span className="lounge-reply-header"><span className="lounge-reply-account">
       {cancel ? t('client.lounge.replyingTo', { account: reply.account })
         : (original ? accountName(original.sender) : reply.account)}</span>
-      {original && <time dateTime={original.sentAt}>{new Date(original.sentAt).toLocaleTimeString([], {
-        hour: '2-digit', minute: '2-digit' })}</time>}{locate && <ArrowUp size={16} />}</span>
+      {original && <time dateTime={original.sentAt}>
+        {new Date(original.sentAt).toLocaleTimeString(undefined, loungeTimeOptions)}</time>}
+      {locate && <ArrowUp size={16} />}</span>
     {!!text && <span className="lounge-reply-text">{text}</span>}
     {original?.images[0] && <img className="lounge-reply-image" src={original.images[0]} alt={t('client.lounge.image')} />}
     {reply.imageCount > 0 && !original?.images[0] && <span>

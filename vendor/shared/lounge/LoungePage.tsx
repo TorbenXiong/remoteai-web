@@ -33,6 +33,7 @@ import { LoungeDeleteDialog } from './LoungeDeleteDialog';
 import { useLoungeDeletion } from './useLoungeDeletion';
 import { useLoungeDrafts } from './useLoungeDrafts';
 import { useLoungeTimeLabels } from './useLoungeTimeLabels';
+import { loungeHourOptions } from './clock';
 
 export function LoungePage(props: {
   controller: LoungeController; onLogin?: () => void; mobile?: boolean; onBack?: () => void;
@@ -189,8 +190,9 @@ function DesktopLoungePage({ controller, onLogin, mobile = false, messageTarget 
     {(!atBottom || navigation.focus) && <button className="lounge-jump" type="button" onClick={scrollBottom}>
       <ArrowDown size={15} />{t('client.lounge.latest')}{state.unread > 0 && ` · ${state.unread}`}</button>}
     {muted && <p className="lounge-mute-notice" role="status">{t('client.lounge.mutedUntil', {
-      time: new Intl.DateTimeFormat(localeForLanguage(language), { dateStyle: 'short', timeStyle: 'short' })
-        .format(new Date(mutedUntil!)),
+      time: new Intl.DateTimeFormat(localeForLanguage(language), {
+        dateStyle: 'short', timeStyle: 'short', ...loungeHourOptions,
+      }).format(new Date(mutedUntil!)),
     })}</p>}
     {!!state.conversation && state.status === 'connected' && !state.directAvailable
       && <p className="lounge-mute-notice" role="status">{t('client.lounge.directUpgrade')}</p>}

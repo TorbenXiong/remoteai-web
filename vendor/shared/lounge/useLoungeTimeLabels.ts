@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { LoungeMessage } from './types';
+import { loungeTimeOptions } from './clock';
 
 const TIME_GAP_MS = 5 * 60_000;
 
@@ -8,7 +9,7 @@ function loungeTimeFormatter(locale: string, today: Date) {
   const monday = today.getDate() - (today.getDay() || 7) + 1;
   const weekStart = new Date(year, today.getMonth(), monday);
   const weekEnd = new Date(year, today.getMonth(), monday + 7);
-  const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' });
+  const time = new Intl.DateTimeFormat(locale, loungeTimeOptions);
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'long' });
   const monthDay = new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric' });
   const fullDate = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric' });

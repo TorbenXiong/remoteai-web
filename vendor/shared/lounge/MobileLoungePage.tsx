@@ -23,6 +23,7 @@ import { MobileLoungeThread } from './MobileLoungeThread';
 import { MobileLoungeProfile, LoungeDeleteDialog } from './MobileLoungeProfile';
 import { MobileLoungeNewChat } from './LoungeNewChat';
 import './mobile.css';
+import { loungeHourOptions } from './clock';
 
 export function MobileLoungePage({ controller, onBack }: { controller: LoungeController; onBack?: () => void }) {
   const language = useSyncExternalStore(subscribeInterfaceLanguage, getInterfaceLanguage);
@@ -39,7 +40,7 @@ export function MobileLoungePage({ controller, onBack }: { controller: LoungeCon
           aria-label={t('client.lounge.latest')} onClick={model.latest}><ArrowDown size={20} aria-hidden /></button>}
       </div>
       {model.muted && <p className="lounge-mute-notice" role="status">{t('client.lounge.mutedUntil', {
-        time: new Date(state.policy.mutedUntil!).toLocaleString(),
+        time: new Date(state.policy.mutedUntil!).toLocaleString(undefined, loungeHourOptions),
       })}</p>}
       {!!state.conversation && state.status === 'connected' && !state.directAvailable
         && <p className="lounge-mute-notice">{t('client.lounge.directUpgrade')}</p>}

@@ -14,6 +14,7 @@ import { LoungeSender } from './LoungeSender';
 import { LoungeMessageBody } from './LoungeMessageBody';
 import type { LoungeHistoryActions } from './useLoungeHistoryActions';
 import { HistorySelectableRow } from './HistorySelectableRow';
+import { loungeTimeOptions } from './clock';
 
 export function DesktopLoungeHistoryList({ history, props, actions }: {
   history: HistoryTimelineModel; props: LoungeHistoryProps; actions: LoungeHistoryActions;
@@ -22,7 +23,7 @@ export function DesktopLoungeHistoryList({ history, props, actions }: {
   const rows = useMemo(() => history.messages.map(message => ({ key: historyKey(message), message })), [history.messages]);
   const virtual = useHistoryVirtualList(history, rows, true);
   const format = new Intl.DateTimeFormat(localeForLanguage(getInterfaceLanguage()), {
-    year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit',
+    year: 'numeric', month: 'numeric', day: 'numeric', ...loungeTimeOptions,
   });
   return <>
     <div ref={virtual.viewport} className="lounge-history-list" aria-busy={!!history.loading}>

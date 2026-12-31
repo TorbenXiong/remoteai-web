@@ -6,6 +6,7 @@ import { historyKey } from './archive';
 import type { LoungeMessage } from './types';
 import type { LoungeHistoryActions } from './useLoungeHistoryActions';
 import './historyActions.css';
+import { loungeHourOptions } from './clock';
 
 /** Selection captures the entire row, including nested links, media and avatar actions. */
 export function HistorySelectableRow({ actions, message, children, className, restore }: {
@@ -20,7 +21,7 @@ export function HistorySelectableRow({ actions, message, children, className, re
     role={actions.selecting ? 'checkbox' : 'listitem'} tabIndex={actions.selecting ? 0 : undefined}
     aria-checked={actions.selecting ? selected : undefined} aria-disabled={actions.pending || undefined}
     aria-label={actions.selecting ? t('client.lounge.historySelectMessage', {
-      account: message.sender.account, time: new Date(message.sentAt).toLocaleString(),
+      account: message.sender.account, time: new Date(message.sentAt).toLocaleString(undefined, loungeHourOptions),
     }) : undefined}
     onClickCapture={event => {
       if (!actions.selecting || event.button !== 0) return;

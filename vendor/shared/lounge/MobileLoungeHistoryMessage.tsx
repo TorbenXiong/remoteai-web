@@ -5,6 +5,7 @@ import { LoungeAvatar } from './LoungeAvatar';
 import { LoungeSender } from './LoungeSender';
 import { LoungeMessageBody } from './LoungeMessageBody';
 import { LoungeDeliveryStatus } from './LoungeDeliveryStatus';
+import { loungeTimeOptions } from './clock';
 
 export function MobileLoungeHistoryMessage({ row, props, state, locale }: {
   row: HistoryTimelineRow; props: LoungeHistoryProps; state: LoungeSnapshot; locale: string;
@@ -24,8 +25,7 @@ export function MobileLoungeHistoryMessage({ row, props, state, locale }: {
         <LoungeMessageBody mobile history showDelivery={false} message={message} preview={preview}
           controller={controller} locate={locate} actions={{ reply, direct: startDirect }} />
         <footer className="lounge-history-message-footer">
-          <time dateTime={message.sentAt}>{new Date(message.sentAt).toLocaleTimeString(locale,
-            { hour: '2-digit', minute: '2-digit' })}</time>
+          <time dateTime={message.sentAt}>{new Date(message.sentAt).toLocaleTimeString(locale, loungeTimeOptions)}</time>
           <LoungeDeliveryStatus delivery={message.delivery} message={message} controller={controller} />
         </footer>
       </div>
